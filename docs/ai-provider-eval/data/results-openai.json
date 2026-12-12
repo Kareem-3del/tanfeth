@@ -1,0 +1,873 @@
+[
+  {
+    "id": "smart-fill",
+    "title": "التعبئة الذكية — حقل «نطاق العمل»",
+    "ms": 2515,
+    "calls": [
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "model": "gpt-4o-mini",
+        "ms": 2507,
+        "usage": {
+          "prompt_tokens": 341,
+          "completion_tokens": 50,
+          "total_tokens": 391,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ],
+    "error": null,
+    "output": {
+      "value": "يتضمن نطاق العمل تقديم خدمات الحراسات الأمنية على مدار الساعة لمباني الجهة الرئيسية وفروعها، والتي تشمل ستة مبانٍ تقع في كل من الرياض وجدة والدمام، وذلك لمدة ثلاث سنوات.",
+      "generatedBy": "ai"
+    }
+  },
+  {
+    "id": "refactor",
+    "title": "إعادة صياغة حقل «الشروط الخاصة»",
+    "ms": 2183,
+    "calls": [
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "model": "gpt-4o-mini",
+        "ms": 2183,
+        "usage": {
+          "prompt_tokens": 398,
+          "completion_tokens": 73,
+          "total_tokens": 471,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ],
+    "error": null,
+    "output": {
+      "value": "يجب أن تكون الشركة حاصلة على ترخيص من الأمن العام، وأن يكون جميع الحراس سعوديين، مع الالتزام بعدم وجود غيابات. في حال غياب أي حارس، سيتم خصم المبلغ المستحق عليه. كما يجب أن يتواجد مشرف في كل موقع، بالإضافة إلى تركيب كاميرات مراقبة.",
+      "generatedBy": "ai"
+    }
+  },
+  {
+    "id": "compliance-audit",
+    "title": "تدقيق ضوابط كفاءة الإنفاق (جزء من وثيقة الحراسات)",
+    "ms": 9268,
+    "calls": [
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "model": "gpt-4o-mini",
+        "ms": 9266,
+        "usage": {
+          "prompt_tokens": 4651,
+          "completion_tokens": 632,
+          "total_tokens": 5283,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ],
+    "error": null,
+    "output": [
+      {
+        "severity": "violation",
+        "title": "مدة العقد",
+        "requirement": "يجب أن تكون مدة العقد متوافقة مع احتياجات الجهة الحكومية.",
+        "detail": "مدة العقد في المنافسة 5 سنوات، بينما يجب أن تتناسب مع احتياجات الجهة.",
+        "recommendation": "تعديل مدة العقد لتكون متوافقة مع احتياجات الجهة الحكومية."
+      },
+      {
+        "severity": "violation",
+        "title": "نسبة الحراس غير السعوديين",
+        "requirement": "يجب الالتزام بنسبة السعودة المحددة.",
+        "detail": "المنافسة تسمح بتشغيل حراس غير سعوديين بنسبة 40%، مما يتعارض مع الضوابط.",
+        "recommendation": "تعديل نسبة الحراس غير السعوديين لتتوافق مع الضوابط."
+      },
+      {
+        "severity": "violation",
+        "title": "تغيير الحراس",
+        "requirement": "يجب إشعار الجهة الحكومية عند تغيير الحراس.",
+        "detail": "يجوز للمتعاقد تغيير الحارس دون إشعار الجهة، مما يعد مخالفة.",
+        "recommendation": "إلزام المتعاقد بإشعار الجهة الحكومية عند تغيير الحراس."
+      },
+      {
+        "severity": "violation",
+        "title": "التسعير",
+        "requirement": "يجب تحديد الأسعار بناءً على دراسة السوق.",
+        "detail": "التسعير في المنافسة مبلغ مقطوع شامل بلا جدول كميات، مما يتعارض مع الضوابط.",
+        "recommendation": "تحديد الأسعار وفقًا لدراسة السوق واستخدام جدول كميات."
+      },
+      {
+        "severity": "violation",
+        "title": "المعدات",
+        "requirement": "يجب توفير المعدات اللازمة وفقًا لمتطلبات العمل.",
+        "detail": "المنافسة تنص على توفير أجهزة اتصال لاسلكي فقط، دون كاميرات أو أجهزة تفتيش.",
+        "recommendation": "توفير جميع المعدات اللازمة وفقًا لمتطلبات العمل."
+      },
+      {
+        "severity": "compliant",
+        "title": "عدد الحراس والمشرفين",
+        "requirement": "يجب تحديد عدد الحراس والمشرفين بناءً على احتياجات العمل.",
+        "detail": "تم تحديد 48 حارسًا و6 مشرفين، مما يتوافق مع احتياجات العمل.",
+        "recommendation": "استمرار الالتزام بعدد الحراس والمشرفين المحدد."
+      },
+      {
+        "severity": "warning",
+        "title": "نوبات العمل",
+        "requirement": "يجب تحديد عدد ورديات العمل ونسب إشغالها.",
+        "detail": "تم تحديد نوبات 12 ساعة، ولكن لم يتم توضيح نسب إشغالها.",
+        "recommendation": "توضيح نسب إشغال نوبات العمل في المنافسة."
+      }
+    ]
+  },
+  {
+    "id": "boq",
+    "title": "توليد جدول الكميات من وصف المشروع",
+    "ms": 7812,
+    "calls": [
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "model": "gpt-4o-mini",
+        "ms": 7810,
+        "usage": {
+          "prompt_tokens": 762,
+          "completion_tokens": 699,
+          "total_tokens": 1461,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ],
+    "error": null,
+    "output": [
+      {
+        "type": "القوى العاملة",
+        "name": "جدول القوى العاملة لخدمات الحراسات الأمنية",
+        "rows": [
+          {
+            "jobTitle": "حارس أمن",
+            "count": "12",
+            "description": "حارس أمن لكل بوابة في كل نوبة",
+            "minQualification": "لا يوجد",
+            "minExperienceYears": "0",
+            "expectedBaseHours": "12",
+            "expectedOvertimeHours": "0"
+          },
+          {
+            "jobTitle": "مشرف أمن",
+            "count": "6",
+            "description": "مشرف أمن لكل موقع في كل نوبة",
+            "minQualification": "شهادة الثانوية",
+            "minExperienceYears": "3",
+            "expectedBaseHours": "12",
+            "expectedOvertimeHours": "0"
+          },
+          {
+            "jobTitle": "مدير أمن",
+            "count": "1",
+            "description": "مدير أمن للمشروع بدوام نهاري",
+            "minQualification": "لا يوجد",
+            "minExperienceYears": "0",
+            "expectedBaseHours": "8",
+            "expectedOvertimeHours": "0"
+          }
+        ]
+      },
+      {
+        "type": "المعدات والأجهزة",
+        "name": "جدول المعدات والأجهزة لخدمات الحراسات الأمنية",
+        "rows": [
+          {
+            "category": "أجهزة الاتصال",
+            "item": "جهاز لاسلكي",
+            "unit": "عدد",
+            "count": "12",
+            "description": "جهاز لاسلكي لكل حارس أمن",
+            "specifications": "جهاز لاسلكي ذو جودة عالية",
+            "mandatoryListProduct": "نعم",
+            "origin": "محلي",
+            "constructionCode": "A1"
+          },
+          {
+            "category": "أجهزة الكشف",
+            "item": "بوابة كشف معادن",
+            "unit": "عدد",
+            "count": "3",
+            "description": "بوابة كشف معادن للمبنى الرئيسي",
+            "specifications": "بوابة كشف معادن متطورة",
+            "mandatoryListProduct": "نعم",
+            "origin": "محلي",
+            "constructionCode": "B1"
+          },
+          {
+            "category": "أجهزة الكشف",
+            "item": "جهاز تفتيش يدوي",
+            "unit": "عدد",
+            "count": "5",
+            "description": "جهاز تفتيش يدوي لكل بوابة",
+            "specifications": "جهاز تفتيش يدوي عالي الدقة",
+            "mandatoryListProduct": "نعم",
+            "origin": "محلي",
+            "constructionCode": "C1"
+          },
+          {
+            "category": "أنظمة المراقبة",
+            "item": "نظام تتبع جولات الحراسة",
+            "unit": "عدد",
+            "count": "1",
+            "description": "نظام لتتبع جولات الحراسة لكل موقع",
+            "specifications": "نظام متكامل لتتبع الجولات",
+            "mandatoryListProduct": "نعم",
+            "origin": "محلي",
+            "constructionCode": "D1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "inquiry-advisor",
+    "title": "مستشار الاستفسارات (تصنيف + تعارض مع إجابة سابقة)",
+    "ms": 6665,
+    "calls": [
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "model": "gpt-5-mini",
+        "ms": 6664,
+        "usage": {
+          "prompt_tokens": 436,
+          "completion_tokens": 406,
+          "total_tokens": 842,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 320,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ],
+    "error": null,
+    "output": {
+      "available": true,
+      "category": "financial",
+      "categoryReason": "الاستفسار يتعلق بنسبة الضمان الابتدائي وشروط تقديمه وهي متعلقة بالمتطلبات المالية لتأمين العرض.",
+      "conflicts": [
+        {
+          "inquiryId": "inq-101",
+          "reason": "يتعارض مع إجابة سابقة تفيد بأن نسبة الضمان الابتدائي 2% ولا يُقبل أقل منها."
+        }
+      ]
+    }
+  },
+  {
+    "id": "questionnaire",
+    "title": "توليد استبيان العرض من الشروط والمعايير",
+    "ms": 169350,
+    "calls": [
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "model": "gpt-5",
+        "ms": 24356,
+        "usage": {
+          "prompt_tokens": 2716,
+          "completion_tokens": 1798,
+          "total_tokens": 4514,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1472,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "model": "gpt-5",
+        "ms": 104029,
+        "usage": {
+          "prompt_tokens": 2703,
+          "completion_tokens": 5109,
+          "total_tokens": 7812,
+          "prompt_tokens_details": {
+            "cached_tokens": 2432,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 3584,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "model": "gpt-5",
+        "ms": 133845,
+        "usage": {
+          "prompt_tokens": 2784,
+          "completion_tokens": 2485,
+          "total_tokens": 5269,
+          "prompt_tokens_details": {
+            "cached_tokens": 2432,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 2240,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "model": "gpt-5",
+        "ms": 169342,
+        "usage": {
+          "prompt_tokens": 2665,
+          "completion_tokens": 2909,
+          "total_tokens": 5574,
+          "prompt_tokens_details": {
+            "cached_tokens": 2432,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 2368,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ],
+    "error": null,
+    "output": [
+      {
+        "text": "أرفق ترخيص الأمن العام الساري لمزاولة نشاط الحراسات الأمنية.",
+        "answerType": "file",
+        "criterionTitle": null,
+        "basis": "ترخيص ساري من الأمن العام لمزاولة نشاط الحراسة.",
+        "requirement": "essential",
+        "id": "q1",
+        "detail": {
+          "label": "رقم الترخيص وتاريخ انتهائه",
+          "answerType": "text",
+          "showWhen": "always",
+          "placeholder": "مثال: 1234/أمن عام — ينتهي في 2028-12-31",
+          "id": "q1d"
+        }
+      },
+      {
+        "text": "كم عدد سنوات الخبرة في تنفيذ مشاريع حراسات أمنية حكومية مماثلة؟",
+        "answerType": "number",
+        "criterionTitle": null,
+        "basis": "خبرة لا تقل عن 5 سنوات في مشاريع حكومية مماثلة.",
+        "unit": "سنة",
+        "requirement": "essential",
+        "id": "q2",
+        "detail": {
+          "label": "أسماء العقود الحكومية المماثلة وجهاتها ومددها",
+          "answerType": "text",
+          "showWhen": "always",
+          "placeholder": "عقد — الجهة — تاريخ البدء/الانتهاء — المدة",
+          "id": "q2d"
+        }
+      },
+      {
+        "text": "أرفق صورة من السجل التجاري الساري للمنشأة.",
+        "answerType": "file",
+        "criterionTitle": null,
+        "basis": "المتطلبات: السجل التجاري",
+        "requirement": "essential",
+        "id": "q3",
+        "detail": {
+          "label": "رقم السجل وتاريخ الانتهاء",
+          "answerType": "text",
+          "showWhen": "always",
+          "placeholder": "مثال: 1010xxxx — ينتهي 2027-12-31",
+          "id": "q3d"
+        }
+      },
+      {
+        "text": "أرفق شهادة الزكاة (زاتكا) السارية.",
+        "answerType": "file",
+        "criterionTitle": null,
+        "basis": "المتطلبات: شهادة الزكاة",
+        "allowNotApplicable": true,
+        "requirement": "essential",
+        "id": "q4",
+        "detail": {
+          "label": "رقم الشهادة وتاريخ انتهائها",
+          "answerType": "text",
+          "showWhen": "always",
+          "placeholder": "مثال: ZAK-123456 — تنتهي 2027-03-01",
+          "id": "q4d"
+        }
+      },
+      {
+        "text": "أرفق شهادة التأمينات الاجتماعية (GOSI) السارية.",
+        "answerType": "file",
+        "criterionTitle": null,
+        "basis": "المتطلبات: شهادة التأمينات (GOSI)",
+        "allowNotApplicable": true,
+        "requirement": "essential",
+        "id": "q5",
+        "detail": {
+          "label": "رقم الشهادة وتاريخ انتهائها",
+          "answerType": "text",
+          "showWhen": "always",
+          "placeholder": "مثال: GOSI-987654 — تنتهي 2027-06-30",
+          "id": "q5d"
+        }
+      },
+      {
+        "text": "أرفق ترخيص مزاولة نشاط الحراسات الأمنية الصادر من الأمن العام والساري.",
+        "answerType": "file",
+        "criterionTitle": null,
+        "basis": "المتطلبات: ترخيص الأمن العام",
+        "requirement": "essential",
+        "id": "q6",
+        "detail": {
+          "label": "رقم الترخيص وتاريخ انتهائه",
+          "answerType": "text",
+          "showWhen": "always",
+          "placeholder": "مثال: PS-SEC-2023-001 — ينتهي 2026-09-15",
+          "id": "q6d"
+        }
+      },
+      {
+        "text": "أرفق شهادة السعودة/نطاقات السارية.",
+        "answerType": "file",
+        "criterionTitle": null,
+        "basis": "المتطلبات: شهادة السعودة",
+        "allowNotApplicable": true,
+        "requirement": "essential",
+        "id": "q7",
+        "detail": {
+          "label": "مستوى النطاق، ورقم الشهادة وتاريخ انتهائها",
+          "answerType": "text",
+          "showWhen": "always",
+          "placeholder": "مثال: أخضر مرتفع — SAUD-12345 — تنتهي 2026-11-30",
+          "id": "q7d"
+        }
+      },
+      {
+        "text": "كم عدد المشاريع الحكومية المماثلة المنفَّذة خلال آخر خمس سنوات؟",
+        "answerType": "number",
+        "criterionTitle": "الخبرة في مشاريع مماثلة",
+        "basis": "آلية المعيار: عدد المشاريع الحكومية المماثلة خلال آخر 5 سنوات: 5 فأكثر = كامل الدرجة",
+        "unit": "مشروعًا",
+        "requirement": "informative",
+        "id": "q8",
+        "detail": {
+          "label": "أسماء المشاريع وجهاتها وسنوات التنفيذ",
+          "answerType": "text",
+          "showWhen": "always",
+          "placeholder": "مشروع — الجهة — سنة التنفيذ",
+          "id": "q8d"
+        }
+      },
+      {
+        "text": "أرفق خطة التشغيل والإحلال لمواقع الخدمة المقترحة",
+        "answerType": "file",
+        "criterionTitle": "خطة التشغيل والإحلال",
+        "basis": "اسم المعيار",
+        "requirement": "informative",
+        "id": "q9"
+      },
+      {
+        "text": "كم عدد سنوات خبرة مدير الأمن المقترح في مجال الحراسات الأمنية؟",
+        "answerType": "number",
+        "criterionTitle": "مؤهلات الفريق الإشرافي",
+        "basis": "آلية المعيار: سنوات خبرة مدير الأمن: 10 فأكثر = كامل الدرجة",
+        "unit": "سنة",
+        "requirement": "informative",
+        "id": "q10",
+        "detail": {
+          "label": "اسم مدير الأمن وسيرته المختصرة",
+          "answerType": "text",
+          "showWhen": "always",
+          "placeholder": "الاسم — أبرز المؤهلات — جهات العمل والخبرات المختصرة",
+          "id": "q10d"
+        }
+      },
+      {
+        "text": "كم عدد الحراس المؤهلين والمتاحين للتخصيص لهذا العقد؟",
+        "answerType": "number",
+        "criterionTitle": null,
+        "basis": "حراسة 6 مبانٍ على مدار الساعة بعدد 48 حارسًا و6 مشرفين ومدير أمن.",
+        "unit": "حارسًا",
+        "requirement": "informative",
+        "id": "q11"
+      },
+      {
+        "text": "أرفق كشفًا بأسماء الحراس المقترحين مع ما يثبت مؤهلاتهم وتدريبهم وسريان شهاداتهم.",
+        "answerType": "file",
+        "criterionTitle": null,
+        "basis": "حراسة 6 مبانٍ على مدار الساعة بعدد 48 حارسًا و6 مشرفين ومدير أمن.",
+        "requirement": "informative",
+        "id": "q12",
+        "detail": {
+          "label": "ملخص عدد الحراس المقترحين وأرقام الشهادات وتواريخ انتهائها",
+          "answerType": "text",
+          "showWhen": "always",
+          "placeholder": "مثال: 48 حارسًا — تدريب أساسي رقم 12345 ينتهي 2027-06-30",
+          "id": "q12d"
+        }
+      },
+      {
+        "text": "كم عدد المشرفين المؤهلين والمتاحين للتخصيص لهذا العقد؟",
+        "answerType": "number",
+        "criterionTitle": null,
+        "basis": "حراسة 6 مبانٍ على مدار الساعة بعدد 48 حارسًا و6 مشرفين ومدير أمن.",
+        "unit": "مشرفًا",
+        "requirement": "informative",
+        "id": "q13"
+      },
+      {
+        "text": "أرفق السير الذاتية وشهادات التأهيل للمشرفين المقترحين.",
+        "answerType": "file",
+        "criterionTitle": null,
+        "basis": "حراسة 6 مبانٍ على مدار الساعة بعدد 48 حارسًا و6 مشرفين ومدير أمن.",
+        "requirement": "informative",
+        "id": "q14",
+        "detail": {
+          "label": "أرقام الشهادات المهنية للمشرفين وتواريخ سريانها",
+          "answerType": "text",
+          "showWhen": "always",
+          "placeholder": "مثال: مشرف1 — شهادة إشراف رقم SUP-001 تنتهي 2026-12-31",
+          "id": "q14d"
+        }
+      },
+      {
+        "text": "كم عدد سنوات خبرة مدير الأمن المرشّح في إدارة حراسات متعددة المواقع وعلى مدار الساعة؟",
+        "answerType": "number",
+        "criterionTitle": null,
+        "basis": "حراسة 6 مبانٍ على مدار الساعة بعدد 48 حارسًا و6 مشرفين ومدير أمن.",
+        "unit": "سنة",
+        "requirement": "informative",
+        "id": "q15"
+      },
+      {
+        "text": "أرفق السيرة الذاتية لمدير الأمن المرشّح وما يثبت مؤهلاته المهنية.",
+        "answerType": "file",
+        "criterionTitle": null,
+        "basis": "حراسة 6 مبانٍ على مدار الساعة بعدد 48 حارسًا و6 مشرفين ومدير أمن.",
+        "requirement": "informative",
+        "id": "q16",
+        "detail": {
+          "label": "أرقام الشهادات المهنية أو الاعتمادات وتواريخ سريانها لمدير الأمن",
+          "answerType": "text",
+          "showWhen": "always",
+          "placeholder": "مثال: اعتماد مدير أمن رقم SM-789 تنتهي 2028-04-15",
+          "id": "q16d"
+        }
+      },
+      {
+        "text": "أرفق خطة التشغيل والتوزيع والورديات لتغطية 6 مبانٍ على مدار الساعة موضّحةً توزيع 48 حارسًا و6 مشرفين ودور مدير الأمن.",
+        "answerType": "file",
+        "criterionTitle": null,
+        "basis": "حراسة 6 مبانٍ على مدار الساعة بعدد 48 حارسًا و6 مشرفين ومدير أمن.",
+        "requirement": "informative",
+        "id": "q17"
+      },
+      {
+        "text": "كم عدد الحراس الاحتياطيين (خارج العدد 48) المتاحين لتغطية الغيابات والطوارئ لهذا العقد؟",
+        "answerType": "number",
+        "criterionTitle": null,
+        "basis": "حراسة 6 مبانٍ على مدار الساعة بعدد 48 حارسًا و6 مشرفين ومدير أمن.",
+        "unit": "حارسًا",
+        "requirement": "informative",
+        "id": "q18"
+      },
+      {
+        "text": "كم عدد المشرفين الاحتياطيين (خارج العدد 6) المتاحين لتغطية الغيابات والطوارئ لهذا العقد؟",
+        "answerType": "number",
+        "criterionTitle": null,
+        "basis": "حراسة 6 مبانٍ على مدار الساعة بعدد 48 حارسًا و6 مشرفين ومدير أمن.",
+        "unit": "مشرفًا",
+        "requirement": "informative",
+        "id": "q19"
+      },
+      {
+        "text": "أرفق منهجية الإشراف والرقابة وإثبات التواجد (نقاط تفقد/بصمة) وآلية إدارة البلاغات والحوادث عبر المواقع الستة.",
+        "answerType": "file",
+        "criterionTitle": null,
+        "basis": "حراسة 6 مبانٍ على مدار الساعة بعدد 48 حارسًا و6 مشرفين ومدير أمن.",
+        "requirement": "informative",
+        "id": "q20"
+      },
+      {
+        "text": "أرفق الهيكل التنظيمي المقترح لعقد الحراسات وقنوات الاتصال والتصعيد عبر المواقع الستة.",
+        "answerType": "file",
+        "criterionTitle": null,
+        "basis": "حراسة 6 مبانٍ على مدار الساعة بعدد 48 حارسًا و6 مشرفين ومدير أمن.",
+        "requirement": "informative",
+        "id": "q21"
+      },
+      {
+        "text": "كم عدد عقود الحراسات المنفَّذة خلال آخر خمس سنوات التي تغطي خمسة مواقع فأكثر بعمل متواصل 24/7؟",
+        "answerType": "number",
+        "criterionTitle": null,
+        "basis": "حراسة 6 مبانٍ على مدار الساعة بعدد 48 حارسًا و6 مشرفين ومدير أمن.",
+        "unit": "عقدًا",
+        "requirement": "informative",
+        "id": "q22"
+      },
+      {
+        "text": "أرفق خطة التعبئة والتوظيف لاستكمال الأعداد المطلوبة (48 حارسًا و6 مشرفين ومدير أمن) قبل بدء التشغيل.",
+        "answerType": "file",
+        "criterionTitle": null,
+        "basis": "حراسة 6 مبانٍ على مدار الساعة بعدد 48 حارسًا و6 مشرفين ومدير أمن.",
+        "requirement": "informative",
+        "id": "q23"
+      }
+    ]
+  },
+  {
+    "id": "contractor-search",
+    "title": "البحث عن المتعاقدين بلغة طبيعية",
+    "ms": 1738,
+    "calls": [
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "model": "gpt-4o-mini",
+        "ms": 1735,
+        "usage": {
+          "prompt_tokens": 385,
+          "completion_tokens": 74,
+          "total_tokens": 459,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ],
+    "error": null,
+    "output": {
+      "filters": {
+        "activity": "حراسة",
+        "minScore": 80,
+        "status": "active",
+        "sort": "contracts"
+      },
+      "explanation": "طلبت شركات حراسة نشطة بتقييم فوق 80 مرتبة بعدد العقود.",
+      "unsupported": [
+        "فروع في الشرقية"
+      ]
+    }
+  },
+  {
+    "id": "plan-analysis",
+    "title": "تحليل الخطة السنوية",
+    "ms": 8421,
+    "calls": [
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "model": "gpt-4o-mini",
+        "ms": 8418,
+        "usage": {
+          "prompt_tokens": 875,
+          "completion_tokens": 705,
+          "total_tokens": 1580,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ],
+    "error": null,
+    "output": {
+      "summary": "تظهر خطة المشتريات وجود تكدس كبير في الربع الأول، حيث تحتوي على ثلاثة بنود رئيسية. كما أن هناك بندًا في الربع الرابع يتطلب تجديدًا عاجلاً. يجب معالجة تداخل البنود وتوزيع الميزانية بشكل أفضل بين الإدارات.",
+      "healthScore": 65,
+      "healthReasons": [
+        "تكدس البنود في الربع الأول",
+        "وجود بند متأخر عن ربعها",
+        "تركيز الميزانية في إدارة واحدة"
+      ],
+      "findings": [
+        {
+          "type": "budget_concentration",
+          "severity": "high",
+          "title": "تركيز الميزانية في إدارة الخدمات العامة",
+          "itemIds": [
+            "p1",
+            "p2",
+            "p6"
+          ],
+          "evidence": "إجمالي ميزانية إدارة الخدمات العامة 13,650,000 ريال",
+          "suggestion": "توزيع الميزانية بشكل متوازن بين الإدارات."
+        },
+        {
+          "type": "unrealistic_quarter",
+          "severity": "high",
+          "title": "تكدس البنود في الربع الأول",
+          "itemIds": [
+            "p1",
+            "p2",
+            "p4",
+            "p6"
+          ],
+          "evidence": "أربعة بنود في الربع الأول بمجموع 14,650,000 ريال",
+          "suggestion": "إعادة جدولة بعض البنود إلى أرباع أخرى."
+        },
+        {
+          "type": "behind_schedule",
+          "severity": "medium",
+          "title": "بند تجديد تراخيص برمجيات مايكروسوفت",
+          "itemIds": [
+            "p3"
+          ],
+          "evidence": "ينتهي العقد في الربع 1 ويجب تجديده في الربع 4",
+          "suggestion": "إعادة جدولة بند p3 إلى الربع 1."
+        }
+      ],
+      "adjustments": [
+        {
+          "id": "adj-1",
+          "kind": "reschedule_item",
+          "itemId": "p3",
+          "title": "تجديد تراخيص برمجيات مايكروسوفت",
+          "rationale": "يجب تجديد الترخيص قبل انتهاء العقد في الربع 1.",
+          "params": {
+            "expectedQuarter": 1
+          }
+        },
+        {
+          "id": "adj-2",
+          "kind": "split_item",
+          "itemId": "p1",
+          "title": "الحراسات الأمنية لجميع المباني",
+          "rationale": "يمكن تقسيم الحراسات إلى فترات زمنية مختلفة لتخفيف العبء في الربع الأول.",
+          "params": {
+            "splitTitles": [
+              "الحراسات الأمنية للمباني 1",
+              "الحراسات الأمنية للمباني 2"
+            ]
+          }
+        },
+        {
+          "id": "adj-3",
+          "kind": "merge_items",
+          "itemId": "p4",
+          "title": "توريد أجهزة حاسب محمولة",
+          "rationale": "يمكن دمج البنود لتقليل التكرار وتحسين الكفاءة.",
+          "params": {
+            "relatedItemIds": [
+              "p5"
+            ]
+          }
+        }
+      ],
+      "departmentLoad": [
+        {
+          "department": "إدارة الخدمات العامة",
+          "items": 3,
+          "budget": 13450000,
+          "share": 73
+        },
+        {
+          "department": "تقنية المعلومات",
+          "items": 2,
+          "budget": 2600000,
+          "share": 27
+        }
+      ],
+      "quarterRisk": [
+        {
+          "quarter": 1,
+          "items": 4,
+          "budget": 14650000,
+          "risk": "high",
+          "note": "تكدس كبير في الربع الأول."
+        },
+        {
+          "quarter": 2,
+          "items": 0,
+          "budget": 0,
+          "risk": "low",
+          "note": "لا توجد بنود."
+        },
+        {
+          "quarter": 3,
+          "items": 1,
+          "budget": 1000000,
+          "risk": "medium",
+          "note": "بند واحد في الربع الثالث."
+        },
+        {
+          "quarter": 4,
+          "items": 1,
+          "budget": 1100000,
+          "risk": "medium",
+          "note": "بند واحد في الربع الرابع."
+        }
+      ]
+    }
+  }
+]

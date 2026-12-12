@@ -1,0 +1,38 @@
+{
+  "name": "price-platform-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3310",
+    "build": "next build",
+    "start": "next start -p 3310",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@emotion/cache": "^11.14.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@gsap/react": "^2.1.2",
+    "@mui/material": "^9.6.0",
+    "@mui/material-nextjs": "^9.6.0",
+    "@mui/stylis-plugin-rtl": "^9.6.0",
+    "@mui/x-charts": "^9.18.1",
+    "@tanstack/react-query": "^5.100.14",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.17.0",
+    "motion": "^12.43.0",
+    "next": "16.2.6",
+    "next-intl": "^4.13.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "stylis": "^4.4.0",
+    "zustand": "^5.0.14"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/stylis": "^4.2.7",
+    "typescript": "^5"
+  }
+}

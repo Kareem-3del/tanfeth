@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>إدارتي — تحديثات صفحة مدير الإدارة</title>
+<style>
+@font-face{font-family:"Alexandria";src:url("../../commercial/fonts/Alexandria-Regular.ttf");font-weight:400;}
+@font-face{font-family:"Alexandria";src:url("../../commercial/fonts/Alexandria-Regular.ttf");font-weight:500;}
+@font-face{font-family:"Alexandria";src:url("../../commercial/fonts/Alexandria-Bold.ttf");font-weight:600;}
+@font-face{font-family:"Alexandria";src:url("../../commercial/fonts/Alexandria-Bold.ttf");font-weight:700;}
+@font-face{font-family:"Alexandria";src:url("../../commercial/fonts/Alexandria-ExtraBold.ttf");font-weight:800;}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url("../../commercial/fonts/IBMPlexSansArabic-Regular.ttf");font-weight:400;}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url("../../commercial/fonts/IBMPlexSansArabic-Medium.ttf");font-weight:500;}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url("../../commercial/fonts/IBMPlexSansArabic-SemiBold.ttf");font-weight:600;}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url("../../commercial/fonts/IBMPlexSansArabic-Bold.ttf");font-weight:700;}
+:root {
+  --green: #00665E; --green-deep: #004A44; --forest: #337349; --leaf: #6CB56E;
+  --ink: #111A1B; --ink-muted: #4B5654; --ink-faint: #8A9391;
+  --line: #E1E5E3; --mist: #F4F5F4; --green-wash: #EEF6F4;
+}
+@page { size: A4; margin: 16mm 15mm 18mm; }
+@page :first { margin: 0; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: "IBM Plex Sans Arabic", "Geeza Pro", sans-serif; font-size: 10.3pt; line-height: 1.85; color: var(--ink); background: #fff; }
+h1, h2, h3 { font-family: "Alexandria", "IBM Plex Sans Arabic", sans-serif; line-height: 1.45; margin: 0; }
+p { margin: 0 0 3mm; }
+b { font-weight: 600; }
+
+.cover { height: 297mm; width: 210mm; position: relative; overflow: hidden; background: var(--green-deep); color: #fff; padding: 26mm 22mm; display: flex; flex-direction: column; page-break-after: always; }
+.cover .band { position: absolute; inset-inline-start: 0; top: 0; bottom: 0; width: 9mm; background: linear-gradient(var(--leaf), var(--forest) 50%, var(--green)); }
+.cover .brand { font-family: "Alexandria"; font-size: 15pt; font-weight: 700; }
+.cover .brand span { display: block; font-family: "IBM Plex Sans Arabic"; font-weight: 400; font-size: 10pt; color: #A9D5C9; }
+.cover .mid { margin: auto 0; }
+.cover .kicker { color: #9ED9A6; font-size: 11pt; margin-bottom: 5mm; }
+.cover h1 { font-size: 44pt; font-weight: 800; margin-bottom: 5mm; }
+.cover .subtitle { font-size: 14.5pt; color: #D6ECE6; max-width: 150mm; line-height: 1.7; }
+.cover .rule { width: 34mm; height: 3px; background: var(--leaf); margin: 10mm 0; }
+.cover .desc { font-size: 10.8pt; color: #C4E0D8; max-width: 150mm; }
+.cover .meta { display: flex; gap: 14mm; font-size: 9.5pt; color: #A9D5C9; border-top: 1px solid rgba(255,255,255,.18); padding-top: 6mm; }
+.cover .meta b { display: block; color: #fff; font-size: 10.5pt; }
+
+section.chapter { page-break-before: always; }
+.eyebrow { color: var(--green); font-size: 9pt; font-weight: 600; letter-spacing: .02em; margin-bottom: 1.5mm; }
+h2 { font-size: 19pt; font-weight: 700; color: var(--ink); margin-bottom: 3mm; }
+h3 { font-size: 12.5pt; font-weight: 600; color: var(--green-deep); margin: 6mm 0 2mm; }
+.lead { font-size: 11.2pt; color: var(--ink-muted); margin-bottom: 6mm; max-width: 165mm; }
+
+figure { margin: 0 0 5mm; break-inside: avoid; }
+figure img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 3mm; background: #fff; }
+figure.page img { border-radius: 2mm; }
+figcaption { font-size: 8.6pt; color: var(--ink-faint); margin-top: 1.8mm; }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; align-items: start; break-inside: avoid; }
+.split.narrow { grid-template-columns: 78mm 1fr; }
+.split.wide-img { grid-template-columns: 1.15fr 1fr; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; align-items: start; }
+.phones { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; padding: 0 18mm; }
+.phones img { border-radius: 6mm; }
+
+ul.points { margin: 0 0 4mm; padding: 0; list-style: none; }
+ul.points li { position: relative; padding-inline-start: 5.5mm; margin-bottom: 2.2mm; }
+ul.points li::before { content: ""; position: absolute; inset-inline-start: 0; top: 2.6mm; width: 2.2mm; height: 2.2mm; border-radius: 50%; background: var(--leaf); }
+
+.callout { background: var(--green-wash); border-inline-start: 3px solid var(--green); border-radius: 2mm; padding: 3.5mm 5mm; margin: 4mm 0 5mm; font-size: 10pt; break-inside: avoid; }
+.callout .q { font-family: "Alexandria"; font-weight: 500; color: var(--green-deep); }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 4mm 0 7mm; }
+.card { border: 1px solid var(--line); border-radius: 3mm; padding: 4.5mm 5mm; break-inside: avoid; }
+.card .k { font-size: 8.6pt; color: var(--green); font-weight: 600; }
+.card h4 { font-family: "Alexandria"; font-size: 11.5pt; font-weight: 600; margin: 1mm 0 2mm; }
+.card p { font-size: 9.4pt; color: var(--ink-muted); margin: 0; line-height: 1.75; }
+
+table { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 3mm 0 5mm; break-inside: avoid; }
+th { text-align: start; font-weight: 600; color: var(--ink-muted); font-size: 8.8pt; background: var(--mist); padding: 2.4mm 3mm; border-bottom: 1px solid var(--line); }
+td { padding: 2.4mm 3mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+.mono { font-family: "SF Mono", Menlo, monospace; font-size: 8.6pt; direction: ltr; unicode-bidi: embed; color: var(--ink); }
+
+.legend { display: flex; gap: 6mm; font-size: 9.2pt; margin: 1mm 0 4mm; flex-wrap: wrap; }
+.legend span::before { content: ""; display: inline-block; width: 2.6mm; height: 2.6mm; border-radius: 50%; margin-inline-end: 1.6mm; vertical-align: middle; background: var(--c); }
+
+ol.steps { margin: 0 0 4mm; padding-inline-start: 6mm; }
+ol.steps li { margin-bottom: 2mm; }
+.toc { list-style: none; padding: 0; margin: 4mm 0 0; }
+.toc li { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--line); padding: 2mm 0; font-size: 10.6pt; }
+.toc li span { color: var(--ink-faint); font-size: 9pt; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="band"></div>
+  <div class="brand">تنفيذ<span>منصة إدارة المنافسات والمشتريات والعقود</span></div>
+  <div class="mid">
+    <div class="kicker">تحديثات المنصة · نوفمبر ٢٠٢٦</div>
+    <h1>إدارتي</h1>
+    <p class="subtitle">صفحة واحدة يدير منها مدير الإدارة فريقه ومؤشراته وعمل إدارته، وتتغيّر بحسب طبيعة الإدارة.</p>
+    <div class="rule"></div>
+    <p class="desc">يستعرض هذا المستند ما أُضيف إلى صفحة «إدارتي» في هذا الإصدار، بلقطات من بيئة العرض لثلاث إدارات: العقود والمشتريات والتحول الرقمي، وكيف تجرّبونها بأنفسكم.</p>
+  </div>
+  <div class="meta">
+    <div><b>المتطلب</b>FR-HM-021</div>
+    <div><b>البيئة</b>demo.tanfeeth.io</div>
+    <div><b>التاريخ</b>نوفمبر ٢٠٢٦</div>
+  </div>
+</div>
+
+<section>
+  <div class="eyebrow">ملخص الإصدار</div>
+  <h2>ما الذي تغيّر</h2>
+  <p class="lead">كان مدير الإدارة يتنقّل بين المهام والعقود والمشاريع ومؤشرات الأداء ليعرف حال إدارته. أصبحت «إدارتي» تجمع ذلك كله في صفحة واحدة، وتبدأ بما يحتاج قراره اليوم.</p>
+
+  <div class="cards">
+    <div class="card"><div class="k">١</div><h4>موجز اليوم</h4><p>جملة واحدة في أعلى الصفحة تقول للمدير ما ينتظره اليوم: معاملاته، وما يقترب من نهايته، ومتأخرات فريقه.</p></div>
+    <div class="card"><div class="k">٢</div><h4>«بانتظار إجرائك»</h4><p>المعاملات المحالة إلى المدير نفسه في لوحة مستقلة عن مهام الفريق، والأقرب استحقاقًا أولًا.</p></div>
+    <div class="card"><div class="k">٣</div><h4>عمل الإدارة بحسب نوعها</h4><p>مدير العقود يرى عقود الجهة، ومدير المشتريات يرى المشاريع الجارية، والإدارة الطالبة ترى بنود خطتها.</p></div>
+    <div class="card"><div class="k">٤</div><h4>عدّادات تصفّي القائمة</h4><p>كل عدّاد في قسم العمل زرٌّ يعرض ما تحته مباشرة، مثل العقود التي تنتهي خلال ٦٠ يومًا.</p></div>
+    <div class="card"><div class="k">٥</div><h4>الفريق وإنجازه</h4><p>لكل موظف مهامه المفتوحة والمتأخرة وما أنجزه في آخر ٣٠ يومًا، ونسبة أدائه بلون يدل على حاله.</p></div>
+    <div class="card"><div class="k">٦</div><h4>ثلاث إدارات للعرض</h4><p>العقود والمشتريات والتحول الرقمي، لكلٍّ مديرها وفريقها ومهامها ومؤشراتها، ويُنتقل بينها من «تبديل الحساب».</p></div>
+  </div>
+
+  <h3>محتويات المستند</h3>
+  <ul class="toc">
+    <li>أعلى الصفحة: الموجز ومؤشرات الإدارة <span>٢</span></li>
+    <li>«بانتظار إجرائك» <span>٣</span></li>
+    <li>عمل الإدارة بحسب نوعها: العقود، المشتريات، الإدارة الطالبة <span>٤–٦</span></li>
+    <li>الفريق ومهامه <span>٧–٨</span></li>
+    <li>سجلّ الإدارات <span>٩</span></li>
+    <li>على الجوال <span>١٠</span></li>
+    <li>جرّبها بنفسك: حسابات العرض <span>١١</span></li>
+  </ul>
+</section>
+
+<section class="chapter">
+  <div class="eyebrow">١ · أعلى الصفحة</div>
+  <h2>الموجز ومؤشرات الإدارة</h2>
+  <p class="lead">أول ما يقرؤه المدير عند فتح الصفحة جملة واحدة تلخّص يومه، تحتها أربعة أرقام تصف حال الإدارة.</p>
+
+  <figure class="page"><img src="shots/cdm-top.png"><figcaption>إدارة العقود: الموجز يذكر ما بانتظار المدير، والعقود التي تنتهي خلال ٦٠ يومًا، والمهام المتأخرة لدى الفريق.</figcaption></figure>
+
+  <h3>كيف يُكتب الموجز</h3>
+  <ul class="points">
+    <li>يحيّي المدير باسمه بحسب الوقت (صباح الخير، مساء الخير)، ثم يذكر ما ينتظره بالترتيب: معاملاته، وبنود الخطة التي تنتظر اعتماده، والعقود التي تقترب من نهايتها، والمشاريع في الاعتماد (للمشتريات)، ثم متأخرات الفريق.</li>
+    <li>لا يذكر إلا ما فيه شيء؛ فإن لم يكن هناك ما ينتظر قال ذلك صراحة.</li>
+    <li>لا يعدّ الشيء مرتين: إذا كانت مهمة اعتماد بنود الخطة ضمن «بانتظار إجرائك» فلا تُذكر البنود وحدها مرة أخرى.</li>
+    <li>زر «ابدأ بما ينتظرك» ينقل المدير مباشرة إلى لوحة معاملاته.</li>
+  </ul>
+
+  <h3>الأرقام الأربعة</h3>
+  <table>
+    <tr><th style="width:28%">الرقم</th><th>ما يعنيه</th></tr>
+    <tr><td>الفريق</td><td>عدد موظفي الإدارة وفروعها.</td></tr>
+    <tr><td>مهام مفتوحة</td><td>كل ما لم يُنجز لدى الفريق، بما فيه المحال إلى المدير.</td></tr>
+    <tr><td>متأخرة</td><td>المهام التي تجاوزت موعد استحقاقها، بلون التنبيه.</td></tr>
+    <tr><td>أداء الإدارة %</td><td>درجة بطاقة أداء الإدارة للسنة الحالية من وحدة مؤشرات الأداء.</td></tr>
+  </table>
+</section>
+
+<section class="chapter">
+  <div class="eyebrow">٢ · ما ينتظر المدير</div>
+  <h2>«بانتظار إجرائك»</h2>
+  <p class="lead">المعاملات المحالة إلى المدير نفسه صارت في لوحة مستقلة في أعلى العمود الرئيسي، منفصلة عن مهام فريقه، حتى لا يضيع قراره بين أعمال الآخرين.</p>
+
+  <figure><img src="shots/dgt-queue.png"><figcaption>مديرة التحول الرقمي: معاملة واحدة، اعتماد بنود إدارتها في الخطة السنوية.</figcaption></figure>
+
+  <ul class="points">
+    <li>الأقرب استحقاقًا أولًا، وعلى كل معاملة حالتها: متأخرة، قيد التنفيذ، لم تبدأ.</li>
+    <li>تحت العنوان سطر يقول كم معاملة أُحيلت وكم منها تجاوز موعده.</li>
+    <li>كل سطر يبيّن مصدره: «معاملة من سير العمل» تُفتح في موضع إجرائها مباشرة (اعتماد بند، اعتماد مشروع، بتّ في طلب)، و«مهمة مسندة» تُفتح في صفحة المهام.</li>
+    <li>تظهر أول خمس معاملات، والبقية بزر «عرض … معاملات أخرى».</li>
+  </ul>
+
+  <h3>الفرق بينها وبين «مهام الفريق»</h3>
+  <table>
+    <tr><th style="width:24%"></th><th>«بانتظار إجرائك»</th><th>«مهام الفريق»</th></tr>
+    <tr><td>لمن</td><td>ما أُحيل إلى المدير نفسه.</td><td>ما لدى موظفي الإدارة وفروعها.</td></tr>
+    <tr><td>مكانها</td><td>أعلى العمود الرئيسي، وأول الصفحة على الجوال.</td><td>تحت لوحة الفريق.</td></tr>
+    <tr><td>سؤالها</td><td>ما الذي يحتاج قراري اليوم؟</td><td>أين يتأخر العمل لدى فريقي؟</td></tr>
+  </table>
+  <div class="callout"><span class="q">لماذا فصلناها:</span> حين كانت معاملات المدير ضمن مهام الفريق، كان اعتمادٌ ينتظره يختفي بين عشرات المهام المسندة لغيره. الآن يراه أول ما يفتح الصفحة، والموجز يدلّه عليه.</div>
+</section>
+
+<section class="chapter">
+  <div class="eyebrow">٣ · عمل الإدارة بحسب نوعها</div>
+  <h2>إدارة العقود: عقود الجهة كلها</h2>
+  <p class="lead">إدارة العقود مسؤولة عن عقود الجهة جميعها، فيعرض لها القسم كل العقود القائمة، ويبدأ بما يقترب من نهايته لأنه أول ما يحتاج تصرّفًا: تمديد أو استلام أو إقفال.</p>
+
+  <div class="pair">
+    <figure><img src="shots/cdm-contracts.png"><figcaption>العرض الافتراضي: العقود التي تنتهي قريبًا أولًا، مع شريط نسبة الإنجاز.</figcaption></figure>
+    <figure><img src="shots/cdm-contracts-filter.png"><figcaption>بعد الضغط على «تجاوزت تاريخ انتهائها»: يظهر أولها هنا والبقية في القائمة الكاملة.</figcaption></figure>
+  </div>
+
+  <h3>العدّاد هو الفلتر</h3>
+  <ul class="points">
+    <li>العدّادات الأربعة (كل العقود القائمة، تنتهي خلال ٦٠ يومًا، تجاوزت تاريخ انتهائها، موقوفة) أزرار؛ الضغط على أحدها يعرض عقوده، والضغط عليه مرة ثانية يعيد العرض الكامل.</li>
+    <li>ترتيب العقود: ما ينتهي قريبًا، ثم الموقوف، ثم ما تجاوز تاريخه (الأحدث أولًا)، ثم الساري.</li>
+    <li>في أسفل القائمة جملة صريحة: «يظهر هنا أول ٦ من ١١٣، والبقية في القائمة الكاملة»، ورابط «كل العقود» يفتح السجل كاملًا.</li>
+  </ul>
+</section>
+
+<section class="chapter">
+  <div class="eyebrow">٣ · عمل الإدارة بحسب نوعها</div>
+  <h2>إدارة المشتريات: مشاريع الجهة الجارية</h2>
+  <p class="lead">مدير المشتريات يدير طرح المنافسات لكل إدارات الجهة، فيرى في صفحته المشاريع الجارية كلها، ويبدأ العرض بما ينتظر الاعتماد.</p>
+
+  <figure class="page"><img src="shots/proc-top.png"><figcaption>صفحة مدير المشتريات: الموجز يذكر المشاريع في الاعتماد والمهام المتأخرة لدى الفريق، ومعه أداء الإدارة.</figcaption></figure>
+
+  <div class="split wide-img">
+    <figure><img src="shots/proc-work.png"><figcaption>مشاريع الجهة الجارية بعدّاداتها: في الاعتماد، في الطرح والتقييم، تمت ترسيتها.</figcaption></figure>
+    <div>
+      <h3 style="margin-top:0">ما يراه مدير المشتريات</h3>
+      <ul class="points">
+        <li>كل المشاريع الجارية في الجهة، مهما كانت الإدارة الطالبة.</li>
+        <li>يبدأ العرض بما في الاعتماد، ومنه ما أُعيد للتعديل إلى صاحبه، ثم تصفّي العدّادات ما في الطرح والتقييم أو ما تمت ترسيته.</li>
+        <li>على كل مشروع رقمه والإدارة الطالبة وتاريخ إرساله وحالته.</li>
+        <li>لوحة الفريق ومهامه بالشكل نفسه في كل الإدارات، فينتقل المدير بين الصفحات دون تعلّم جديد.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="eyebrow">٣ · عمل الإدارة بحسب نوعها</div>
+  <h2>الإدارة الطالبة: بنود خطتها</h2>
+  <p class="lead">الإدارات الأخرى، كالتحول الرقمي، تطلب احتياجها عبر الخطة السنوية، فيعرض لها القسم بنود خطتها التي رفعها موظفوها، ويبدأ بما ينتظر اعتماد المدير.</p>
+
+  <figure class="page"><img src="shots/dgt-top.png"><figcaption>صفحة مديرة التحول الرقمي: معاملة واحدة بانتظارها ومتأخرات الفريق، وأداء الإدارة.</figcaption></figure>
+
+  <div class="split wide-img">
+    <figure><img src="shots/dgt-plan.png"><figcaption>بنود خطة الإدارة: بندان ينتظران الاعتماد، وبند أُعيد بملاحظات، وبند مخطط.</figcaption></figure>
+    <div>
+      <h3 style="margin-top:0">حالات البند بلغة المدير</h3>
+      <table>
+        <tr><th>الحالة</th><th>معناها</th></tr>
+        <tr><td>ينتظر اعتمادك</td><td>رفعه موظف ويحتاج قرار المدير.</td></tr>
+        <tr><td>أُعيد بملاحظات</td><td>ردّه المدير إلى صاحبه بسبب مكتوب.</td></tr>
+        <tr><td>مخطط</td><td>اعتمده المدير وصار في خطة الإدارة.</td></tr>
+        <tr><td>متأخرة</td><td>بند تأخّر عن الخطة.</td></tr>
+      </table>
+      <p>على كل بند ربع السنة المخطط له وسنة الخطة وتاريخ رفعه. ورابط «الخطة السنوية» يفتح الخطة كاملة.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="eyebrow">٤ · الفريق</div>
+  <h2>الفريق: حمله وإنجازه وأداؤه</h2>
+  <p class="lead">لوحة الفريق تجيب عن سؤال المدير اليومي: من مشغول، ومن متأخر، ومن أنجز. والضغط على أي موظف يعرض مهامه وحده.</p>
+
+  <div class="split narrow">
+    <figure><img src="shots/cdm-team.png"><figcaption>فريق إدارة العقود: المدير ونائبه وأربعة موظفين، أحدهم مدير فرع.</figcaption></figure>
+    <div>
+      <h3 style="margin-top:0">ما في كل سطر</h3>
+      <ul class="points">
+        <li><b>الدور</b>: «مدير الإدارة» و«نائب المدير» بشارة خضراء، و«مدير الفرع» أو «نائب مدير الفرع» بشارة محايدة لمن يدير فرعًا تابعًا. ويُعلَّم المدير بـ«(أنت)».</li>
+        <li><b>مفتوحة</b> و<b>متأخرة</b>: حمل الموظف الآن.</li>
+        <li><b>أنجز</b> (جديد): ما أنجزه في آخر ٣٠ يومًا، حتى لا يُقاس الموظف بما عليه فقط.</li>
+        <li><b>الأداء</b>: درجة بطاقة أدائه من مؤشراته الفردية، ويظهر «—» لمن ليس له مؤشر.</li>
+        <li><b>إسناد مهمة</b>: الأيقونة في طرف السطر تفتح نموذج الإسناد لهذا الموظف مباشرة.</li>
+      </ul>
+      <h3>لون الأداء</h3>
+      <div class="legend">
+        <span style="--c:#2E7D4F">١٠٠٪ فأكثر: حقّق المستهدف</span>
+        <span style="--c:#B7791F">٨٠–٩٩٪: قريب منه</span>
+        <span style="--c:#A0412D">أقل من ٨٠٪: بعيد عنه</span>
+      </div>
+      <p>يُحسب اللون من النسبة المعروضة نفسها، فلا تظهر «١٠٠٪» بلون التنبيه.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="eyebrow">٤ · الفريق</div>
+  <h2>مهام الفريق</h2>
+  <p class="lead">كل ما لدى الفريق من مهام في قائمة واحدة، المتأخرة أولًا. ومهام المدير نفسه لا تتكرر هنا لأنها في «بانتظار إجرائك».</p>
+
+  <div class="split narrow">
+    <figure><img src="shots/cdm-tasks.png"><figcaption>مهام فريق العقود: المتأخرة، ثم ما قيد التنفيذ، ثم ما لم يبدأ.</figcaption></figure>
+    <div>
+      <ul class="points">
+        <li>تحت كل مهمة اسم صاحبها ونوعها وتاريخ استحقاقها.</li>
+        <li>«مهمة مسندة» هي ما أسنده المدير أو نائبه من الصفحة نفسها، و«معاملة من سير العمل» هي ما أنشأته المنصة تلقائيًا عند خطوة تحتاج إجراء.</li>
+        <li>المعاملة تُفتح في موضع إجرائها مباشرة، والمهمة المسندة تُفتح في صفحة المهام.</li>
+        <li>اختيار موظف من لوحة الفريق يحصر القائمة في مهامه، ويشمل ذلك المدير إن اختار نفسه.</li>
+        <li>زر «إسناد مهمة» في أعلى الصفحة يتيح للمدير ونائبه إسناد مهمة لأي موظف في الإدارة وفروعها.</li>
+      </ul>
+      <div class="callout"><span class="q">الإسناد بحكم المقعد:</span> من يشغل مقعد مدير الإدارة أو نائبه يسند المهام لفريقه دون صلاحية إضافية، فإذا تغيّر شاغل المقعد انتقلت الأداة معه.</div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="eyebrow">٥ · إعدادات الجهة</div>
+  <h2>سجلّ الإدارات</h2>
+  <p class="lead">من «إعدادات الجهة ← الإدارات» يُضبط الهيكل الذي تقوم عليه «إدارتي»: الإدارات وأنواعها وفروعها، ومن يديرها، ومن يعمل فيها.</p>
+
+  <figure class="page"><img src="shots/departments.png"><figcaption>سجل الإدارات: الإدارات الثلاث التجريبية بأنواعها ومديريها وعدد أعضائها وفروعها.</figcaption></figure>
+
+  <ul class="points">
+    <li>سطر في أعلى السجل يشرح لماذا يهمّ ضبطه: من الإدارات تُرفع بنود الخطة، ومديروها يعتمدونها.</li>
+    <li>عدّاد «بلا مدير» يذكر ما يترتب على ذلك: طلبات الإدارة متوقفة حتى يُعيَّن لها مدير.</li>
+    <li>تنبيه أصفر يسمّي الإدارات التي فيها مدير أو نائب غير مسجّل في قائمة أعضائها، ويفتح كل واحدة لضبطها.</li>
+    <li>نوع الإدارة (العقود، المشتريات، طالبة) هو ما يحدّد ما تعرضه «إدارتي» لمديرها.</li>
+  </ul>
+</section>
+
+<section class="chapter">
+  <div class="eyebrow">٦ · على الجوال</div>
+  <h2>الصفحة نفسها على الجوال</h2>
+  <p class="lead">على الشاشة الصغيرة تُرتَّب الصفحة بحسب الأولوية: الموجز والأرقام، ثم «بانتظار إجرائك»، ثم الفريق ومهامه، ثم عمل الإدارة.</p>
+
+  <div class="phones">
+    <figure><img src="shots/mobile-1.png"><figcaption>أعلى الصفحة: الموجز والأرقام الأربعة، ثم «بانتظار إجرائك».</figcaption></figure>
+    <figure><img src="shots/mobile-2.png"><figcaption>الفريق ومهامه. يُخفى عمود «أنجز» على الجوال لإفساح الاسم والدور.</figcaption></figure>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="eyebrow">٧ · جرّبها بنفسك</div>
+  <h2>حسابات العرض</h2>
+  <p class="lead">في بيئة العرض ثلاث إدارات جاهزة، لكلٍّ مديرها ونائبها وموظفوها، ومهام مسندة بين متأخرة وقيد التنفيذ ومنجزة، ومؤشرات أداء للإدارة ولكل موظف بقراءات من يونيو إلى أكتوبر.</p>
+
+  <table>
+    <tr><th style="width:24%">الإدارة</th><th style="width:34%">المدير</th><th>ما تعرضه «إدارتي»</th></tr>
+    <tr><td>إدارة العقود — تجريبية</td><td>حساب المسؤول <span class="mono">admin@example.com</span></td><td>عقود الجهة كلها، وفريق من ستة موظفين وفرع لمتابعة الضمانات.</td></tr>
+    <tr><td>إدارة المشتريات — تجريبية</td><td>خالد المطيري <span class="mono">proc.manager@example.com</span></td><td>مشاريع الجهة الجارية، وفريق من خمسة موظفين.</td></tr>
+    <tr><td>إدارة التحول الرقمي — تجريبية</td><td>ريم الزهراني <span class="mono">itd.manager@example.com</span></td><td>بنود خطة الإدارة، وفريق من أربعة موظفين.</td></tr>
+  </table>
+
+  <figure><img src="shots/switcher.png"><figcaption>مجموعة «الإدارات (إدارتي)» في نافذة «تبديل الحساب»، وتحت كل اسم ما يفعله.</figcaption></figure>
+
+  <h3>خطوات التجربة</h3>
+  <ol class="steps">
+    <li>ادخل إلى <span class="mono">demo.tanfeeth.io</span> بحساب المسؤول، ثم افتح «إدارتي» من القائمة الجانبية.</li>
+    <li>اضغط «ابدأ بما ينتظرك» في الموجز، ثم اضغط عدّاد «تنتهي خلال ٦٠ يومًا» في قسم العقود.</li>
+    <li>اختر موظفًا من لوحة الفريق لترى مهامه وحده، ثم أسند إليه مهمة من الأيقونة في سطره.</li>
+    <li>من قائمة المستخدم في الأعلى اختر «تبديل الحساب (عرض)»، ثم مدير المشتريات أو مديرة التحول الرقمي من مجموعة «الإدارات»، لترى كيف تتغيّر الصفحة بحسب نوع الإدارة.</li>
+  </ol>
+</section>
+
+</body>
+</html>

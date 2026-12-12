@@ -1,0 +1,21 @@
+name: tanfeeth-lab
+
+# Booklet Lab. Not published on any host port: only the edge proxy (tanfeeth-proxy) reaches it, behind a password.
+services:
+  lab:
+    build: ./booklet-lab
+    image: booklet-lab:latest
+    container_name: tanfeeth-lab
+    restart: unless-stopped
+    env_file: .env.lab
+    volumes:
+      - lab-data:/data
+    networks:
+      - tanfeeth-net
+
+volumes:
+  lab-data:
+
+networks:
+  tanfeeth-net:
+    external: true

@@ -1,0 +1,345 @@
+[
+  {
+    "id": "smart-fill",
+    "title": "التعبئة الذكية — حقل «نطاق العمل»",
+    "ms": 11167,
+    "calls": [
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "model": "gpt-4o-mini"
+      }
+    ],
+    "error": null,
+    "output": {
+      "value": "تأمين خدمات الحراسات الأمنية على مدار الساعة لعدد 6 مبانٍ تابعة للجهة الرئيسية وفروعها في مدن الرياض وجدة والدمام، وذلك لمدة ثلاث سنوات، وفق متطلبات الجهة ومعايير الجودة والسلامة المعتمدة لديها.",
+      "generatedBy": "ai"
+    }
+  },
+  {
+    "id": "refactor",
+    "title": "إعادة صياغة حقل «الشروط الخاصة»",
+    "ms": 8267,
+    "calls": [
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "model": "gpt-4o-mini"
+      }
+    ],
+    "error": null,
+    "output": {
+      "value": "يجب أن تكون الشركة حاصلة على ترخيص من الأمن العام، وأن يكون جميع الحراس من الجنسية السعودية، مع عدم السماح بالغياب، وفي حال غياب أي حارس يتم الخصم من مستحقات الشركة، كما يجب توفير مشرف في كل موقع وتركيب كاميرات مراقبة.",
+      "generatedBy": "ai"
+    }
+  },
+  {
+    "id": "compliance-audit",
+    "title": "تدقيق ضوابط كفاءة الإنفاق (جزء من وثيقة الحراسات)",
+    "ms": 120422,
+    "calls": [],
+    "error": "APIConnectionTimeoutError: Request timed out."
+  },
+  {
+    "id": "boq",
+    "title": "توليد جدول الكميات من وصف المشروع",
+    "ms": 90386,
+    "calls": [],
+    "error": "RfpGenerationFailedError: تعذّر الاتصال بخدمة الذكاء لجداول الكميات — حاول مرة أخرى"
+  },
+  {
+    "id": "inquiry-advisor",
+    "title": "مستشار الاستفسارات (تصنيف + تعارض مع إجابة سابقة)",
+    "ms": 21959,
+    "calls": [
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "model": "gpt-5-mini"
+      }
+    ],
+    "error": null,
+    "output": {
+      "available": true,
+      "category": "contractual",
+      "categoryReason": "يتعلق السؤال بنسبة الضمان الابتدائي، وهو من أنواع الضمانات التي تندرج تحت شروط المنافسة التعاقدية.",
+      "conflicts": [
+        {
+          "inquiryId": "inq-101",
+          "reason": "الإجابة السابقة صرّحت أن الضمان 2% من قيمة العرض ولا يُقبل أقل منها، بينما تُجيز الإجابة المقترحة 1% للجميع، وهو تعارض مباشر."
+        }
+      ]
+    }
+  },
+  {
+    "id": "questionnaire",
+    "title": "توليد استبيان العرض من الشروط والمعايير",
+    "ms": 131562,
+    "calls": [
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "model": "gpt-5"
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "model": "gpt-5"
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "model": "gpt-5"
+      },
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "model": "gpt-5"
+      }
+    ],
+    "error": null,
+    "output": [
+      {
+        "text": "هل لدى المنشأة ترخيص ساري من الأمن العام لمزاولة نشاط الحراسة الأمنية؟",
+        "answerType": "boolean",
+        "criterionTitle": null,
+        "basis": "الشرط الخاص الأوّل: «ترخيص ساري من الأمن العام لمزاولة نشاط الحراسة»",
+        "requirement": "essential",
+        "id": "q1",
+        "detail": {
+          "label": "رقم الترخيص وتاريخ إصداره وتاريخ نهاية سريانه",
+          "answerType": "text",
+          "showWhen": "yes",
+          "placeholder": "مثال: ترخيص رقم 12345 — صادر 2023-01-15 — ساري حتى 2026-01-14",
+          "id": "q1d"
+        }
+      },
+      {
+        "text": "كم عامًا من الخبرة لدى المنشأة في مشاريع حكومية مماثلة في مجار الحراسة الأمنية؟",
+        "answerType": "number",
+        "criterionTitle": null,
+        "basis": "الشرط الخاص الثالث: «خبرة لا تقل عن 5 سنوات في مشاريع حكومية مماثلة»",
+        "unit": "سنة",
+        "requirement": "essential",
+        "id": "q2",
+        "detail": {
+          "label": "أسماء المشاريع الحكومية المماثلة المنفّذة والشركات المنفذة وتاريخها",
+          "answerType": "text",
+          "showWhen": "always",
+          "placeholder": "مشروع — الجهة — السنة",
+          "id": "q2d"
+        }
+      },
+      {
+        "text": "هل لدى المنشأة سجل تجاري ساري المفعول؟",
+        "answerType": "boolean",
+        "criterionTitle": null,
+        "basis": "حقل السجلات والشهادات المطلوبة: السجل التجاري",
+        "requirement": "essential",
+        "id": "q3",
+        "detail": {
+          "label": "رقم السجل التجاري وتاريخ نهايته",
+          "answerType": "text",
+          "showWhen": "yes",
+          "placeholder": "مثال: 1012345678 — ينتهي 2027-03-31",
+          "id": "q3d"
+        }
+      },
+      {
+        "text": "هل لدى المنشأة شهادة زكاة دخل سارية المفعول؟",
+        "answerType": "boolean",
+        "criterionTitle": null,
+        "basis": "حقل الشهادات المطلوبة: شهادة الزكاة",
+        "allowNotApplicable": true,
+        "requirement": "essential",
+        "id": "q4",
+        "detail": {
+          "label": "رقم الشهادة وتاريخ انتهائها",
+          "answerType": "text",
+          "showWhen": "yes",
+          "placeholder": "مثال: Z-98765 — تنتهي 2027-01-31",
+          "id": "q4d"
+        }
+      },
+      {
+        "text": "هل لدى المنشأة شهادة تسجيل في التأمينات الاجتماعية (GOSI) سارية؟",
+        "answerType": "boolean",
+        "criterionTitle": null,
+        "basis": "حقل الشهادات المطلوبة: شهادة التأمينات (GOSI)",
+        "requirement": "essential",
+        "id": "q5",
+        "detail": {
+          "label": "رقم الشهادة وتاريخ انتهائها",
+          "answerType": "text",
+          "showWhen": "yes",
+          "placeholder": "مثال: GOSI-12345678 — تنتهي 2027-06-30",
+          "id": "q5d"
+        }
+      },
+      {
+        "text": "هل لدى المنشأة ترخيص الأمن العام لمزاولة نشاط الحراسات الأمنية ساري المفعول؟",
+        "answerType": "boolean",
+        "criterionTitle": null,
+        "basis": "حقل التراخيص المطلوبة: ترخيص الأمن العام",
+        "requirement": "essential",
+        "id": "q6",
+        "detail": {
+          "label": "رقم الترخيص وتاريخ انتهائه",
+          "answerType": "text",
+          "showWhen": "yes",
+          "placeholder": "مثال: P-456789 — ينتهي 2027-02-28",
+          "id": "q6d"
+        }
+      },
+      {
+        "text": "هل لدى المنشأة شهادة سعودة سارية المفعول؟",
+        "answerType": "boolean",
+        "criterionTitle": null,
+        "basis": "حقل الشهادات المطلوبة: شهادة السعودة",
+        "allowNotApplicable": true,
+        "requirement": "essential",
+        "id": "q7",
+        "detail": {
+          "label": "رقم الشهادة وتاريخ انتهائها",
+          "answerType": "text",
+          "showWhen": "yes",
+          "placeholder": "مثال: S-345678 — تنتهي 2027-04-30",
+          "id": "q7d"
+        }
+      },
+      {
+        "text": "كم عدد المشاريع الحكومية المماثلة المنفذة خلال آخر خمس سنوات؟",
+        "answerType": "number",
+        "criterionTitle": "الخبرة في مشاريع مماثلة",
+        "basis": "آلية المعيار: عدد المشاريع الحكومية المماثلة خلال آخر 5 سنوات (٥ فأكثر = درجة كاملة)",
+        "unit": "مشروعًا",
+        "requirement": "informative",
+        "id": "q8",
+        "detail": {
+          "label": "المشاريع المماثلة (المشروع — الجهة — السنة)",
+          "answerType": "text",
+          "showWhen": "always",
+          "placeholder": "مشروع — الجهة — السنة",
+          "id": "q8d"
+        }
+      },
+      {
+        "text": "أرفق خطة التشغيل والإحلال لعمليات الحراسة بما يوضح آليات الجدولة والإحلال المستمر خلال مدة العمل.",
+        "answerType": "file",
+        "criterionTitle": "خطة التشغيل والإحلال",
+        "basis": "المعيار: خطة التشغيل والإحلال",
+        "requirement": "informative",
+        "id": "q9"
+      },
+      {
+        "text": "كم عدد سنوات الخبرة العملية الحالية لدى مدير الأمن في مجال الحراسات الأمنية؟",
+        "answerType": "number",
+        "criterionTitle": "مؤهلات الفريق الإشرافي",
+        "basis": "آلية المعيار: سنوات خبرة مدير الأمن (١٠ فأكثر = درجة كاملة)",
+        "unit": "سنة",
+        "requirement": "informative",
+        "id": "q10"
+      },
+      {
+        "text": "كم حارسًا مؤهلًا يتوفر لدى المنشأة لتغطية الحراسة على مدار الساعة للستة مبانٍ خلال كامل مدة العقد؟",
+        "answerType": "number",
+        "criterionTitle": null,
+        "basis": "بند نطاق العمل: «حراسة 6 مبانٍ على مدار الساعة بعدد 48 حارسًا»",
+        "unit": "حارسًا",
+        "requirement": "informative",
+        "id": "q11"
+      },
+      {
+        "text": "كم متوسط سنوات الخبرة للحراس المرشحين للخدمة في منشآتكم؟",
+        "answerType": "number",
+        "criterionTitle": null,
+        "basis": "بند نطاق العمل: «48 حارسًا» — خبرة الحراس",
+        "unit": "سنة",
+        "requirement": "informative",
+        "id": "q12"
+      },
+      {
+        "text": "أرفق خطة توزيع الحراس والورديات على مدار الساعة لتغطية الستة مبانٍ",
+        "answerType": "file",
+        "criterionTitle": null,
+        "basis": "بند نطاق العمل: «حراسة 6 مبانٍ على مدار الساعة»",
+        "requirement": "informative",
+        "id": "q13"
+      },
+      {
+        "text": "كم عدد المشرفين الأمنيين المتاحين لديكم لإدارة الحراسة في الستة مبانٍ؟",
+        "answerType": "number",
+        "criterionTitle": null,
+        "basis": "بند نطاق العمل: «6 مشرفين»",
+        "unit": "مشرفًا",
+        "requirement": "informative",
+        "id": "q14"
+      },
+      {
+        "text": "أرفقوا السيرة الذاتية لمدير الأمن المرشح لتولي إدارة الخدمة طوال مدة العقد",
+        "answerType": "file",
+        "criterionTitle": null,
+        "basis": "بند نطاق العمل: «ومدير أمن»",
+        "requirement": "informative",
+        "id": "q15",
+        "detail": {
+          "label": "المؤهلات والشهادات المهنية لمدير الأمن المرشح",
+          "answerType": "text",
+          "showWhen": "always",
+          "placeholder": "مثال: بكالوريوس في الدراسات الأمنية — خبرة 10 سنوات",
+          "id": "q15d"
+        }
+      },
+      {
+        "text": "كم عدد العقود الأمنية المنفذة مدة ثلاث سنوات أو أكثر خلال السنوات الخمس الأخيرة؟",
+        "answerType": "number",
+        "criterionTitle": null,
+        "basis": "بند نطاق العمل: «لمدة ثلاث سنوات»",
+        "unit": "عقدًا",
+        "requirement": "informative",
+        "id": "q16"
+      },
+      {
+        "text": "كم مبنىً وفرعًا تشملهم عقود الخدمة الأمنية المنفذة حاليًّا لديكم خارج هذا العرض؟",
+        "answerType": "number",
+        "criterionTitle": null,
+        "basis": "بند نطاق العمل: «مباني الجهة الرئيسية وفروعها»",
+        "unit": "موقعًا",
+        "requirement": "informative",
+        "id": "q17"
+      }
+    ]
+  },
+  {
+    "id": "contractor-search",
+    "title": "البحث عن المتعاقدين بلغة طبيعية",
+    "ms": 3943,
+    "calls": [
+      {
+        "path": "/v1/chat/completions",
+        "status": 200,
+        "model": "gpt-4o-mini"
+      }
+    ],
+    "error": null,
+    "output": {
+      "filters": {
+        "activity": "حراسة",
+        "minScore": 80,
+        "status": "active",
+        "sort": "contracts"
+      },
+      "explanation": "شركات حراسة نشطة بتقييم 80 فما فوق، مرتبة تنازليًا بعدد العقود.",
+      "unsupported": [
+        "الشرط المتعلق بوجود فروع في المنطقة الشرقية (لا يوجد حقل جغرافي/فروع في المرشحات)"
+      ]
+    }
+  },
+  {
+    "id": "plan-analysis",
+    "title": "تحليل الخطة السنوية",
+    "ms": 180408,
+    "calls": [],
+    "error": "PlanAnalysisFailedError: تعذّر الاتصال بخدمة الذكاء لتحليل الخطة — حاول لاحقًا"
+  }
+]

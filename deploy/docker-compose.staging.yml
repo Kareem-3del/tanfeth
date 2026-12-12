@@ -32,6 +32,19 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+    # جاهزيةُ الحاوية تُقاس بمسارٍ يردّ، لا بأنّ العملية تعمل: التطبيقُ يستغرق
+    # ثوانيَ حتى يستمع (هجرات وتهيئة)، والنشرُ الذي لا ينتظر يُبدّل الحاويةَ
+    # فيردّ الوسيطُ 502 لمن كان يقرأ صفحةً في تلك اللحظة.
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "wget -qO- http://127.0.0.1:3000/api/health | grep -q '\"status\":\"ok\"'",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 60s
     volumes:
       # مركز التدريب: سكربتات الصوت ومقاطعه وسجلّ الأسئلة — تبقى عبر إعادة النشر
       - training-staging:/app/storage/training

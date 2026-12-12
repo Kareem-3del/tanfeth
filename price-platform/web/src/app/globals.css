@@ -1,0 +1,34 @@
+/* Riyal sign (U+20C1) from a one-glyph font placed first in every stack; touches nothing else. */
+@font-face {
+  font-family: "Saudi Riyal";
+  src: url("/fonts/saudi-riyal.woff") format("woff");
+  unicode-range: U+20C1;
+  font-display: block;
+}
+
+.num { font-variant-numeric: tabular-nums; unicode-bidi: isolate; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* ---- motion keyframes (Pulse identity) ---- */
+@keyframes pulse-dot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.6); opacity: .55; } }
+@keyframes twinkle { 0%, 100% { transform: rotate(0) scale(1); } 50% { transform: rotate(12deg) scale(1.15); } }
+
+
+/* thin, quiet scrollbars */
+* { scrollbar-width: thin; scrollbar-color: #cfd6e1 transparent; }
+@keyframes row-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.row-in { animation: row-in .45s cubic-bezier(.22,1,.36,1) both; }
+
+/* Big figures in monospace (reference: dashboard stat cards). Arabic glyphs fall back to Plex Arabic. */
+.mono { font-family: "Saudi Riyal", var(--font-plex-mono), var(--font-plex), ui-monospace, monospace; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+@media (max-width: 899.95px) { .pp-aside { width: 100% !important; } }
+@keyframes bar-up { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+/* Printing a page (the price-study report): the sidebar and controls stay on screen only. */
+@media print {
+  .pp-aside, .no-print { display: none !important; }
+  body { background: #fff !important; }
+}

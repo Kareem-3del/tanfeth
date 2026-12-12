@@ -1,0 +1,1124 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>خصائص منصّة تنفيذ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@page { size: 1600px 900px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #FBFBFA; }
+body { font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; color: #111A1B; counter-reset: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+h1, h2, h3, .secno, .stats strong, .num { font-family: 'Alexandria', 'IBM Plex Sans Arabic', sans-serif; }
+.slide { position: relative; width: 1600px; height: 900px; overflow: hidden; padding: 92px 80px 70px; page-break-after: always; break-after: page; background: #FBFBFA; counter-increment: page; }
+.slide:last-child { page-break-after: auto; }
+.slide.center { display: flex; flex-direction: column; justify-content: center; padding-top: 100px; padding-bottom: 80px; }
+
+.top { position: absolute; inset-inline: 80px; top: 34px; display: flex; justify-content: space-between; align-items: center; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-size: 18px; color: #00665E; }
+.brand b { font-family: 'Alexandria'; font-weight: 800; }
+.label { font-size: 15px; font-weight: 600; color: #7A8584; border: 1px solid #E1E5E3; border-radius: 999px; padding: 6px 16px; background: #fff; }
+.foot { position: absolute; inset-inline: 80px; bottom: 28px; display: flex; justify-content: flex-end; font-size: 14px; color: #7A8584; }
+.foot .pageno::before { content: counter(page); font-variant-numeric: tabular-nums; }
+
+h2 { font-size: 46px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; color: #111A1B; }
+h2 small { font-size: 22px; color: #7A8584; font-weight: 600; }
+.lead { font-size: 21px; line-height: 1.75; color: #4A5655; max-width: 1180px; margin-top: 14px; }
+.head { margin-bottom: 40px; }
+.head.compact { margin-bottom: 28px; }
+.head.compact h2 { font-size: 40px; }
+.head.compact .lead { font-size: 19px; margin-top: 10px; }
+.kicker { display: inline-block; font-size: 15px; font-weight: 700; color: #00665E; background: #E6F2EE; border-radius: 999px; padding: 6px 16px; margin-bottom: 16px; }
+
+.frame { position: relative; z-index: 1; border-radius: 18px; overflow: hidden; border: 1px solid #E1E5E3; background: #fff; }
+/*
+ * الظل تدرّجٌ شعاعي خلف الصورة لا box-shadow: Chrome يحوّل الظل المضبَّب في
+ * الـPDF إلى صورةٍ نصف شفافة، فيرسمها Preview في ماك مستطيلًا رماديًّا فوق
+ * الشريحة. والتدرّج يبقى رسمًا متجهيًّا يظهر كما هو في كل قارئ.
+ */
+.visual, .duo figure { position: relative; }
+.visual::before, .duo figure::before { content: ""; position: absolute; z-index: 0; left: 6%; right: 6%; top: 46px; aspect-ratio: 1.6; border-radius: 40px; background: radial-gradient(closest-side, rgba(6, 48, 44, 0.30), rgba(6, 48, 44, 0.12) 60%, rgba(6, 48, 44, 0)); }
+.visual::before { top: auto; bottom: -34px; }
+.frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 500px 1fr; gap: 64px; align-items: center; height: 100%; }
+.copy h2 { margin-bottom: 18px; }
+.copy .body { font-size: 20px; line-height: 1.8; color: #4A5655; }
+.points { list-style: none; margin-top: 26px; display: grid; gap: 14px; }
+.points li { display: flex; gap: 12px; align-items: flex-start; font-size: 18px; line-height: 1.6; font-weight: 500; }
+.points svg { flex: none; margin-top: 2px; }
+.visual .frame { aspect-ratio: 1.6; }
+
+/* duo */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.duo .frame { aspect-ratio: 1.6; }
+.duo figcaption { margin-top: 18px; display: grid; gap: 4px; }
+.duo figcaption b { font-size: 19px; }
+.duo figcaption span { font-size: 16px; color: #4A5655; line-height: 1.6; }
+
+/* phones */
+.phones { display: flex; gap: 32px; justify-content: center; align-items: center; }
+.frame.phone { width: 270px; height: 586px; border-radius: 34px; border: 8px solid #111A1B; }
+
+/* cards */
+.cards { display: grid; gap: 24px; }
+.cards.cols-2 { grid-template-columns: 1fr 1fr; }
+.cards.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.cards article, .pillars article { background: #fff; border: 1px solid #E1E5E3; border-radius: 22px; padding: 34px 36px; min-height: 200px; }
+.cards.cols-3 article { min-height: 230px; }
+.cards h3, .pillars h3 { font-size: 26px; font-weight: 700; margin: 12px 0 12px; line-height: 1.4; }
+.cards p, .pillars p { font-size: 19px; line-height: 1.75; color: #4A5655; }
+.cards.tight article { padding: 26px 28px; min-height: 170px; }
+.cards.tight h3 { margin-top: 0; font-size: 22px; }
+.cards.tight p { font-size: 17px; }
+.num { font-size: 16px; font-weight: 800; color: #6CB56E; letter-spacing: 0.04em; }
+.pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.pillars article { border-top: 4px solid #00665E; }
+
+/* lifecycle */
+.cycle { display: grid; gap: 22px; }
+.cycle ol { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+.cycle li { background: #fff; border: 1px solid #E1E5E3; border-radius: 20px; padding: 26px 22px; min-height: 190px; display: flex; flex-direction: column; gap: 14px; }
+.cycle li span { width: 40px; height: 40px; border-radius: 50%; background: #00665E; color: #fff; display: grid; place-items: center; font-family: 'Alexandria'; font-weight: 800; font-size: 18px; }
+.cycle li b { font-size: 22px; line-height: 1.45; }
+.bookend { justify-self: start; background: #E6F2EE; color: #00665E; font-weight: 700; font-size: 18px; border-radius: 999px; padding: 10px 24px; }
+.bookend.end { justify-self: end; background: #00665E; color: #fff; }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 10px; }
+.stats article { background: #fff; border: 1px solid #E1E5E3; border-radius: 22px; padding: 40px 40px; min-height: 250px; }
+.stats strong { display: block; font-size: 92px; font-weight: 800; color: #00665E; line-height: 1.1; direction: ltr; text-align: start; }
+[dir="rtl"] .stats strong { text-align: right; }
+.stats p { font-size: 21px; line-height: 1.65; color: #4A5655; margin-top: 12px; }
+
+/* integrations */
+.integr { display: grid; grid-template-columns: 1.45fr 1fr; gap: 48px; }
+.grp { font-size: 18px; font-weight: 700; color: #7A8584; margin-bottom: 16px; }
+.grp.live { color: #00665E; }
+.roadmap { background: #F4F5F4; border-radius: 22px; padding: 34px; }
+.roadmap .chips li { font-size: 19px; padding: 11px 22px; }
+
+/* index */
+.index { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 34px; }
+.index article { border-top: 3px solid #00665E; padding-top: 14px; }
+.index h3 { font-size: 21px; font-weight: 800; color: #00665E; margin-bottom: 10px; }
+.index ul { list-style: none; display: grid; gap: 5px; }
+.index li { font-size: 16px; line-height: 1.45; padding-inline-start: 18px; position: relative; }
+.index li::before { content: ""; position: absolute; inset-inline-start: 0; top: 9px; width: 7px; height: 7px; border-radius: 2px; background: #6CB56E; }
+
+/* chips */
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; }
+.chips li { font-size: 17px; font-weight: 600; border-radius: 999px; padding: 9px 20px; }
+.chips.outline li { border: 1px solid #E1E5E3; background: #fff; color: #4A5655; }
+
+/* dark slides */
+.slide.dark { background: radial-gradient(1200px 700px at 85% 15%, #0B5B53 0%, #06302C 60%, #041F1C 100%); color: #fff; }
+.slide.dark h1, .slide.dark h2 { color: #fff; }
+.slide.dark .lead { color: rgba(255,255,255,0.78); }
+.ghost { position: absolute; inset-inline-end: -120px; bottom: -150px; opacity: 0.06; }
+
+.cover { display: grid; grid-template-columns: 560px 1fr; gap: 40px; align-items: center; padding: 80px 0 80px 80px; }
+[dir="rtl"] .cover { padding: 80px 80px 80px 0; }
+.cover-text { display: flex; flex-direction: column; gap: 18px; }
+.eyebrow { font-size: 18px; font-weight: 700; color: #6CB56E; letter-spacing: 0.04em; }
+.cover h1 { font-size: 124px; font-weight: 800; line-height: 1; }
+.cover .sub { font-size: 32px; font-weight: 600; color: #fff; line-height: 1.4; }
+.cover .tag { font-size: 21px; line-height: 1.8; color: rgba(255,255,255,0.75); max-width: 520px; }
+.cover-shot { height: 100%; display: flex; align-items: center; }
+.cover-shot .frame { width: 1000px; aspect-ratio: 1.6; border: 1px solid rgba(255,255,255,0.15); }
+.brand.light { margin-bottom: 8px; }
+
+.divider { display: flex; flex-direction: column; justify-content: center; padding: 80px 110px; }
+.secno { font-size: 120px; font-weight: 800; color: #6CB56E; line-height: 1; margin-bottom: 18px; }
+.divider h2 { font-size: 76px; }
+.divider .lead { font-size: 26px; max-width: 1000px; margin-top: 18px; }
+.divider .chips { margin-top: 40px; max-width: 1180px; }
+.divider .chips li { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #fff; }
+
+.closing { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 18px; }
+.closing h2 { font-size: 96px; }
+.closing .line { font-size: 34px; font-weight: 600; color: #6CB56E; }
+.closing .lead { font-size: 24px; max-width: 900px; }
+.closing .cta { margin-top: 26px; font-size: 22px; font-weight: 700; border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; padding: 14px 34px; }
+</style></head><body><section class="slide dark cover">
+    <div class="cover-text">
+      <span class="brand light">
+<svg width="44" height="44" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg></span>
+      <span class="eyebrow">تعرّف على تنفيذ</span>
+      <h1>تنفيذ</h1>
+      <p class="sub">منصة المنافسات والعقود الحكومية</p>
+      <p class="tag">من فكرة المشروع في الخطة السنوية إلى استلامه وإغلاق عقده — كل شيء في مكان واحد، وكل خطوة واضحة وموثّقة.</p>
+    </div>
+    <div class="cover-shot"><div class="frame "><img src="features-shots/promo-dashboard.jpg" alt=""></div></div>
+  </section>
+<section class="slide center">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">لماذا تنفيذ؟</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head"><h2>لماذا تنفيذ؟</h2><p class="lead">اليوم تتوزع أعمال المنافسات بين منصة اعتماد والبريد والملفات وجداول Excel. تنفيذ يجمعها لك في مكان واحد، ويخبرك دائمًا: ما المطلوب الآن، ومن المسؤول عنه، وعلى أي مادة يستند.</p></div>
+    <div class="pillars"><article><span class="num">01</span><h3>من الخطة إلى إغلاق العقد في مكان واحد</h3><p>الخطة السنوية، والكراسة، والطرح، والعروض، والتقييم، والترسية، والعقد، والتنفيذ… كلها في ملف واحد لكل مشروع.</p></article><article><span class="num">02</span><h3>لا خطوة بدون صلاحية، ولا قرار بدون أثر</h3><p>المشروع لا ينتقل إلا بموافقة صاحب الصلاحية، وكل إجراء يُسجَّل باسم من قام به ووقته وسببه.</p></article><article><span class="num">03</span><h3>النظام واللائحة يعملان معك</h3><p>المهل والحدود والنصاب تُحسب تلقائيًا، وعند أي منع تظهر لك المادة النظامية. ونظاما 1440 و1448 يعملان جنبًا إلى جنب.</p></article><article><span class="num">04</span><h3>الذكاء الاصطناعي يقترح… وأنت تقرر</h3><p>يعبّئ الكراسة، ويقرأ العروض، ويقترح الدرجات، ويجيب عن أسئلتك — ولا يُعتمد شيء إلا بقرار بشري.</p></article></div>
+  </section>
+<section class="slide center">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">دورة المنافسة كاملة، خطوة بخطوة</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head"><h2>دورة المنافسة كاملة، خطوة بخطوة</h2><p class="lead">عشر مراحل واضحة، لكل مرحلة مسؤولها وشروطها — تبدأ من الخطة السنوية وتنتهي بالتنفيذ والاستلام.</p></div>
+    <div class="cycle">
+      <div class="bookend">الخطة السنوية</div>
+      <ol><li><span>1</span><b>إنشاء الطلب واعتماده</b></li><li><span>2</span><b>تجهيز كراسة الشروط</b></li><li><span>3</span><b>التأهيل</b></li><li><span>4</span><b>إعلان المنافسة</b></li><li><span>5</span><b>فتح العروض الفنية</b></li><li><span>6</span><b>التقييم الفني</b></li><li><span>7</span><b>فتح العروض المالية</b></li><li><span>8</span><b>التقييم المالي والترسية</b></li><li><span>9</span><b>إعداد العقد وتوقيعه</b></li><li><span>10</span><b>مباشرة المشروع</b></li></ol>
+      <div class="bookend end">التنفيذ والاستلام وإغلاق العقد</div>
+    </div>
+  </section>
+<section class="slide center">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">تنفيذ في أرقام</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head"><h2>تنفيذ في أرقام</h2></div>
+    <div class="stats"><article><strong>10</strong><p>مراحل واضحة للمنافسة، لكل منها مسؤول وشروط</p></article><article><strong>115</strong><p>صلاحية جاهزة متوافقة مع اعتماد، مع فصل المهام</p></article><article><strong>24,148</strong><p>رمزًا من الدليل الموحد لتصنيف المنتجات والخدمات</p></article><article><strong>65</strong><p>بندًا من نظام 1448 مطبّقة ومتابَعة في المنصة</p></article><article><strong>1–5</strong><p>سنوات لخطة المشتريات، موزّعة على سنواتها</p></article><article><strong>100%</strong><p>واجهة عربية بالكامل، مصممة من اليمين إلى اليسار</p></article></div>
+  </section>
+<section class="slide dark divider">
+    <span class="ghost">
+<svg width="560" height="560" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg></span>
+    <span class="secno">01</span>
+    <h2>مساحة العمل</h2>
+    <p class="lead">تفتح المنصة فتعرف فورًا: ما الذي ينتظرك، وأين وصلت مشاريعك، وما خطوتك التالية.</p>
+    <ul class="chips"><li>لوحة المعلومات</li><li>مراحل المشروع</li><li>البحث السريع</li><li>الإشعارات</li><li>سبب الإعادة</li><li>هوية الجهة</li><li>الجوال</li></ul>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">مساحة العمل</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        
+        <h2>يومك يبدأ من هنا</h2>
+        <p class="body">أول ما تراه بعد الدخول: القرارات التي تنتظرك، والمشاريع في كل مرحلة، والعقود القريبة من الانتهاء، ومهامك المتأخرة — بالتاريخين الهجري والميلادي.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>كل ما ينتظر قرارك في مكان واحد</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>المشاريع المطروحة والوقت المتبقي لكل منها</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>تنبيه بالعقود التي تنتهي خلال 30 يومًا</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>إنشاء مشروع ومهامك بضغطة واحدة</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="features-shots/promo-dashboard.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">مساحة العمل</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        
+        <h2>كل مشروع في ملف واحد</h2>
+        <p class="body">شريط واضح يوضح أين وصل المشروع، وما الذي اكتمل وما الذي بقي — وبطاقة «المطلوب الآن» تخبرك من عليه الخطوة التالية.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>كل المراحل من الإنشاء حتى العقد أمامك</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>الخطوة التالية ومسؤولها وموعدها</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>كل وثيقة ومحضر وقرار في مكانه</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="../user-manual/shots/ch-00-1.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">مساحة العمل</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>وصول أسرع، ولا قرار يضيع</h2><p class="lead">ابحث عن أي صفحة أو مشروع وانتقل إليه فورًا. وإذا أُعيد مشروعك، يظهر لك السبب وما المطلوب لإكماله في أعلى الصفحة.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-01-3.jpg" alt=""></div><figcaption><b>البحث السريع (⌘K)</b><span>اكتب اسم الصفحة أو المشروع وانتقل إليه مباشرة</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-01-11.jpg" alt=""></div><figcaption><b>سبب الإعادة</b><span>من أعاد المشروع، ولماذا، وماذا تفعل لإكماله</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">مساحة العمل</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>المنصة بهوية جهتك</h2><p class="lead">اختر الخطوط والألوان وشكل الزوايا وحجم النص لكل مستخدمي الجهة، من صفحة «المظهر».</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-01-10.jpg" alt=""></div><figcaption><b>المظهر</b><span>الخطوط، ولون الهوية، والزوايا، وحجم النص، وتقليل الحركة</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-01-4.jpg" alt=""></div><figcaption><b>قائمة الحساب</b><span>ملفك الشخصي وإشعاراتك وتسجيل الخروج</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">مساحة العمل</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero phones-wrap">
+      <div class="copy">
+        <h2>معك أينما كنت</h2>
+        <p class="body">واجهة كاملة على الجوال، وتطبيق «تنفيذ» يفتح لك المنصة بإشعاراتها.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>لوحة المعلومات والقرارات على جوالك</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>كل أقسام المنصة من قائمة «المزيد»</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>تطبيق جوال خاص ببيئة جهتك</span></li></ul>
+      </div>
+      <div class="phones"><div class="frame phone"><img src="../user-manual/shots/ch-11-5.jpg" alt=""></div><div class="frame phone"><img src="../user-manual/shots/ch-01-8.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide dark divider">
+    <span class="ghost">
+<svg width="560" height="560" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg></span>
+    <span class="secno">02</span>
+    <h2>الخطة السنوية</h2>
+    <p class="lead">كل مشروع يبدأ من خطة معتمدة: تعلنها الجهة، وتشارك فيها الإدارات، وتتابعها حتى التعاقد.</p>
+    <ul class="chips"><li>إعلان بموعد محدد</li><li>مشاركة الإدارات</li><li>اعتماد المدير</li><li>المراجعة والاعتماد</li><li>خطط لعدة سنوات</li><li>طلبات التعديل</li><li>مشاريع خارج الخطة</li><li>متابعة التأخير</li><li>تحليل ذكي</li></ul>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">الخطة السنوية</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        
+        <h2>خطة مشترياتك… لسنة أو لخمس سنوات</h2>
+        <p class="body">الخطة الحالية أمامك بأهم أرقامها: عدد المشاريع، والقيمة المخططة، ونسبة ما تحوّل إلى مشاريع وعقود، وما تأخر عن موعده.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>خطط من سنة إلى خمس سنوات</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>كل مشروع في سنته وربعه المتوقع</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>نسبة ما تحوّل إلى مشروع أو عقد</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>تنبيه بالمشاريع المتأخرة عن موعدها</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="features-shots/promo-plan.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">الخطة السنوية</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>أعلن الخطة… والإدارات تشارك</h2><p class="lead">حدّد فترة التقديم، فتصل الإدارات رسالة وتضيف مشاريعها خلالها.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-02-1.jpg" alt=""></div><figcaption><b>إعلان الخطة</b><span>سنة البداية والمدة وفترة التقديم</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-02-3.jpg" alt=""></div><figcaption><b>مشاركة الإدارات</b><span>مشاريع كل إدارة، ومن قدّم ومن لم يقدّم بعد</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">الخطة السنوية</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>اعتماد على مراحل واضحة</h2><p class="lead">يعتمد مدير كل إدارة مشاريعها، ثم تراجعها إدارة التخطيط، ثم تُعتمد الخطة بشكلها النهائي.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-02-5.jpg" alt=""></div><figcaption><b>اعتماد الإدارات</b><span>المشاريع التي تنتظر قرار مدير الإدارة</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-02-7.jpg" alt=""></div><figcaption><b>الاعتماد النهائي</b><span>ملخص الخطة ومشاريعها كما ستُعتمد</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">الخطة السنوية</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>تابع التنفيذ… وتعامل مع المستجدات</h2><p class="lead">تابع مشاريع الخطة وطلبات تعديلها وما تأخر منها، ولأي مشروع خارج الخطة مسار اعتماد خاص به.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-02-8.jpg" alt=""></div><figcaption><b>متابعة التنفيذ</b><span>الملخص وطلبات التعديل والمشاريع المتأخرة</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-02-11.jpg" alt=""></div><figcaption><b>طلبات خارج الخطة</b><span>مسار الطلب وسجله وسبب الحاجة إليه</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">الخطة السنوية</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        <span class="kicker">ذكاء اصطناعي</span>
+        <h2>راجع خطتك قبل اعتمادها</h2>
+        <p class="body">يقرأ الذكاء الاصطناعي الخطة ويعطيك مؤشرًا لجودتها وملاحظاته عليها واقتراحات لتحسينها — والقرار لك.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>مؤشر لجودة الخطة</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ملاحظات على التكرار والقيم والتوزيع</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>اقتراحات عملية، والقرار بيدك</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="../user-manual/shots/ch-02-10.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide dark divider">
+    <span class="ghost">
+<svg width="560" height="560" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg></span>
+    <span class="secno">03</span>
+    <h2>إنشاء المشروع والكراسة</h2>
+    <p class="lead">من فكرة في الخطة إلى كراسة شروط كاملة بكل حقول اعتماد — بخطوات واضحة وذكاء يساعدك في التعبئة.</p>
+    <ul class="chips"><li>مرتبط بالخطة</li><li>بيانات الطرح بالخطوات</li><li>مراجعة كفاءة الإنفاق</li><li>جداول الكميات</li><li>الكراسة</li><li>بيانات التأهيل</li><li>التعبئة الذكية</li><li>المراجعة قبل الإرسال</li><li>سرية القيمة التقديرية</li></ul>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">إنشاء المشروع والكراسة</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        
+        <h2>كل مشروع يبدأ من الخطة</h2>
+        <p class="body">اختر المشروع من الخطة السنوية، فتنتقل بياناته تلقائيًا: العنوان والإدارة والقيمة. وأي مشروع خارج الخطة يمر بطلب خاص.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>اختر من الخطة أو اطلب مشروعًا خارجها</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>الإدارة والنوع والقيمة جاهزة</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>زر الذكاء الاصطناعي بجانب كل حقل</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="../user-manual/shots/ch-03-0.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">إنشاء المشروع والكراسة</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        
+        <h2>بيانات الطرح… كما يطلبها اعتماد تمامًا</h2>
+        <p class="body">خطوات مرتبة بنفس ترتيب نموذج اعتماد: البيانات الأساسية، والتصنيف والموقع، والعناوين والمواعيد، والمراجعة، وجداول الكميات، والكراسة، والتأهيل.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ترى في كل خطوة ما ينقصها</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>العناوين تُؤخذ من ملف الجهة تلقائيًا</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>التصنيف والنشاط بمساعدة الذكاء الاصطناعي</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>حفظ تلقائي، وتعود من حيث توقفت</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="features-shots/promo-tender.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">إنشاء المشروع والكراسة</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>كل حقل في مكانه الصحيح</h2><p class="lead">التصنيف والضمان البنكي والنشاط في خطوة، ومراجعة كفاءة الإنفاق والاستثناءات في خطوة أخرى.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-03-2.jpg" alt=""></div><figcaption><b>التنفيذ والتصنيف</b><span>موقع التنفيذ والضمان البنكي والتصنيف والنشاط</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-03-4.jpg" alt=""></div><figcaption><b>مراجعة كفاءة الإنفاق</b><span>الشراء الموحد، والتعاقد من الباطن، والبنود المتماثلة، والعلامات التجارية</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">إنشاء المشروع والكراسة</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        
+        <h2>جداول كميات جاهزة لاعتماد</h2>
+        <p class="body">جداول الكميات بأنواعها الأربعة وبأعمدة اعتماد. استوردها من Excel أو PDF، أو دع الذكاء الاصطناعي ينشئها من وصف الأعمال ويكمل ما ينقصها.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>استيراد دقيق من Excel صفًا بصف</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>تحويل جداول PDF مع تمييز ما يحتاج مراجعة</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>إنشاء البنود من وصف الأعمال</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ربط البنود بسجل المنتجات وأسعارها</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="../user-manual/shots/ch-03-5.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">إنشاء المشروع والكراسة</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><span class="kicker">ذكاء اصطناعي</span><h2>اكتب فكرتك… والمنصة تكمل الباقي</h2><p class="lead">اكتب وصفًا مختصرًا وأرفق ملفاتك، فتعبّئ المنصة الحقول من الوصف ومن مشاريع مشابهة. وقبل الإرسال تجمع لك كل الملاحظات في قائمة واحدة.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="features-shots/promo-smartfill.jpg" alt=""></div><figcaption><b>التعبئة الذكية</b><span>الوصف والمرفقات والمشاريع المشابهة مصدرًا لكل حقل</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-03-9.jpg" alt=""></div><figcaption><b>المراجعة قبل الإرسال</b><span>كل الأخطاء والتنبيهات مرتبة حسب الخطوة</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">إنشاء المشروع والكراسة</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>كراسة جاهزة للطباعة، وتأهيل منظم</h2><p class="lead">الكراسة جاهزة بكل أبوابها للطباعة أو الحفظ PDF أو HTML، وبيانات التأهيل بمعاييرها ومرفقاتها.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-03-10.jpg" alt=""></div><figcaption><b>الكراسة</b><span>الغلاف والمحتويات والأبواب الأحد عشر</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-03-7.jpg" alt=""></div><figcaption><b>بيانات التأهيل</b><span>حالة التأهيل والمرفقات والملفان الفني والمالي</span></figcaption></figure></div>
+  </section>
+<section class="slide center">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">إنشاء المشروع والكراسة</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head"><h2>ضوابط تحميك من الأخطاء</h2><p class="lead">قواعد تطبقها المنصة تلقائيًا عند إنشاء المشروع، وليست مجرد تنبيهات.</p></div>
+    <div class="cards cols-2"><article><span class="num">01</span><h3>القيمة التقديرية سرية</h3><p>يدخلها شخص محدد فقط، ولا يراها أحد غيره حتى فتح العروض المالية.</p></article><article><span class="num">02</span><h3>الفصل بين الفني والمالي</h3><p>المشاريع من 5 ملايين فأكثر تُقدَّم في ملفين، والحد قابل للتعديل.</p></article><article><span class="num">03</span><h3>تدقيق كفاءة الإنفاق</h3><p>مراجعة ذكية للوثائق أثناء الإنشاء، مع توجيهك إلى القسم المطلوب تعديله.</p></article><article><span class="num">04</span><h3>لا إرسال قبل الاكتمال</h3><p>لا يُرسَل المشروع للاعتماد قبل اكتمال جداول الكميات والحقول الإلزامية.</p></article></div>
+  </section>
+<section class="slide dark divider">
+    <span class="ghost">
+<svg width="560" height="560" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg></span>
+    <span class="secno">04</span>
+    <h2>الاعتماد والطرح</h2>
+    <p class="lead">من الاعتماد الداخلي إلى منافسة منشورة في اعتماد — مع الاستفسارات والملاحق والإلغاء وفق النظام.</p>
+    <ul class="chips"><li>سلسلة الاعتماد</li><li>اعتماد أو إعادة أو رفض</li><li>التعبئة في اعتماد</li><li>تسجيل النشر</li><li>الاستفسارات</li><li>الملاحق والتمديد</li><li>الإلغاء النظامي</li><li>مركز المراسلات</li></ul>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">الاعتماد والطرح</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        
+        <h2>اعتماد يعرف دائمًا من التالي</h2>
+        <p class="body">يمر المشروع على المعتمدين بالترتيب الذي تحدده الجهة. كل معتمد يقرر: يعتمد، أو يعيد مع السبب، أو يرفض مع السبب — ولا أحد يعتمد عمله بنفسه.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ترتيب المعتمدين تحدده الجهة</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>سبب مكتوب لكل إعادة أو رفض</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>يعود المشروع لصاحبه مع ما يلزم لإكماله</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>فصل المهام مطبّق تلقائيًا</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="features-shots/promo-approvals.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">الاعتماد والطرح</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><span class="kicker">اعتماد</span><h2>من تنفيذ إلى اعتماد… بدون إعادة كتابة</h2><p class="lead">إضافة المتصفح تنقل بيانات الطرح إلى منصة اعتماد مباشرة، ثم يُسجَّل النشر برقمه المرجعي ومواعيده.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="features-shots/promo-etimad.jpg" alt=""></div><figcaption><b>التعبئة في اعتماد</b><span>بيانات المشروع تنتقل إلى نموذج اعتماد تلقائيًا</span></figcaption></figure><figure><div class="frame "><img src="features-shots/promo-publishing.jpg" alt=""></div><figcaption><b>تسجيل النشر</b><span>الرقم المرجعي ومواعيد الاستفسارات والعروض</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">الاعتماد والطرح</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>استفسارات منظمة… ومواعيد لا تفوت</h2><p class="lead">كل استفسار بموعده وحالته ورده، والردود والملاحق تُكتب وتُعتمد داخل المنصة. ومركز المراسلات يجمع مراسلات كل المشاريع في مكان واحد.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-04-6.jpg" alt=""></div><figcaption><b>لوحة الاستفسارات</b><span>المواعيد وحالة كل استفسار ورده</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-04-10.jpg" alt=""></div><figcaption><b>مركز المراسلات</b><span>الاستفسارات من اعتماد وإليه، وطلبات الجهة وخطاباتها</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">الاعتماد والطرح</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        
+        <h2>طلبات استيضاح بخطابات رسمية</h2>
+        <p class="body">اطلب توضيحًا على عرض أو أكثر، وبعد موافقة لجنة الفحص يُرسَل لكل متنافس خطاب رسمي برقم صادر. والردود تصل من بريد الجهة وتُربط بطلبها تلقائيًا.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>خطاب رسمي برقم صادر لكل متنافس</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>موافقة اللجنة قبل الإرسال</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ربط الردود تلقائيًا من البريد</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>القيمة التقديرية لا تظهر في أي خطاب</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="../user-manual/shots/ch-04-11.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">الاعتماد والطرح</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>كل مشاريعك… ومراحلها… وإلغاؤها وفق النظام</h2><p class="lead">ابحث في المشاريع وصنّفها حسب المرحلة، وافتح أي مشروع لترى أين وصل. وإن احتجت للإلغاء، تختار السبب من الأسباب النظامية بموادها.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-04-0.jpg" alt=""></div><figcaption><b>قائمة المشاريع</b><span>البحث والتصفية حسب المرحلة</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-04-1.jpg" alt=""></div><figcaption><b>صفحة المشروع</b><span>المراحل وبطاقة «المطلوب الآن»</span></figcaption></figure></div>
+  </section>
+<section class="slide dark divider">
+    <span class="ghost">
+<svg width="560" height="560" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg></span>
+    <span class="secno">05</span>
+    <h2>العروض والتقييم</h2>
+    <p class="lead">من استلام العروض إلى محضر موقّع: الملفات بجانب ورقة التقييم، والذكاء الاصطناعي يقترح، واللجنة تقرر.</p>
+    <ul class="chips"><li>استلام العروض</li><li>سحب العروض من اعتماد</li><li>ترتيب الملفات وتسميتها</li><li>فحص البيانات</li><li>النواقص</li><li>محضر الفتح</li><li>ورقة التقييم</li><li>الدرجة المقترحة</li><li>مقارنة الأسعار</li><li>التوقيعات</li></ul>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">العروض والتقييم</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>العروض تصلك منظمة</h2><p class="lead">تابع الوقت المتبقي لاستلام العروض، واسحب العروض وملفاتها من اعتماد بضغطة واحدة عبر إضافة المتصفح.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-05-0.jpg" alt=""></div><figcaption><b>استلام العروض</b><span>الوقت المتبقي على إغلاق التقديم وأعمال المرحلة</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-05-1.jpg" alt=""></div><figcaption><b>سجل العروض</b><span>كل متنافس وملفاته — والسحب مرة ثانية يكمل ولا يكرر</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">العروض والتقييم</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        <span class="kicker">ذكاء اصطناعي</span>
+        <h2>ملفات العرض مرتبة وجاهزة للقراءة</h2>
+        <p class="body">يُقسَّم ملف العرض إلى مستنداته، ويقترح الذكاء الاصطناعي اسمًا لكل مستند، وتظهر الصفحات بجانب ورقة التقييم بدون تحميل.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>تقسيم الملف الواحد إلى مستنداته</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>اسم مقترح لكل مستند تؤكده أنت</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>الصفحات بجانب ورقة التقييم</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>قراءة مدة سريان العرض بمراجعة بشرية</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="features-shots/promo-offer.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">العروض والتقييم</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>النواقص والمحاضر… وفق النظام</h2><p class="lead">تكشف المنصة ما لا يتطابق في بيانات العرض، وترسل للمتنافس خطاب النواقص بمهلته، وتجهّز محضر فتح العروض بالحضور وفحص المستندات.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-05-5.jpg" alt=""></div><figcaption><b>فحص البيانات والنواقص</b><span>ما لا يتطابق في العرض، واستكمال النواقص في موعدها</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-05-6.jpg" alt=""></div><figcaption><b>محضر فتح العروض الفنية</b><span>الحضور وفحص المستندات والتوقيع</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">العروض والتقييم</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        <span class="kicker">ذكاء اصطناعي</span>
+        <h2>تقييم أسرع… بدرجة مقترحة ومبرَّرة</h2>
+        <p class="body">كل عضو يقيّم كل معيار، وبجانبه درجة مقترحة مع سببها من صفحات العرض ومن تقييمات سابقة مشابهة — جاهزة قبل أن يفتح العضو العرض.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>درجة كل معيار ضمن حدّه</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>الاقتراح يفتح لك الصفحة التي استند إليها</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>تقدّم اللجنة عضوًا بعد عضو</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>لا تُحتسب إلا الدرجة التي يعتمدها العضو</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="features-shots/promo-evaluation.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">العروض والتقييم</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        
+        <h2>مقارنة أسعار… للجنة فقط</h2>
+        <p class="body">بعد فتح العروض المالية، ترى اللجنة كل سعر مقارنةً بالقيمة التقديرية وبما دفعته الجهة سابقًا للبند نفسه، مع تنبيه عند الأسعار المنخفضة بشكل غير طبيعي.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>كل عرض مقارنةً بالقيمة التقديرية</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>سعر البند في العقود السابقة</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>تنبيه عند انخفاض السعر 25% أو أكثر</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>أي تصحيح للسعر يُسجَّل مع سببه وصاحبه</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="features-shots/promo-prices.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">العروض والتقييم</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>محاضر موقّعة… ومسار واضح</h2><p class="lead">المحاضر بصيغتها الرسمية، بتوقيع كل عضو وحضوره، مع إمكانية تفويض التوقيع عند الغياب — ومسار التقييم واضح خطوة بخطوة.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-05-11.jpg" alt=""></div><figcaption><b>محضر التقييم الفني</b><span>التوقيعات والحضور والآراء المخالفة</span></figcaption></figure><figure><div class="frame "><img src="features-shots/promo-project-eval.jpg" alt=""></div><figcaption><b>مسار التقييم</b><span>المطلوب الآن وقائمة العمل والعرض المختار</span></figcaption></figure></div>
+  </section>
+<section class="slide dark divider">
+    <span class="ghost">
+<svg width="560" height="560" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg></span>
+    <span class="secno">06</span>
+    <h2>الترسية وإعداد العقد</h2>
+    <p class="lead">من قرار الترسية إلى عقد موقّع ومسجّل في اعتماد — بمواعيده النظامية وتظلماته وضماناته.</p>
+    <ul class="chips"><li>التأهيل اللاحق</li><li>قرار الترسية</li><li>إشعارات الترسية</li><li>فترة التوقف</li><li>التظلمات</li><li>الضمان النهائي</li><li>إنذار التوقيع</li><li>مسودة العقد</li><li>تسجيل العقد</li><li>ترتيب التوقيع</li></ul>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">الترسية وإعداد العقد</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>الترسية خطوة بخطوة</h2><p class="lead">لوحة واحدة لقرار الترسية وما بعده، وتأهيل لاحق للعرض الأول: يراجع السكرتير أرقام المتنافس، فتُحسب النقاط تلقائيًا (80/20) ويصدر القرار مع سببه.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-06-0.jpg" alt=""></div><figcaption><b>لوحة الترسية</b><span>القرار المبدئي وفترة التوقف والخطوات التالية</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-06-1.jpg" alt=""></div><figcaption><b>التأهيل اللاحق</b><span>أرقام المتنافس ونقاطه والقرار، مع نموذج Excel لاعتماد</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">الترسية وإعداد العقد</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>فترة التوقف والتظلمات… محسوبة بدقة</h2><p class="lead">فترة التوقف تُحسب بأيام العمل حسب تقويم الجهة، وكل تظلم يُسجَّل ويُتابَع حتى البت فيه، ولا يُستكمل التعاقد قبل انتهاء المدة.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-06-4.jpg" alt=""></div><figcaption><b>فترة التوقف</b><span>العدّاد والتظلمات القائمة وما يمنع الاستكمال</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-06-5.jpg" alt=""></div><figcaption><b>تسجيل تظلم</b><span>صاحب التظلم والقرار المتظلَّم منه والمبلغ المدفوع</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">الترسية وإعداد العقد</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>الضمان… ثم التوقيع… ثم العقد</h2><p class="lead">الضمان النهائي بقيمته المطلوبة، وموعد التوقيع وإنذار التأخر في وقته النظامي، ثم مراجعات العقد.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-06-7.jpg" alt=""></div><figcaption><b>موعد التوقيع والإنذار</b><span>الضمان المقدَّم وموعد التوقيع وإنذار التأخر</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-06-8.jpg" alt=""></div><figcaption><b>مرحلة العقد</b><span>المراجعة القانونية والمالية وتسجيل العقد في اعتماد</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">الترسية وإعداد العقد</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        
+        <h2>من المسودة إلى التوقيع</h2>
+        <p class="body">تُنشأ مسودة العقد من نموذج Word المعتمد لدى الجهة، وتُعبّأ تلقائيًا ببيانات المشروع والمتعاقد والقيمة، ثم يُسجَّل العقد في اعتماد ويُرتَّب توقيع الأطراف.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>نماذج عقود معتمدة بحقول تُعبّأ تلقائيًا</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>مسودة تقرؤها داخل المنصة وتحمّلها</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>تسجيل العقد في اعتماد</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ترتيب التوقيعات وتسجيل كل توقيع</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="../user-manual/shots/ch-06-11.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide dark divider">
+    <span class="ghost">
+<svg width="560" height="560" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg></span>
+    <span class="secno">07</span>
+    <h2>تنفيذ العقود</h2>
+    <p class="lead">بعد التوقيع يبدأ العمل الحقيقي: المباشرة، والمستخلصات، وأوامر التغيير، والمحتوى المحلي، والضمانات، والتقييم — حتى الاستلام وإغلاق العقد.</p>
+    <ul class="chips"><li>بدء الأعمال</li><li>المستخلصات</li><li>شهادات الإنجاز</li><li>تقييم المتعاقد</li><li>أوامر التغيير</li><li>الإيقاف والاستئناف</li><li>التعاقد من الباطن</li><li>المحتوى المحلي</li><li>الضمانات البنكية</li><li>الاستلام والإغلاق</li><li>الاتفاقيات الإطارية</li></ul>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">تنفيذ العقود</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        
+        <h2>كل عقد… في مساره الصحيح</h2>
+        <p class="body">تابع كل العقود وحالاتها، وافتح أي عقد لترى مراحله: بدء الأعمال، والتنفيذ، والمستخلصات، وأوامر التغيير، والاستلام. والمسار يختلف تلقائيًا بين عقود التوريد وعقود الصيانة.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>كل العقود وحالاتها في جدول واحد</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>مسار للتوريد ومسار للصيانة والتشغيل</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>خطاب المباشرة واستلام الموقع</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>المهل محسوبة حسب أيام العمل</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="features-shots/promo-contract.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">تنفيذ العقود</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>مستخلصات مبنية على جداول الكميات</h2><p class="lead">يُبنى المستخلص من بنود جداول الكميات بكمياتها وخصوماتها وغراماتها. وشهادة الإنجاز يعبّئها المتعاقد بنفسه عبر رابط خاص.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-07-2.jpg" alt=""></div><figcaption><b>مستخلص جديد</b><span>البنود والكميات والخصومات والإجماليات</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-07-3.jpg" alt=""></div><figcaption><b>طلب شهادة إنجاز</b><span>القالب والمعاينة ورابط المتعاقد، ثم مراجعة الموظف</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">تنفيذ العقود</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>أوامر التغيير وتقييم الأداء</h2><p class="lead">أوامر التغيير بأنواعها وحدودها النظامية حسب نظام العقد، والإيقاف والاستئناف، وتقييم أداء المتعاقد بدرجات موزونة يصبح نهائيًا بعد انتهاء مدة التظلم.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="features-shots/promo-contract-orders.jpg" alt=""></div><figcaption><b>أوامر التغيير</b><span>النوع والقيمة والمدة والمتبقي من الحد</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-07-5.jpg" alt=""></div><figcaption><b>تقييم المتعاقد</b><span>الدرجة الكلية والمعايير الموزونة</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">تنفيذ العقود</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>المحتوى المحلي والضمانات</h2><p class="lead">تقارير المحتوى المحلي بنموذجها الرسمي يعبّئها المتعاقد عبر رابط، ويتحقق منها المدير وتُصدَّر بصيغة Excel الرسمية. وسجل كامل للضمانات البنكية ومواعيدها.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-07-7.jpg" alt=""></div><figcaption><b>المحتوى المحلي</b><span>المستهدف والمحقق والفرق والتقارير</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-07-9.jpg" alt=""></div><figcaption><b>ضمان العقد</b><span>التمديد والمصادرة والإفراج وسجل كل إجراء</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">تنفيذ العقود</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>حتى آخر يوم في العقد</h2><p class="lead">كل الضمانات البنكية في جدول واحد مع تنبيه بما يقترب من الانتهاء، واستلام المشروع بخطوات إغلاقه ومحضره.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-07-10.jpg" alt=""></div><figcaption><b>الضمانات البنكية</b><span>الإجماليات والأعداد وقائمة الضمانات</span></figcaption></figure><figure><div class="frame "><img src="features-shots/promo-contract-receipt.jpg" alt=""></div><figcaption><b>استلام المشروع</b><span>خطوات الإغلاق ومحضر الاستلام</span></figcaption></figure></div>
+  </section>
+<section class="slide center">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">تنفيذ العقود</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head"><h2>وأكثر من ذلك في التنفيذ</h2><p class="lead">حالات خاصة تديرها المنصة بحدودها وموافقاتها، بدل متابعتها خارج النظام.</p></div>
+    <div class="cards cols-2"><article><span class="num">01</span><h3>التعاقد من الباطن</h3><p>يُسجَّل تحت العقد بحدوده النظامية وموافقة مدير الإدارة المشرفة، مع تقريره.</p></article><article><span class="num">02</span><h3>الإيقاف والاستئناف</h3><p>بمدته وسببه، ويُحسب أثره على مدة العقد تلقائيًا.</p></article><article><span class="num">03</span><h3>الاتفاقيات الإطارية</h3><p>الاتفاقية وأوامر الشراء منها وفق نموذج وزارة المالية.</p></article><article><span class="num">04</span><h3>شهادات الإنجاز</h3><p>رابط للمتعاقد، ومراجعة من الموظف، وسجل بكل الشهادات.</p></article></div>
+  </section>
+<section class="slide dark divider">
+    <span class="ghost">
+<svg width="560" height="560" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg></span>
+    <span class="secno">08</span>
+    <h2>المتعاقدون والموردون والأسعار</h2>
+    <p class="lead">ذاكرة جهتك: مع من تعاملت، وكيف كان أداؤه، وبكم اشتريت — وتتعلم من كل عقد جديد.</p>
+    <ul class="chips"><li>سجل المتعاقدين</li><li>ملف المتعاقد</li><li>الموردون بالرقم الموحد</li><li>قوائم الموردين</li><li>المنتجات والأسعار</li><li>ذاكرة الأسعار</li><li>الاستيراد من ملف</li><li>الدليل الموحد للتصنيف</li></ul>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">المتعاقدون والموردون والأسعار</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>اعرف مع من تتعامل… وكيف كان أداؤه</h2><p class="lead">قائمة بأكثر المتعاقدين تعاملًا مع الجهة، وملف لكل متعاقد: عقوده، والزيادات بعد التوقيع، وتقييماته.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-08-0.jpg" alt=""></div><figcaption><b>المتعاقدون</b><span>الترتيب والسجل والبحث</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-08-1.jpg" alt=""></div><figcaption><b>ملف المتعاقد</b><span>المؤشرات والزيادات بعد التوقيع والتقييم</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">المتعاقدون والموردون والأسعار</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>موردون بالرقم الموحد… وقوائم جاهزة</h2><p class="lead">سجل الموردين يعتمد على الرقم الموحد وليس الاسم، وقوائم الموردين تختارها لجنة التأهيل وتستخدمها في أكثر من منافسة.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-08-2.jpg" alt=""></div><figcaption><b>سجل الموردين</b><span>البحث والتصنيف والمنافسات والمتعاقد المرتبط</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-08-5.jpg" alt=""></div><figcaption><b>قوائم الموردين</b><span>أعضاء كل قائمة ومن يستخدمها</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">المتعاقدون والموردون والأسعار</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>أسعار تتذكرها المنصة عنك</h2><p class="lead">كل بند في جداول الكميات والعقود يُحفظ بسعره ومصدره وتاريخه، فيكون لكل تقدير جديد مرجع حقيقي مما دفعته الجهة فعلًا.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-08-7.jpg" alt=""></div><figcaption><b>المنتجات والأسعار</b><span>البحث والتصفية وقائمة البنود</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-08-8.jpg" alt=""></div><figcaption><b>ملف البند</b><span>آخر سعر وتاريخه والأسعار السابقة ومصادرها</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">المتعاقدون والموردون والأسعار</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>الدليل الموحد للتصنيف… كاملًا</h2><p class="lead">24,148 رمزًا من الدليل الموحد لتصنيف المنتجات والخدمات، تضيفها إلى سجل البنود بضغطة، مع استيراد البنود من ملف ومعاينتها قبل الحفظ.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-08-10.jpg" alt=""></div><figcaption><b>الدليل الموحد للتصنيف</b><span>أقسام الدليل والبحث وبطاقة كل صنف</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-08-9.jpg" alt=""></div><figcaption><b>الاستيراد من ملف</b><span>أعمدة الملف ومعناها والمعاينة</span></figcaption></figure></div>
+  </section>
+<section class="slide dark divider">
+    <span class="ghost">
+<svg width="560" height="560" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg></span>
+    <span class="secno">09</span>
+    <h2>أدوات العمل اليومي</h2>
+    <p class="lead">المهام واللجان والتقارير والدليل النظامي — كل ما يحتاجه الموظف حول المشروع.</p>
+    <ul class="chips"><li>المهام والمتابعة</li><li>مهام تلقائية</li><li>التذكيرات</li><li>اللجان وأعضاؤها</li><li>إقرار تعارض المصالح</li><li>تفويض التوقيع</li><li>مركز التقارير</li><li>الخريطة النظامية</li><li>المصطلحات</li><li>مركز التدريب</li></ul>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">أدوات العمل اليومي</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>مهام تُنشأ تلقائيًا</h2><p class="lead">كل خطوة تنتظر شخصًا تصبح مهمة له بموعدها وسندها النظامي، مع تذكير قبل الموعد — ويمكنك أيضًا إضافة مهامك.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-09-0.jpg" alt=""></div><figcaption><b>المهام والمتابعة</b><span>الأعداد وقائمة المهام والمتأخر منها</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-09-2.jpg" alt=""></div><figcaption><b>مهمة جديدة</b><span>المسؤول والموعد والمشروع المرتبط</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">أدوات العمل اليومي</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>لجان منظمة… من التشكيل إلى المحضر</h2><p class="lead">لكل لجنة قرار تشكيلها وأعضاؤها وأدوارهم ونصابها، مع منع الجمع بين الأدوار المتعارضة، وإقرار تعارض المصالح، وتفويض التوقيع عند الغياب.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-09-3.jpg" alt=""></div><figcaption><b>لجان المشاريع</b><span>قرار التشكيل والأعضاء والأدوار والنصاب</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-09-4.jpg" alt=""></div><figcaption><b>إضافة عضو</b><span>المرشحون وأدوارهم والتعارضات والصلاحيات الناقصة</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">أدوات العمل اليومي</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>تقارير جاهزة بضغطة</h2><p class="lead">مركز للتقارير بمجموعاتها وآخر ما صدر منها، وكل تقرير بفلاتره وصيغته (PDF أو Excel) مع معاينة قبل التحميل.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-09-5.jpg" alt=""></div><figcaption><b>مركز التقارير</b><span>مجموعات التقارير وآخر الإصدارات</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-09-6.jpg" alt=""></div><figcaption><b>التقرير</b><span>الفلاتر والصيغة والمعاينة والتحميل</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">أدوات العمل اليومي</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>النظام واللائحة… بين يديك</h2><p class="lead">خريطة لدورة الشراء بمراحلها وموادها النظامية، وقاموس للمصطلحات — ومركز تدريب بدروس يشرحها مدرّب صوتي داخل المنصة.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-09-10.jpg" alt=""></div><figcaption><b>الخريطة النظامية</b><span>مراحل الشراء وفصولها وموادها</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-09-11.jpg" alt=""></div><figcaption><b>المصطلحات</b><span>البحث والتصنيف وفهرس الحروف</span></figcaption></figure></div>
+  </section>
+<section class="slide dark divider">
+    <span class="ghost">
+<svg width="560" height="560" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg></span>
+    <span class="secno">10</span>
+    <h2>مساعد تنفيذ والذكاء الاصطناعي</h2>
+    <p class="lead">ذكاء اصطناعي في كل حقل وكل مرحلة — يقترح ويوضح السبب، والقرار دائمًا لك.</p>
+    <ul class="chips"><li>مساعد تنفيذ</li><li>المحادثة الصوتية</li><li>واتساب</li><li>زر الذكاء في كل حقل</li><li>التعبئة الذكية</li><li>جداول الكميات بالذكاء</li><li>قراءة العروض</li><li>الدرجات المقترحة</li><li>تحليل الخطة</li><li>تدقيق الضوابط</li></ul>
+  </section>
+<section class="slide center">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">مساعد تنفيذ والذكاء الاصطناعي</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head"><h2>مساعد تنفيذ: يعرف المنصة والنظام… ويعرفك</h2><p class="lead">داخل المنصة، وعلى واتساب، وبالصوت — يجيبك من نصوص النظام واللائحة الموثّقة، لا من الذاكرة.</p></div>
+    <div class="cards cols-2"><article><span class="num">01</span><h3>يعرف من يسأله</h3><p>يعرف دورك وإدارتك ومشاريعك، فيجيبك بما يخصك.</p></article><article><span class="num">02</span><h3>يجيبك بالمادة والصفحة</h3><p>أسئلة النظام واللائحة من نصوصها الموثّقة.</p></article><article><span class="num">03</span><h3>ينفّذ بعد تأكيدك</h3><p>يضيف بندًا للخطة أو يصدر تقريرًا بعد موافقتك.</p></article><article><span class="num">04</span><h3>بالصوت وعلى واتساب</h3><p>محادثة صوتية داخل المنصة، ومساعد على واتساب بلهجة سعودية مهنية.</p></article></div>
+  </section>
+<section class="slide center">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">مساعد تنفيذ والذكاء الاصطناعي</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head"><h2>ذكاء في كل مرحلة… تحت إشراف بشري دائمًا</h2><p class="lead">لا يُعتمد أي مخرج له أثر مالي أو تعاقدي إلا بعد مراجعة بشرية، وكل اقتراح يأتي مع سببه.</p></div>
+    <div class="cards cols-3"><article><span class="num">01</span><h3>التخطيط</h3><p>تحليل الخطة السنوية وملاحظات واقتراحات قبل الاعتماد.</p></article><article><span class="num">02</span><h3>الإنشاء</h3><p>تعبئة ذكية، وزر ذكاء في كل حقل، وجداول كميات من وصف الأعمال أو من PDF.</p></article><article><span class="num">03</span><h3>الضوابط</h3><p>تدقيق ضوابط كفاءة الإنفاق على وثائق المنافسة أثناء الإنشاء.</p></article><article><span class="num">04</span><h3>العروض</h3><p>ترتيب ملفات العرض وتسميتها، وقراءة مدة سريانه، ودرجة مقترحة لكل معيار.</p></article><article><span class="num">05</span><h3>العقود</h3><p>استخراج بيانات العقد وجدول كمياته بمجرد رفع ملف PDF.</p></article><article><span class="num">06</span><h3>التدريب</h3><p>مدرّب صوتي يشرح المنصة من داخلها، ويجيب عن أسئلتك.</p></article></div>
+  </section>
+<section class="slide dark divider">
+    <span class="ghost">
+<svg width="560" height="560" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg></span>
+    <span class="secno">11</span>
+    <h2>إعدادات الجهة والحوكمة</h2>
+    <p class="lead">جهتك تتحكم في منصتها بالكامل: الهوية، والموظفون، والإدارات، والأدوار، وقواعد العمل — وكل تغيير مسجّل.</p>
+    <ul class="chips"><li>ملف الجهة وشعارها</li><li>المستخدمون</li><li>الإدارات</li><li>الأدوار والصلاحيات</li><li>سلسلة الاعتماد</li><li>نماذج العقود</li><li>تقويم العمل</li><li>سجل الجهة</li></ul>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">إعدادات الجهة والحوكمة</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>كل إعدادات الجهة في مكان واحد</h2><p class="lead">أربعة أقسام واضحة: الهوية، والأشخاص والهيكل، وقواعد العمل، والرقابة — والإدارات في شجرة واحدة بمديريها ونوابهم وأعضائها.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-10-0.jpg" alt=""></div><figcaption><b>إعدادات الجهة</b><span>الأقسام الأربعة وبطاقة لكل صفحة</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-10-4.jpg" alt=""></div><figcaption><b>الإدارات</b><span>شجرة الإدارات ومدير كل إدارة ونائبه وأعضاؤها</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">إعدادات الجهة والحوكمة</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>صلاحيات دقيقة… ومهام مفصولة</h2><p class="lead">أنشئ الأدوار التي تحتاجها من صلاحيات مفصلة، مع 115 صلاحية جاهزة متوافقة مع اعتماد، ومنع تلقائي للجمع بين الصلاحيات المتعارضة.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-10-6.jpg" alt=""></div><figcaption><b>الأدوار والصلاحيات</b><span>الأدوار وعدد من يحملها</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-10-7.jpg" alt=""></div><figcaption><b>صفحة الدور</b><span>الصلاحيات الممنوحة ومن يحمل الدور</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">إعدادات الجهة والحوكمة</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>قواعد العمل… بيد جهتك</h2><p class="lead">حدّد سلسلة اعتماد المشاريع وشاهد مسارها قبل الحفظ، وارفع نماذج العقود المعتمدة بصيغة Word مع دليل الحقول التي تُعبّأ تلقائيًا.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-10-8.jpg" alt=""></div><figcaption><b>سلسلة الاعتماد</b><span>خطوات الاعتماد ومعاينة المسار</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-10-9.jpg" alt=""></div><figcaption><b>نماذج العقود</b><span>النماذج السارية ودليل الحقول</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">إعدادات الجهة والحوكمة</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        
+        <h2>سجل لا يُمحى</h2>
+        <p class="body">كل تغيير في الجهة مسجّل: من قام به، ومتى، وعلى أي سجل — بجملة مفهومة وليست رموزًا تقنية، مع نشاط كل موظف وأوقات حضوره.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>من فعل ماذا ومتى، لكل تغيير</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>وصف مفهوم مثل: «وقّع محضر التقييم»</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>تصفية حسب الموظف والنوع والفترة</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>نشاط كل موظف وأوقات حضوره</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="features-shots/promo-logs.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide dark divider">
+    <span class="ghost">
+<svg width="560" height="560" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg></span>
+    <span class="secno">12</span>
+    <h2>نظام المنافسات الجديد 1448</h2>
+    <p class="lead">النظام الجديد جاهز في المنصة قبل نفاذه: كل مشروع يُطبَّق عليه نظامه الصحيح، ولا تخمين فيما ينتظر اللائحة، ومقترحات تجهّز جهتك للانتقال.</p>
+    <ul class="chips"><li>نظام كل مشروع</li><li>تاريخ النفاذ</li><li>سجل القواعد</li><li>قيم اللائحة باعتماد ثانٍ</li><li>رئيس الجهة والتفويض</li><li>أوامر التغيير (المادة 67)</li><li>المواءمة مع نظام 1448</li></ul>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">نظام المنافسات الجديد 1448</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>نظامان في وقت واحد… ولكل مشروع نظامه</h2><p class="lead">كل منافسة تخضع للنظام الذي طُرحت في ظله، وعقدها يتبعها — وليس تاريخ إنشائها. وتاريخ نفاذ نظام 1448 يُسجَّل من نشره في الجريدة الرسمية ويعتمده مستخدم آخر.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../law-1448-report/shots/ch-01-0.jpg" alt=""></div><figcaption><b>شارة النظام</b><span>«نظام 1440» أو «نظام 1448» بجانب رقم المشروع</span></figcaption></figure><figure><div class="frame "><img src="../law-1448-report/shots/ch-02-1.jpg" alt=""></div><figcaption><b>النظام الحاكم</b><span>حالة النفاذ والقواعد المنتظرة والتفويضات</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">نظام المنافسات الجديد 1448</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>ما تحدده اللائحة… لا نخمّنه</h2><p class="lead">أي قاعدة تنتظر اللائحة الجديدة تُوقف الإجراء الذي يحتاجها، ولا تُستخدم قيمة النظام القديم بدلًا منها. وأوامر التغيير في عقود 1448 تتبع أنواع المادة 67 وحدودها.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../law-1448-report/shots/ch-02-4.jpg" alt=""></div><figcaption><b>سجل القواعد</b><span>القواعد المنتظرة ونص الإحالة وسندها</span></figcaption></figure><figure><div class="frame "><img src="../law-1448-report/shots/ch-05-1.jpg" alt=""></div><figcaption><b>أوامر التغيير في نظام 1448</b><span>خمسة أنواع وحدود المادة 67 (عرض توضيحي)</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">نظام المنافسات الجديد 1448</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        <span class="kicker">جديد</span>
+        <h2>المواءمة مع نظام 1448</h2>
+        <p class="body">تراجع المنصة إعدادات جهتك الحالية وتقترح ما يلزم لتتوافق مع النظام الجديد، مع المادة النظامية لكل اقتراح: أين يذهب أعضاء لجنة التأهيل ولجنة فتح العروض، ومن يجمع بين عضوية اللجنة وصلاحية الترسية، وما الذي ينقص قبل النفاذ.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>وجهة كل عضو ودوره الجديد وسبب التغيير</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>النقل يتم دفعة واحدة برقم قرار التشكيل</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>لا دمج للجنة لديها منافسة جارية</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>قبول الاقتراح أو استبعاده مع ذكر السبب</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="features-shots/law-alignment.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide center">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">التكامل</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head"><h2>التكامل</h2><p class="lead">ما يعمل اليوم، وما هو مخطط حسب احتياج كل جهة.</p></div>
+    <div class="integr">
+      <div><h3 class="grp live">يعمل الآن</h3><div class="cards cols-2 tight"><article><h3>اعتماد عبر إضافة المتصفح</h3><p>تعبئة بيانات الطرح، والاستفسارات، وسحب العروض وملفاتها.</p></article><article><h3>واتساب</h3><p>مساعد تنفيذ على واتساب، ينفّذ بعد تأكيدك.</p></article><article><h3>البريد الإلكتروني</h3><p>إشعارات المنصة، والخطابات الرسمية، واستقبال الردود من بريد الجهة.</p></article><article><h3>التصدير الرسمي</h3><p>ملفات PDF وExcel بنماذج اعتماد والمحتوى المحلي.</p></article></div></div>
+      <div class="roadmap"><h3 class="grp">ضمن خطة التكامل</h3><ul class="chips outline"><li>نفاذ لتسجيل الدخول</li><li>وزارة المالية</li><li>التأمينات الاجتماعية</li><li>التوقيع الإلكتروني</li><li>أنظمة ERP والدخول الموحد</li></ul></div>
+    </div>
+  </section>
+<section class="slide center">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">الأمان والاستضافة</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head"><h2>الأمان والاستضافة</h2><p class="lead">منصة خاصة بجهتك، وليست منصة مشتركة.</p></div>
+    <div class="cards cols-3"><article><span class="num">01</span><h3>بيئة مستقلة لكل جهة</h3><p>لكل جهة منصتها وبياناتها، معزولة تمامًا عن غيرها.</p></article><article><span class="num">02</span><h3>جاهزة للاستضافة داخل المملكة</h3><p>بما يتوافق مع متطلبات إقامة البيانات الحكومية.</p></article><article><span class="num">03</span><h3>دخول آمن</h3><p>كلمات مرور مشفّرة بأحدث المعايير، وجلسات تتجدد بأمان مع كل استخدام.</p></article><article><span class="num">04</span><h3>صلاحيات وفصل مهام</h3><p>صلاحيات دقيقة، ومنع تلقائي للتعارض، ولا أحد يعتمد عمله بنفسه.</p></article><article><span class="num">05</span><h3>سجل تدقيق كامل</h3><p>كل إجراء مسجّل بمن قام به ووقته وما تغيّر.</p></article><article><span class="num">06</span><h3>بيئة تجريبية منفصلة</h3><p>كل تحديث يُختبر أولًا قبل وصوله إلى بيئة التشغيل.</p></article></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">كل الخصائص في صفحة</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>كل الخصائص في صفحة <small>1/2</small></h2></div>
+    <div class="index"><article><h3>مساحة العمل</h3><ul><li>لوحة معلومات بالقرارات والمراحل وحالة العقود</li><li>شريط مراحل المشروع وبطاقة «المطلوب الآن»</li><li>بحث سريع يوصلك لأي صفحة</li><li>إشعارات داخل المنصة وعلى البريد</li><li>سبب الإعادة أعلى المشروع</li><li>هوية الجهة: الخطوط والألوان وحجم النص</li><li>التاريخ الهجري والميلادي</li><li>واجهة الجوال وتطبيق «تنفيذ»</li></ul></article><article><h3>الخطة السنوية</h3><ul><li>إعلان الخطة بفترة تقديم محددة</li><li>مشاركة الإدارات واعتماد مديريها</li><li>المراجعة والاعتماد النهائي</li><li>خطط من سنة إلى خمس سنوات</li><li>طلبات تعديل الخطة</li><li>مشاريع خارج الخطة باعتماد خاص</li><li>متابعة المتأخر ونسبة الإنجاز</li><li>تحليل الخطة بالذكاء الاصطناعي</li></ul></article><article><h3>إنشاء المشروع والكراسة</h3><ul><li>ربط المشروع بالخطة</li><li>بيانات الطرح بخطوات اعتماد</li><li>العناوين من ملف الجهة تلقائيًا</li><li>مراجعة كفاءة الإنفاق والاستثناءات</li><li>جداول الكميات: استيراد وإنشاء وإكمال</li><li>الكراسة للطباعة وPDF وHTML</li><li>بيانات التأهيل</li><li>التعبئة الذكية والمراجعة قبل الإرسال</li><li>سرية القيمة التقديرية</li><li>الفصل بين الفني والمالي من 5 ملايين</li><li>تدقيق ضوابط كفاءة الإنفاق</li></ul></article><article><h3>الاعتماد والطرح</h3><ul><li>سلسلة اعتماد بقرار وسبب</li><li>فصل المهام تلقائيًا</li><li>التعبئة في اعتماد عبر الإضافة</li><li>تسجيل النشر ومواعيده</li><li>الاستفسارات والردود في مواعيدها</li><li>الملاحق وتمديد المواعيد</li><li>الإلغاء وفق الأسباب النظامية</li><li>مركز المراسلات وطلبات الاستيضاح</li><li>خطابات رسمية بأرقام صادرة</li></ul></article><article><h3>العروض والتقييم</h3><ul><li>استلام العروض والوقت المتبقي</li><li>سحب العروض وملفاتها من اعتماد</li><li>ترتيب الملفات وتسميتها بالذكاء</li><li>فحص البيانات وإشعار النواقص</li><li>محاضر فتح العروض الفنية والمالية</li><li>ورقة التقييم والدرجة المقترحة</li><li>تقدّم اللجنة عضوًا بعد عضو</li><li>مقارنة الأسعار للجنة فقط</li><li>تنبيه الأسعار المنخفضة</li><li>محاضر موقّعة وتفويض التوقيع</li></ul></article><article><h3>الترسية والعقد</h3><ul><li>التأهيل اللاحق ونموذج اعتماد</li><li>قرار الترسية وإشعاراته</li><li>فترة التوقف بأيام العمل</li><li>التظلمات في مواعيدها</li><li>الضمان النهائي وإنذار التوقيع</li><li>مسودة العقد من نموذج Word</li><li>تسجيل العقد في اعتماد</li><li>ترتيب التوقيعات</li></ul></article></div>
+  </section><section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>تنفيذ</b></span><span class="label">كل الخصائص في صفحة</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>كل الخصائص في صفحة <small>2/2</small></h2></div>
+    <div class="index"><article><h3>تنفيذ العقود</h3><ul><li>مسار للتوريد ومسار للصيانة</li><li>المستخلصات من جداول الكميات</li><li>شهادات الإنجاز برابط للمتعاقد</li><li>تقييم المتعاقد بدرجات موزونة</li><li>أوامر التغيير بحدودها</li><li>الإيقاف والاستئناف</li><li>التعاقد من الباطن</li><li>المحتوى المحلي (نموذج ن.3.2)</li><li>الضمانات البنكية</li><li>الاستلام وإغلاق العقد</li><li>الاتفاقيات الإطارية وأوامر الشراء</li></ul></article><article><h3>المتعاقدون والأسعار</h3><ul><li>سجل المتعاقدين وملفاتهم</li><li>الموردون بالرقم الموحد</li><li>قوائم الموردين</li><li>سجل المنتجات وذاكرة الأسعار</li><li>الاستيراد من ملف</li><li>الدليل الموحد للتصنيف (24,148 رمزًا)</li></ul></article><article><h3>أدوات العمل</h3><ul><li>المهام والتذكيرات</li><li>مهام تُنشأ تلقائيًا من سير العمل</li><li>اللجان وأعضاؤها ونصابها</li><li>إقرار تعارض المصالح</li><li>مركز التقارير PDF وExcel</li><li>الخريطة النظامية والمصطلحات</li><li>مركز التدريب بمدرّب صوتي</li></ul></article><article><h3>الذكاء الاصطناعي</h3><ul><li>مساعد تنفيذ بالسند النظامي</li><li>المحادثة الصوتية</li><li>المساعد على واتساب</li><li>زر الذكاء في كل حقل</li><li>استخراج بيانات العقد من PDF</li><li>إشراف بشري على كل مخرج</li></ul></article><article><h3>الحوكمة</h3><ul><li>ملف الجهة وشعارها</li><li>المستخدمون والإدارات</li><li>أدوار من صلاحيات مفصلة</li><li>115 صلاحية متوافقة مع اعتماد</li><li>سلسلة الاعتماد ونماذج العقود</li><li>تقويم العمل والإجازات</li><li>سجل تدقيق مفهوم</li></ul></article><article><h3>نظام 1448</h3><ul><li>نظام كل مشروع حسب تاريخ طرحه</li><li>تاريخ النفاذ باعتماد ثانٍ</li><li>سجل القواعد وقيم اللائحة</li><li>رئيس الجهة والتفويض</li><li>أوامر التغيير وفق المادة 67</li><li>المواءمة مع نظام 1448</li></ul></article></div>
+  </section>
+<section class="slide dark closing">
+    <span class="ghost">
+<svg width="560" height="560" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg></span>
+    
+<svg width="88" height="88" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg>
+    <h2>تنفيذ</h2>
+    <p class="line">وضوح في الإجراء… وثقة في القرار.</p>
+    <p class="lead">من الخطة السنوية حتى إغلاق العقد، في منصة واحدة بهوية جهتك ووفق أنظمتها.</p>
+    <p class="cta">دعنا نعرض لك تنفيذ على أحد مشاريعك.</p>
+  </section></body></html>

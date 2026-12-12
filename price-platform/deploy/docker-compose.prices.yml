@@ -1,0 +1,41 @@
+name: tanfeeth-prices
+
+# Price platform (prices.tanfeth.sa). No host ports: the edge proxy (tanfeeth-proxy) reaches the web and
+# the API on tanfeeth-net, and Tanfeeth's API asks it at http://tanfeeth-prices-api:3300 on the same network.
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: tanfeeth-prices-pg
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: prices
+      POSTGRES_PASSWORD: ${PRICES_DB_PASSWORD}
+      POSTGRES_DB: prices
+    volumes:
+      - prices-pg:/var/lib/postgresql/data
+    networks: [prices-net]
+
+  api:
+    build: ./price-platform/api
+    image: price-platform-api:latest
+    container_name: tanfeeth-prices-api
+    restart: unless-stopped
+    env_file: .env.prices
+    depends_on: [db]
+    networks: [prices-net, tanfeeth-net]
+
+  web:
+    build: ./price-platform/web
+    image: price-platform-web:latest
+    container_name: tanfeeth-prices-web
+    restart: unless-stopped
+    depends_on: [api]
+    networks: [tanfeeth-net]
+
+volumes:
+  prices-pg:
+
+networks:
+  prices-net:
+  tanfeeth-net:
+    external: true

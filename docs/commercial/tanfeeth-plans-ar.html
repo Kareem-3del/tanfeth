@@ -1,0 +1,128 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<title>عروض منصّة تنفيذ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 14mm 12mm 16mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; color: #111A1B; font-size: 10.5pt; line-height: 1.75; }
+  h1, h2, h3 { font-family: 'Alexandria', 'IBM Plex Sans Arabic', sans-serif; margin: 0; }
+
+  /* ── الغلاف ── */
+  .cover { min-height: 250mm; display: flex; flex-direction: column; justify-content: space-between; break-after: page; }
+  .brand { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 2px solid #111A1B; }
+  .brand b { font-family: 'Alexandria'; font-weight: 800; font-size: 13pt; }
+  .brand span { color: #55605E; font-size: 9pt; }
+  .cover h1 { font-size: 30pt; font-weight: 800; line-height: 1.25; color: #00665E; }
+  .cover .sub { font-size: 12pt; color: #3B4745; max-width: 150mm; margin-top: 6px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .plan { border: 1px solid #E1E5E3; border-top: 4px solid #E1E5E3; padding: 12px; break-inside: avoid; }
+  .plan.featured { border-top-color: #00665E; background: #F7FAF9; }
+  .plan .tag { font-size: 8pt; color: #00665E; font-weight: 700; letter-spacing: .2px; }
+  .plan h3 { font-size: 13pt; font-weight: 800; margin-top: 2px; }
+  .price { margin: 8px 0 6px; display: flex; align-items: baseline; gap: 6px; }
+  .price strong { font-family: 'Alexandria'; font-size: 17pt; font-weight: 800; color: #111A1B; }
+  .price span { font-size: 8.5pt; color: #55605E; }
+  .who { font-size: 9pt; color: #3B4745; margin: 0; }
+  .cover-foot { font-size: 9pt; color: #55605E; display: flex; justify-content: space-between; border-top: 1px solid #E1E5E3; padding-top: 8px; }
+
+  /* ── صفحة الشريحة ── */
+  .plan-page { break-before: page; }
+  .plan-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 10px; border-bottom: 2px solid #00665E; }
+  .plan-header h2 { font-size: 22pt; font-weight: 800; color: #00665E; line-height: 1.2; }
+  .plan-header .tag { font-size: 9pt; color: #337349; font-weight: 700; }
+  .plan-header .who { font-size: 9.5pt; color: #3B4745; margin: 6px 0 0; max-width: 120mm; }
+  .price.big strong { font-size: 20pt; }
+  .features-title { font-size: 11pt; font-weight: 700; margin: 12px 0 8px; }
+  .groups { column-count: 2; column-gap: 10mm; }
+  .group { break-inside: avoid; margin-bottom: 10px; }
+  .group h3 { font-size: 10pt; font-weight: 700; color: #00665E; margin-bottom: 3px; }
+  ul.features { margin: 0; padding-${locale === 'ar' ? 'right' : 'left'}: 0; list-style: none; }
+  ul.features li { font-size: 9pt; color: #25302E; line-height: 1.6; margin-bottom: 3px; padding-${locale === 'ar' ? 'right' : 'left'}: 14px; position: relative; break-inside: avoid; }
+  ul.features li::before { content: "✓"; position: absolute; ${locale === 'ar' ? 'right' : 'left'}: 0; color: #00665E; font-weight: 700; }
+  ul.features em { color: #8A6D1F; font-style: normal; font-size: 8pt; }
+</style>
+</head>
+<body>
+  <section class="cover">
+    <div>
+      <div class="brand">
+<svg width="38" height="38" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><div><b>تنفيذ</b><br><span>منصّة المنافسات والعقود</span></div></div>
+      <h1 style="margin-top:34mm">عروض منصّة تنفيذ</h1>
+      <p class="sub">ثلاث شرائح لدورة المنافسات والعقود الحكومية — من الطلب إلى إقفال العقد</p>
+    </div>
+    <div class="cards">
+  <article class="plan ">
+    <div class="plan-head">
+      <span class="tag">الأساس التشغيلي</span>
+      <h3>تنفيذ الأساسية</h3>
+    </div>
+    <div class="price"><strong>٢٬٩٥٠٬٠٠٠</strong><span>ريال سعودي</span></div>
+    <p class="who">لجهةٍ تريد أن تنقل دورة المنافسات والعقود كاملةً إلى نظامٍ واحدٍ محكوم: سير عمل، صلاحيات، كراسة، جداول كميات، عقود، ومحاضر رسمية.</p>
+  </article>
+  <article class="plan featured">
+    <div class="plan-head">
+      <span class="tag">الذكاء والتكاملات</span>
+      <h3>تنفيذ برو</h3>
+    </div>
+    <div class="price"><strong>٤٬٥٧٥٬٠٠٠</strong><span>ريال سعودي</span></div>
+    <p class="who">لجهةٍ تريد دورةً محكومة يعمل فوقها ذكاءٌ تحت إشراف بشري إلزامي، مع تكامل اعتماد ونفاذ والمالية، وإدارةٍ كاملة لمسارات التنفيذ الاستثنائية.</p>
+  </article>
+  <article class="plan ">
+    <div class="plan-head">
+      <span class="tag">الأتمتة الكاملة</span>
+      <h3>تنفيذ أوتو</h3>
+    </div>
+    <div class="price"><strong>٤٬٩٥٠٬٠٠٠</strong><span>ريال سعودي</span></div>
+    <p class="who">لجهةٍ تريد أن يعمل النظام قبل أن تُسأل: توليدٌ من موجزٍ واحد، توصيةٌ بالخطوة التالية، مهلٌ محسوبة، تحليلاتٌ تنبؤية، وتكاملاتٌ مخصّصة.</p>
+  </article></div>
+    <div class="cover-foot"><span>٢١ سبتمبر ٢٠٢٦</span><span>تنفيذ · منصّة المنافسات والعقود</span></div>
+  </section>
+
+  
+  <section class="plan-page">
+    <header class="plan-header">
+      <div>
+        <span class="tag">الأساس التشغيلي</span>
+        <h2>تنفيذ الأساسية</h2>
+        <p class="who">لجهةٍ تريد أن تنقل دورة المنافسات والعقود كاملةً إلى نظامٍ واحدٍ محكوم: سير عمل، صلاحيات، كراسة، جداول كميات، عقود، ومحاضر رسمية.</p>
+      </div>
+      <div class="price big"><strong>٢٬٩٥٠٬٠٠٠</strong><span>ريال سعودي</span></div>
+    </header>
+    <h3 class="features-title">الخصائص</h3>
+    <div class="groups"><section class="group"><h3>دورة المنافسة والتعاقد</h3><ul class="features"><li>الدورة كاملة: إنشاء المشروع ← الاعتمادات ← الطرح ← استلام العروض ← التقييم ← الترسية ← العقد</li><li>محرّك سير العمل وقواعد العمل القابل للضبط (كل انتقال محكوم ومُقيَّد)</li><li>سلاسل اعتماد ديناميكية حسب نوع المشروع وقيمته، مع فصل المهام</li><li>مصفوفة صلاحيات اعتماد (١١٥ صلاحية و١١٥ دورًا مزروعة)</li><li>قاعدة الفصل الفني/المالي عند ٥ ملايين (قابلة للضبط)</li><li>الإرجاع للتعديل والرفض بأسبابٍ مُلزمة، والعودة إلى الخطوة التي فشلت</li></ul></section><section class="group"><h3>الخطة السنوية</h3><ul class="features"><li>إعلان الخطة بنافذة زمنية، تقديم الإدارات، اعتماد المدير، المراجعة، الاعتماد النهائي</li><li>خطط متعدّدة السنوات (١–٥ سنوات) وتوزيع القيمة على السنوات</li><li>طلبات خارج الخطة باعتمادٍ مستقل، وربطها بالمشروع</li><li>تتبّع التأخّر عن الخطة ونِسَب التعاقد <em>(نطاق محدود)</em></li></ul></section><section class="group"><h3>كراسة الشروط وجداول الكميات</h3><ul class="features"><li>كراسة بحقول اعتماد كاملة (٤٥ حقلًا مطلوبًا) ومعالج من سبع خطوات</li><li>جداول الكميات بالأنواع الأربعة وأعمدة قوالب اعتماد</li><li>استيراد جداول الكميات من Excel/CSV قراءةً حتمية صفًّا صفًّا</li><li>عرض الكراسة وثيقةً للطباعة والتنزيل</li></ul></section><section class="group"><h3>العقود والتنفيذ</h3><ul class="features"><li>إنشاء العقد من المشروع الفائز، التوقيعات، بدء الأعمال واستلام الموقع</li><li>المستخلصات من جداول الكميات: بنودها وحسمياتها وغراماتها ومستنداتها</li><li>الضمانات والغرامات ومهل التنفيذ محسوبةً على تقويم العمل الرسمي</li></ul></section><section class="group"><h3>الموردون والمتعاقدون</h3><ul class="features"><li>سجل الموردين بالرقم الموحّد، وقوائم موردين تُعاد في المنافسات</li><li>استيراد الموردين من Excel/CSV وتصديرهم Excel وPDF</li><li>سجل المتعاقدين وأداؤهم التاريخي وربطهم بالعقود</li><li>التأهيل المسبق باختيار لجنة التأهيل لقائمة الموردين</li></ul></section><section class="group"><h3>المحاضر والتقارير</h3><ul class="features"><li>محاضر فتح العروض الفنية والمالية وفحص العروض والترسية بصيغتها الرسمية</li><li>الخطابات الرسمية بأرقام مرجعية، وتوقيعات الأعضاء وحضورهم</li><li>تقارير PDF وExcel وأرشيف الإجراء المختوم</li><li>لوحات الإدارة العليا ومؤشرات الأداء <em>(نطاق محدود)</em></li></ul></section><section class="group"><h3>الحوكمة والأمن</h3><ul class="features"><li>سجل تدقيق شامل: الفاعل والوقت وما قبل وما بعد</li><li>استضافة داخل المملكة وعزل بيانات الجهة</li><li>تشفير عند التخزين والنقل، وصلاحيات صارمة</li><li>القيمة التقديرية مختومة: يدخلها ويراها المكلَّف وحده حتى فتح العروض المالية</li><li>عربي/إنجليزي، هجري وميلادي، وهوية الجهة (شعار وألوان)</li></ul></section><section class="group"><h3>التشغيل والدعم</h3><ul class="features"><li>بيئة إنتاج + نسخ احتياطي + تعافٍ من الكوارث</li><li>تدريب الفريق والتمكين <em>(نطاق محدود)</em></li><li>دعم فنّي باتفاقية مستوى خدمة <em>(نطاق محدود)</em></li></ul></section></div>
+  </section>
+  <section class="plan-page">
+    <header class="plan-header">
+      <div>
+        <span class="tag">الذكاء والتكاملات</span>
+        <h2>تنفيذ برو</h2>
+        <p class="who">لجهةٍ تريد دورةً محكومة يعمل فوقها ذكاءٌ تحت إشراف بشري إلزامي، مع تكامل اعتماد ونفاذ والمالية، وإدارةٍ كاملة لمسارات التنفيذ الاستثنائية.</p>
+      </div>
+      <div class="price big"><strong>٤٬٥٧٥٬٠٠٠</strong><span>ريال سعودي</span></div>
+    </header>
+    <h3 class="features-title">الخصائص</h3>
+    <div class="groups"><section class="group"><h3>دورة المنافسة والتعاقد</h3><ul class="features"><li>الدورة كاملة: إنشاء المشروع ← الاعتمادات ← الطرح ← استلام العروض ← التقييم ← الترسية ← العقد</li><li>محرّك سير العمل وقواعد العمل القابل للضبط (كل انتقال محكوم ومُقيَّد)</li><li>سلاسل اعتماد ديناميكية حسب نوع المشروع وقيمته، مع فصل المهام</li><li>مصفوفة صلاحيات اعتماد (١١٥ صلاحية و١١٥ دورًا مزروعة)</li><li>قاعدة الفصل الفني/المالي عند ٥ ملايين (قابلة للضبط)</li><li>الإرجاع للتعديل والرفض بأسبابٍ مُلزمة، والعودة إلى الخطوة التي فشلت</li></ul></section><section class="group"><h3>الخطة السنوية</h3><ul class="features"><li>إعلان الخطة بنافذة زمنية، تقديم الإدارات، اعتماد المدير، المراجعة، الاعتماد النهائي</li><li>خطط متعدّدة السنوات (١–٥ سنوات) وتوزيع القيمة على السنوات</li><li>طلبات خارج الخطة باعتمادٍ مستقل، وربطها بالمشروع</li><li>تتبّع التأخّر عن الخطة ونِسَب التعاقد</li><li>تحليل الخطة بالذكاء وتوصيات الضبط قبل الاعتماد</li></ul></section><section class="group"><h3>كراسة الشروط وجداول الكميات</h3><ul class="features"><li>كراسة بحقول اعتماد كاملة (٤٥ حقلًا مطلوبًا) ومعالج من سبع خطوات</li><li>جداول الكميات بالأنواع الأربعة وأعمدة قوالب اعتماد</li><li>استيراد جداول الكميات من Excel/CSV قراءةً حتمية صفًّا صفًّا</li><li>استيراد جداول الكميات من PDF نسخًا بالذكاء مع وسم «يحتاج مراجعة»</li><li>توليد جداول الكميات بالذكاء من وصف الأعمال</li><li>اقتراح البنود الناقصة بتعليل، وإكمال الخلايا الفارغة دون المساس بالمُدخَل</li><li>عرض الكراسة وثيقةً للطباعة والتنزيل</li><li>التعبئة الذكية للكراسة من موجزٍ ومن المنافسات المشابهة</li></ul></section><section class="group"><h3>العقود والتنفيذ</h3><ul class="features"><li>إنشاء العقد من المشروع الفائز، التوقيعات، بدء الأعمال واستلام الموقع</li><li>المستخلصات من جداول الكميات: بنودها وحسمياتها وغراماتها ومستنداتها</li><li>الضمانات والغرامات ومهل التنفيذ محسوبةً على تقويم العمل الرسمي</li><li>أوامر التغيير، الإيقاف والاستئناف، التعاقد من الباطن بسقوفه النظامية</li><li>شهادات الإنجاز برابطٍ للمتعاقد، وتقييم المتعاقدين بدرجاتٍ موزونة</li><li>المحتوى المحلي: نموذج ن.٣.٢، رابط المتعاقد، التحقّق، والتصدير الرسمي</li><li>الاتفاقيات الإطارية وأوامر الشراء</li></ul></section><section class="group"><h3>الموردون والمتعاقدون</h3><ul class="features"><li>سجل الموردين بالرقم الموحّد، وقوائم موردين تُعاد في المنافسات</li><li>استيراد الموردين من Excel/CSV وتصديرهم Excel وPDF</li><li>سجل المتعاقدين وأداؤهم التاريخي وربطهم بالعقود</li><li>التأهيل المسبق باختيار لجنة التأهيل لقائمة الموردين</li><li>مطابقة الموردين للمنافسات الجديدة ومراقبة أدائهم بالذكاء <em>(نطاق محدود)</em></li></ul></section><section class="group"><h3>المحاضر والتقارير</h3><ul class="features"><li>محاضر فتح العروض الفنية والمالية وفحص العروض والترسية بصيغتها الرسمية</li><li>الخطابات الرسمية بأرقام مرجعية، وتوقيعات الأعضاء وحضورهم</li><li>تقارير PDF وExcel وأرشيف الإجراء المختوم</li><li>لوحات الإدارة العليا ومؤشرات الأداء</li><li>تقارير تنفيذية مولّدة ومُلخَّصة بالذكاء <em>(نطاق محدود)</em></li></ul></section><section class="group"><h3>طبقة الذكاء — تحت إشراف بشري إلزامي (HITL)</h3><ul class="features"><li>لا يُعتمد أي مخرج ذي أثر مالي أو تعاقدي إلا بمراجعة بشرية صريحة، مع تفسير لكل توصية</li><li>مساعد تنفيذ: أسئلة المنصّة والنظام واللائحة بسندها النظامي</li><li>قراءة ملفات العروض واستخراج بياناتها واقتراح الدرجات الفنية</li><li>تدقيق ضوابط كفاءة الإنفاق أثناء إنشاء المنافسة</li><li>مركز التدريب: طيّار آلي يشرح المنصّة على المنصّة بصوت مدرّب</li><li>توليد المنافسة كاملةً من موجزٍ واحد <em>(نطاق محدود)</em></li><li>توصية الخطوة التالية لكل ملف، وكشف التأخّر والمخاطر <em>(نطاق محدود)</em></li></ul></section><section class="group"><h3>التكاملات</h3><ul class="features"><li>اعتماد: التعبئة التلقائية لبيانات الطرح عبر إضافة المتصفّح</li><li>نفاذ: الهوية الرقمية الوطنية للدخول</li><li>وزارة المالية: الميزانية وخطط الدفع</li><li>التأمينات الاجتماعية (GOSI): التحقّق من امتثال الموردين</li><li>التوقيع الإلكتروني للعقود <em>(نطاق محدود)</em></li></ul></section><section class="group"><h3>الحوكمة والأمن</h3><ul class="features"><li>سجل تدقيق شامل: الفاعل والوقت وما قبل وما بعد</li><li>استضافة داخل المملكة وعزل بيانات الجهة</li><li>تشفير عند التخزين والنقل، وصلاحيات صارمة</li><li>القيمة التقديرية مختومة: يدخلها ويراها المكلَّف وحده حتى فتح العروض المالية</li><li>عربي/إنجليزي، هجري وميلادي، وهوية الجهة (شعار وألوان)</li></ul></section><section class="group"><h3>التشغيل والدعم</h3><ul class="features"><li>بيئة إنتاج + نسخ احتياطي + تعافٍ من الكوارث</li><li>بيئة تجريب (staging) مستقلّة</li><li>تطبيق الجوال وإشعارات داخل المنصّة وبالبريد</li><li>تدريب الفريق والتمكين</li><li>دعم فنّي باتفاقية مستوى خدمة</li></ul></section></div>
+  </section>
+  <section class="plan-page">
+    <header class="plan-header">
+      <div>
+        <span class="tag">الأتمتة الكاملة</span>
+        <h2>تنفيذ أوتو</h2>
+        <p class="who">لجهةٍ تريد أن يعمل النظام قبل أن تُسأل: توليدٌ من موجزٍ واحد، توصيةٌ بالخطوة التالية، مهلٌ محسوبة، تحليلاتٌ تنبؤية، وتكاملاتٌ مخصّصة.</p>
+      </div>
+      <div class="price big"><strong>٤٬٩٥٠٬٠٠٠</strong><span>ريال سعودي</span></div>
+    </header>
+    <h3 class="features-title">الخصائص</h3>
+    <div class="groups"><section class="group"><h3>دورة المنافسة والتعاقد</h3><ul class="features"><li>الدورة كاملة: إنشاء المشروع ← الاعتمادات ← الطرح ← استلام العروض ← التقييم ← الترسية ← العقد</li><li>محرّك سير العمل وقواعد العمل القابل للضبط (كل انتقال محكوم ومُقيَّد)</li><li>سلاسل اعتماد ديناميكية حسب نوع المشروع وقيمته، مع فصل المهام</li><li>مصفوفة صلاحيات اعتماد (١١٥ صلاحية و١١٥ دورًا مزروعة)</li><li>قاعدة الفصل الفني/المالي عند ٥ ملايين (قابلة للضبط)</li><li>الإرجاع للتعديل والرفض بأسبابٍ مُلزمة، والعودة إلى الخطوة التي فشلت</li></ul></section><section class="group"><h3>الخطة السنوية</h3><ul class="features"><li>إعلان الخطة بنافذة زمنية، تقديم الإدارات، اعتماد المدير، المراجعة، الاعتماد النهائي</li><li>خطط متعدّدة السنوات (١–٥ سنوات) وتوزيع القيمة على السنوات</li><li>طلبات خارج الخطة باعتمادٍ مستقل، وربطها بالمشروع</li><li>تتبّع التأخّر عن الخطة ونِسَب التعاقد</li><li>تحليل الخطة بالذكاء وتوصيات الضبط قبل الاعتماد</li></ul></section><section class="group"><h3>كراسة الشروط وجداول الكميات</h3><ul class="features"><li>كراسة بحقول اعتماد كاملة (٤٥ حقلًا مطلوبًا) ومعالج من سبع خطوات</li><li>جداول الكميات بالأنواع الأربعة وأعمدة قوالب اعتماد</li><li>استيراد جداول الكميات من Excel/CSV قراءةً حتمية صفًّا صفًّا</li><li>استيراد جداول الكميات من PDF نسخًا بالذكاء مع وسم «يحتاج مراجعة»</li><li>توليد جداول الكميات بالذكاء من وصف الأعمال</li><li>اقتراح البنود الناقصة بتعليل، وإكمال الخلايا الفارغة دون المساس بالمُدخَل</li><li>عرض الكراسة وثيقةً للطباعة والتنزيل</li><li>التعبئة الذكية للكراسة من موجزٍ ومن المنافسات المشابهة</li></ul></section><section class="group"><h3>العقود والتنفيذ</h3><ul class="features"><li>إنشاء العقد من المشروع الفائز، التوقيعات، بدء الأعمال واستلام الموقع</li><li>المستخلصات من جداول الكميات: بنودها وحسمياتها وغراماتها ومستنداتها</li><li>الضمانات والغرامات ومهل التنفيذ محسوبةً على تقويم العمل الرسمي</li><li>أوامر التغيير، الإيقاف والاستئناف، التعاقد من الباطن بسقوفه النظامية</li><li>شهادات الإنجاز برابطٍ للمتعاقد، وتقييم المتعاقدين بدرجاتٍ موزونة</li><li>المحتوى المحلي: نموذج ن.٣.٢، رابط المتعاقد، التحقّق، والتصدير الرسمي</li><li>الاتفاقيات الإطارية وأوامر الشراء</li></ul></section><section class="group"><h3>الموردون والمتعاقدون</h3><ul class="features"><li>سجل الموردين بالرقم الموحّد، وقوائم موردين تُعاد في المنافسات</li><li>استيراد الموردين من Excel/CSV وتصديرهم Excel وPDF</li><li>سجل المتعاقدين وأداؤهم التاريخي وربطهم بالعقود</li><li>التأهيل المسبق باختيار لجنة التأهيل لقائمة الموردين</li><li>مطابقة الموردين للمنافسات الجديدة ومراقبة أدائهم بالذكاء</li></ul></section><section class="group"><h3>المحاضر والتقارير</h3><ul class="features"><li>محاضر فتح العروض الفنية والمالية وفحص العروض والترسية بصيغتها الرسمية</li><li>الخطابات الرسمية بأرقام مرجعية، وتوقيعات الأعضاء وحضورهم</li><li>تقارير PDF وExcel وأرشيف الإجراء المختوم</li><li>لوحات الإدارة العليا ومؤشرات الأداء</li><li>تقارير تنفيذية مولّدة ومُلخَّصة بالذكاء</li></ul></section><section class="group"><h3>طبقة الذكاء — تحت إشراف بشري إلزامي (HITL)</h3><ul class="features"><li>لا يُعتمد أي مخرج ذي أثر مالي أو تعاقدي إلا بمراجعة بشرية صريحة، مع تفسير لكل توصية</li><li>مساعد تنفيذ: أسئلة المنصّة والنظام واللائحة بسندها النظامي</li><li>قراءة ملفات العروض واستخراج بياناتها واقتراح الدرجات الفنية</li><li>تدقيق ضوابط كفاءة الإنفاق أثناء إنشاء المنافسة</li><li>مركز التدريب: طيّار آلي يشرح المنصّة على المنصّة بصوت مدرّب</li><li>توليد المنافسة كاملةً من موجزٍ واحد</li><li>توصية الخطوة التالية لكل ملف، وكشف التأخّر والمخاطر</li><li>مقارنة الأسعار السوقية لبنود جداول الكميات</li><li>كشف الشذوذ المالي وتواطؤ العروض وتضارب المصالح</li><li>نموذج ذكاء داخل المملكة (خيار) بحوكمة بيانات كاملة</li></ul></section><section class="group"><h3>التكاملات</h3><ul class="features"><li>اعتماد: التعبئة التلقائية لبيانات الطرح عبر إضافة المتصفّح</li><li>نفاذ: الهوية الرقمية الوطنية للدخول</li><li>وزارة المالية: الميزانية وخطط الدفع</li><li>التأمينات الاجتماعية (GOSI): التحقّق من امتثال الموردين</li><li>التوقيع الإلكتروني للعقود</li><li>تكامل ERP/المالية وواجهات برمجية (API) ودخول موحّد (SSO)</li><li>إشعارات واتساب للأعمال بقوالب معتمدة</li></ul></section><section class="group"><h3>الحوكمة والأمن</h3><ul class="features"><li>سجل تدقيق شامل: الفاعل والوقت وما قبل وما بعد</li><li>استضافة داخل المملكة وعزل بيانات الجهة</li><li>تشفير عند التخزين والنقل، وصلاحيات صارمة</li><li>القيمة التقديرية مختومة: يدخلها ويراها المكلَّف وحده حتى فتح العروض المالية</li><li>عربي/إنجليزي، هجري وميلادي، وهوية الجهة (شعار وألوان)</li></ul></section><section class="group"><h3>التشغيل والدعم</h3><ul class="features"><li>بيئة إنتاج + نسخ احتياطي + تعافٍ من الكوارث</li><li>بيئة تجريب (staging) مستقلّة</li><li>تطبيق الجوال وإشعارات داخل المنصّة وبالبريد</li><li>تدريب الفريق والتمكين</li><li>دعم فنّي باتفاقية مستوى خدمة</li><li>مدير نجاح مخصّص وتطوير حسب الطلب</li></ul></section></div>
+  </section>
+</body>
+</html>

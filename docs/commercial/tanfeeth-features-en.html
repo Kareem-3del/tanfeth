@@ -1,0 +1,1124 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8">
+<title>Tanfeeth Features</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@page { size: 1600px 900px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #FBFBFA; }
+body { font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #111A1B; counter-reset: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+h1, h2, h3, .secno, .stats strong, .num { font-family: 'Alexandria', 'IBM Plex Sans', sans-serif; }
+.slide { position: relative; width: 1600px; height: 900px; overflow: hidden; padding: 92px 80px 70px; page-break-after: always; break-after: page; background: #FBFBFA; counter-increment: page; }
+.slide:last-child { page-break-after: auto; }
+.slide.center { display: flex; flex-direction: column; justify-content: center; padding-top: 100px; padding-bottom: 80px; }
+
+.top { position: absolute; inset-inline: 80px; top: 34px; display: flex; justify-content: space-between; align-items: center; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-size: 18px; color: #00665E; }
+.brand b { font-family: 'Alexandria'; font-weight: 800; }
+.label { font-size: 15px; font-weight: 600; color: #7A8584; border: 1px solid #E1E5E3; border-radius: 999px; padding: 6px 16px; background: #fff; }
+.foot { position: absolute; inset-inline: 80px; bottom: 28px; display: flex; justify-content: flex-end; font-size: 14px; color: #7A8584; }
+.foot .pageno::before { content: counter(page); font-variant-numeric: tabular-nums; }
+
+h2 { font-size: 46px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; color: #111A1B; }
+h2 small { font-size: 22px; color: #7A8584; font-weight: 600; }
+.lead { font-size: 21px; line-height: 1.75; color: #4A5655; max-width: 1180px; margin-top: 14px; }
+.head { margin-bottom: 40px; }
+.head.compact { margin-bottom: 28px; }
+.head.compact h2 { font-size: 40px; }
+.head.compact .lead { font-size: 19px; margin-top: 10px; }
+.kicker { display: inline-block; font-size: 15px; font-weight: 700; color: #00665E; background: #E6F2EE; border-radius: 999px; padding: 6px 16px; margin-bottom: 16px; }
+
+.frame { position: relative; z-index: 1; border-radius: 18px; overflow: hidden; border: 1px solid #E1E5E3; background: #fff; }
+/*
+ * الظل تدرّجٌ شعاعي خلف الصورة لا box-shadow: Chrome يحوّل الظل المضبَّب في
+ * الـPDF إلى صورةٍ نصف شفافة، فيرسمها Preview في ماك مستطيلًا رماديًّا فوق
+ * الشريحة. والتدرّج يبقى رسمًا متجهيًّا يظهر كما هو في كل قارئ.
+ */
+.visual, .duo figure { position: relative; }
+.visual::before, .duo figure::before { content: ""; position: absolute; z-index: 0; left: 6%; right: 6%; top: 46px; aspect-ratio: 1.6; border-radius: 40px; background: radial-gradient(closest-side, rgba(6, 48, 44, 0.30), rgba(6, 48, 44, 0.12) 60%, rgba(6, 48, 44, 0)); }
+.visual::before { top: auto; bottom: -34px; }
+.frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 500px 1fr; gap: 64px; align-items: center; height: 100%; }
+.copy h2 { margin-bottom: 18px; }
+.copy .body { font-size: 20px; line-height: 1.8; color: #4A5655; }
+.points { list-style: none; margin-top: 26px; display: grid; gap: 14px; }
+.points li { display: flex; gap: 12px; align-items: flex-start; font-size: 18px; line-height: 1.6; font-weight: 500; }
+.points svg { flex: none; margin-top: 2px; }
+.visual .frame { aspect-ratio: 1.6; }
+
+/* duo */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.duo .frame { aspect-ratio: 1.6; }
+.duo figcaption { margin-top: 18px; display: grid; gap: 4px; }
+.duo figcaption b { font-size: 19px; }
+.duo figcaption span { font-size: 16px; color: #4A5655; line-height: 1.6; }
+
+/* phones */
+.phones { display: flex; gap: 32px; justify-content: center; align-items: center; }
+.frame.phone { width: 270px; height: 586px; border-radius: 34px; border: 8px solid #111A1B; }
+
+/* cards */
+.cards { display: grid; gap: 24px; }
+.cards.cols-2 { grid-template-columns: 1fr 1fr; }
+.cards.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.cards article, .pillars article { background: #fff; border: 1px solid #E1E5E3; border-radius: 22px; padding: 34px 36px; min-height: 200px; }
+.cards.cols-3 article { min-height: 230px; }
+.cards h3, .pillars h3 { font-size: 26px; font-weight: 700; margin: 12px 0 12px; line-height: 1.4; }
+.cards p, .pillars p { font-size: 19px; line-height: 1.75; color: #4A5655; }
+.cards.tight article { padding: 26px 28px; min-height: 170px; }
+.cards.tight h3 { margin-top: 0; font-size: 22px; }
+.cards.tight p { font-size: 17px; }
+.num { font-size: 16px; font-weight: 800; color: #6CB56E; letter-spacing: 0.04em; }
+.pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.pillars article { border-top: 4px solid #00665E; }
+
+/* lifecycle */
+.cycle { display: grid; gap: 22px; }
+.cycle ol { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+.cycle li { background: #fff; border: 1px solid #E1E5E3; border-radius: 20px; padding: 26px 22px; min-height: 190px; display: flex; flex-direction: column; gap: 14px; }
+.cycle li span { width: 40px; height: 40px; border-radius: 50%; background: #00665E; color: #fff; display: grid; place-items: center; font-family: 'Alexandria'; font-weight: 800; font-size: 18px; }
+.cycle li b { font-size: 22px; line-height: 1.45; }
+.bookend { justify-self: start; background: #E6F2EE; color: #00665E; font-weight: 700; font-size: 18px; border-radius: 999px; padding: 10px 24px; }
+.bookend.end { justify-self: end; background: #00665E; color: #fff; }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 10px; }
+.stats article { background: #fff; border: 1px solid #E1E5E3; border-radius: 22px; padding: 40px 40px; min-height: 250px; }
+.stats strong { display: block; font-size: 92px; font-weight: 800; color: #00665E; line-height: 1.1; direction: ltr; text-align: start; }
+[dir="rtl"] .stats strong { text-align: right; }
+.stats p { font-size: 21px; line-height: 1.65; color: #4A5655; margin-top: 12px; }
+
+/* integrations */
+.integr { display: grid; grid-template-columns: 1.45fr 1fr; gap: 48px; }
+.grp { font-size: 18px; font-weight: 700; color: #7A8584; margin-bottom: 16px; }
+.grp.live { color: #00665E; }
+.roadmap { background: #F4F5F4; border-radius: 22px; padding: 34px; }
+.roadmap .chips li { font-size: 19px; padding: 11px 22px; }
+
+/* index */
+.index { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 34px; }
+.index article { border-top: 3px solid #00665E; padding-top: 14px; }
+.index h3 { font-size: 21px; font-weight: 800; color: #00665E; margin-bottom: 10px; }
+.index ul { list-style: none; display: grid; gap: 5px; }
+.index li { font-size: 16px; line-height: 1.45; padding-inline-start: 18px; position: relative; }
+.index li::before { content: ""; position: absolute; inset-inline-start: 0; top: 9px; width: 7px; height: 7px; border-radius: 2px; background: #6CB56E; }
+
+/* chips */
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; }
+.chips li { font-size: 17px; font-weight: 600; border-radius: 999px; padding: 9px 20px; }
+.chips.outline li { border: 1px solid #E1E5E3; background: #fff; color: #4A5655; }
+
+/* dark slides */
+.slide.dark { background: radial-gradient(1200px 700px at 85% 15%, #0B5B53 0%, #06302C 60%, #041F1C 100%); color: #fff; }
+.slide.dark h1, .slide.dark h2 { color: #fff; }
+.slide.dark .lead { color: rgba(255,255,255,0.78); }
+.ghost { position: absolute; inset-inline-end: -120px; bottom: -150px; opacity: 0.06; }
+
+.cover { display: grid; grid-template-columns: 560px 1fr; gap: 40px; align-items: center; padding: 80px 0 80px 80px; }
+[dir="rtl"] .cover { padding: 80px 80px 80px 0; }
+.cover-text { display: flex; flex-direction: column; gap: 18px; }
+.eyebrow { font-size: 18px; font-weight: 700; color: #6CB56E; letter-spacing: 0.04em; }
+.cover h1 { font-size: 124px; font-weight: 800; line-height: 1; }
+.cover .sub { font-size: 32px; font-weight: 600; color: #fff; line-height: 1.4; }
+.cover .tag { font-size: 21px; line-height: 1.8; color: rgba(255,255,255,0.75); max-width: 520px; }
+.cover-shot { height: 100%; display: flex; align-items: center; }
+.cover-shot .frame { width: 1000px; aspect-ratio: 1.6; border: 1px solid rgba(255,255,255,0.15); }
+.brand.light { margin-bottom: 8px; }
+
+.divider { display: flex; flex-direction: column; justify-content: center; padding: 80px 110px; }
+.secno { font-size: 120px; font-weight: 800; color: #6CB56E; line-height: 1; margin-bottom: 18px; }
+.divider h2 { font-size: 76px; }
+.divider .lead { font-size: 26px; max-width: 1000px; margin-top: 18px; }
+.divider .chips { margin-top: 40px; max-width: 1180px; }
+.divider .chips li { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #fff; }
+
+.closing { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 18px; }
+.closing h2 { font-size: 96px; }
+.closing .line { font-size: 34px; font-weight: 600; color: #6CB56E; }
+.closing .lead { font-size: 24px; max-width: 900px; }
+.closing .cta { margin-top: 26px; font-size: 22px; font-weight: 700; border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; padding: 14px 34px; }
+</style></head><body><section class="slide dark cover">
+    <div class="cover-text">
+      <span class="brand light">
+<svg width="44" height="44" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg></span>
+      <span class="eyebrow">Feature overview</span>
+      <h1>Tanfeeth</h1>
+      <p class="sub">Government competitions &amp; contracts platform</p>
+      <p class="tag">From the need in the annual plan to contract closeout — one path, governed by the law, documented at every step.</p>
+    </div>
+    <div class="cover-shot"><div class="frame "><img src="features-shots/promo-dashboard.jpg" alt=""></div></div>
+  </section>
+<section class="slide center">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Why Tanfeeth</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head"><h2>Why Tanfeeth</h2><p class="lead">Today an entity's procurement work is spread across Etimad, email, files and spreadsheets. Tanfeeth brings it into one place and knows, at every moment, what is due, from whom, and on what legal basis.</p></div>
+    <div class="pillars"><article><span class="num">01</span><h3>One path from plan to closeout</h3><p>Annual plan, booklet, publishing, offers, evaluation, award, contract, execution and receipt — one file per project.</p></article><article><span class="num">02</span><h3>Every step governed and recorded</h3><p>A project moves only with the right permission and condition, and every action keeps its actor, time and reason in a permanent log.</p></article><article><span class="num">03</span><h3>The law inside the screen</h3><p>Deadlines, caps and quorums are computed from the law, and every block names its article. Laws 1440 and 1448 side by side, each record on its own version.</p></article><article><span class="num">04</span><h3>AI proposes, people decide</h3><p>Booklet filling, offer reading, suggested scores and the assistant are proposals with their basis — nothing is adopted without a human decision.</p></article></div>
+  </section>
+<section class="slide center">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">The full competition lifecycle</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head"><h2>The full competition lifecycle</h2><p class="lead">Ten stages, each a state in the workflow engine with transitions governed by roles and rules — preceded by planning and followed by execution and closeout.</p></div>
+    <div class="cycle">
+      <div class="bookend">Annual plan</div>
+      <ol><li><span>1</span><b>Request &amp; approval</b></li><li><span>2</span><b>Booklet preparation</b></li><li><span>3</span><b>Qualification</b></li><li><span>4</span><b>Announcement</b></li><li><span>5</span><b>Technical opening</b></li><li><span>6</span><b>Technical evaluation</b></li><li><span>7</span><b>Financial opening</b></li><li><span>8</span><b>Financial evaluation &amp; award</b></li><li><span>9</span><b>Contract drafting &amp; signing</b></li><li><span>10</span><b>Project commencement</b></li></ol>
+      <div class="bookend end">Execution, receipt &amp; closeout</div>
+    </div>
+  </section>
+<section class="slide center">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Tanfeeth in numbers</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head"><h2>Tanfeeth in numbers</h2></div>
+    <div class="stats"><article><strong>10</strong><p>competition stages, each with its owner and conditions</p></article><article><strong>115</strong><p>permissions in a seeded Etimad matrix, with separation of duties</p></article><article><strong>24,148</strong><p>codes in the unified products &amp; services classification</p></article><article><strong>65</strong><p>items of the 1448 law tracked in the platform with their basis</p></article><article><strong>1–5</strong><p>years per procurement plan, items spread across its years</p></article><article><strong>100%</strong><p>of the interface in Arabic, right-to-left</p></article></div>
+  </section>
+<section class="slide dark divider">
+    <span class="ghost">
+<svg width="560" height="560" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg></span>
+    <span class="secno">01</span>
+    <h2>Workspace</h2>
+    <p class="lead">What is waiting for you, where you are, and what is next — from the first screen.</p>
+    <ul class="chips"><li>Dashboard</li><li>Project stages</li><li>Go to…</li><li>Notifications</li><li>Decision notice</li><li>Appearance</li><li>Mobile</li></ul>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Workspace</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        
+        <h2>A dashboard that starts with your decisions</h2>
+        <p class="body">The first thing an employee sees: what awaits their decision, projects at every stage, contracts nearing their end and overdue tasks — in Hijri and Gregorian dates.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Actions awaiting a decision, counted and linked</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Annual plan and published projects with time left</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Contract health: ending within 30 days, overdue</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Create project and My tasks one click away</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="features-shots/promo-dashboard.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Workspace</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        
+        <h2>One file per project</h2>
+        <p class="body">The project stage bar shows where the project is, what is done and what has not started — and the “Now required” card names who owns the next step.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>All stages from creation to contract in one bar</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Now required: the step, its owner, its deadline</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Every document, minute and decision in its stage</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="../user-manual/shots/ch-00-1.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Workspace</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>Faster navigation, decisions that never get lost</h2><p class="lead">One search reaches any page, and a returned project shows the decision, its reason and the way back at the top.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-01-3.jpg" alt=""></div><figcaption><b>Go to… (⌘K)</b><span>Type a page or project name and jump straight to it</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-01-11.jpg" alt=""></div><figcaption><b>Decision notice</b><span>A returned project carries the reason, who returned it and what completes it</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Workspace</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>A platform in the entity's identity</h2><p class="lead">Fonts, colors, corners and text size from the Appearance page for every user of the entity, plus an account menu with notifications and session.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-01-10.jpg" alt=""></div><figcaption><b>Appearance</b><span>Heading and body fonts, brand color, corners, text size, reduced motion</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-01-4.jpg" alt=""></div><figcaption><b>Account menu</b><span>Profile, notifications and secure sign-out</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Workspace</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero phones-wrap">
+      <div class="copy">
+        <h2>In your pocket too</h2>
+        <p class="body">A fully responsive mobile interface with a bottom tab bar, and a Tanfeeth mobile app that opens the same platform with its notifications.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dashboard and decisions on the phone</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A “More” panel for every section</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A mobile app that opens the entity's environment</span></li></ul>
+      </div>
+      <div class="phones"><div class="frame phone"><img src="../user-manual/shots/ch-11-5.jpg" alt=""></div><div class="frame phone"><img src="../user-manual/shots/ch-01-8.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide dark divider">
+    <span class="ghost">
+<svg width="560" height="560" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg></span>
+    <span class="secno">02</span>
+    <h2>Annual plan</h2>
+    <p class="lead">Every project starts from an approved plan — announced by the entity, filled by departments and tracked until contracting.</p>
+    <ul class="chips"><li>Timed announcement</li><li>Department submissions</li><li>Manager approval</li><li>Review &amp; approval</li><li>Multi-year plans</li><li>Amendment requests</li><li>Out-of-plan</li><li>Deviation</li><li>AI analysis</li></ul>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Annual plan</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        
+        <h2>A procurement plan for one year or five</h2>
+        <p class="body">The current plan on top with its indicators: projects, planned value, linkage rate and items behind plan — and its stage bar from announcement to execution.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Plans of one to five years, never overlapping</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Each item in its year and expected quarter</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Share linked to a project or contract</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Items past their quarter without a contract</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="features-shots/promo-plan.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Annual plan</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>A timed announcement, submissions from departments</h2><p class="lead">The entity announces the plan with a submission window computed from server time; departments are notified and submit within it.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-02-1.jpg" alt=""></div><figcaption><b>Announce the plan</b><span>Start year, duration, years covered and the submission window</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-02-3.jpg" alt=""></div><figcaption><b>Department submissions</b><span>Each department's items, and a board of who has and hasn't submitted</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Annual plan</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>Approval in steps</h2><p class="lead">Each department manager approves their items, planning reviews, then the plan is approved as it will run.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-02-5.jpg" alt=""></div><figcaption><b>Department approval</b><span>Items awaiting the department manager's decision</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-02-7.jpg" alt=""></div><figcaption><b>Final approval</b><span>Summary and the plan's items as they will be approved</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Annual plan</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>Execution tracking, and a path for out-of-plan</h2><p class="lead">The execution stage gathers the plan's items, amendment requests and deviations; out-of-plan requests have their own approval.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-02-8.jpg" alt=""></div><figcaption><b>Execution &amp; deviation</b><span>Summary, amendments, out-of-plan and late items</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-02-11.jpg" alt=""></div><figcaption><b>Out-of-plan requests</b><span>The request's path, history and justification</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Annual plan</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        <span class="kicker">AI</span>
+        <h2>Analyse the plan before approving it</h2>
+        <p class="body">An AI reading of the plan: its health, observations and tuning suggestions before approval — the approver reads and decides.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Plan health indicator</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Notes on duplication, values and distribution</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Actionable suggestions, not decisions</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="../user-manual/shots/ch-02-10.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide dark divider">
+    <span class="ghost">
+<svg width="560" height="560" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg></span>
+    <span class="secno">03</span>
+    <h2>Project creation &amp; booklet</h2>
+    <p class="lead">From an idea in the plan to a complete terms booklet with every Etimad field — with a guided wizard and AI that fills in alongside you.</p>
+    <ul class="chips"><li>Linked to the plan</li><li>Step-by-step tender data</li><li>Spending efficiency review</li><li>Bills of quantities</li><li>Booklet</li><li>Qualification data</li><li>Smart fill</li><li>Validation checklist</li><li>Sealed estimate</li></ul>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Project creation &amp; booklet</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        
+        <h2>A project starts from a plan item</h2>
+        <p class="body">Creating a project links it to an annual plan item, inheriting its title, department and value — anything outside the plan goes through an out-of-plan request.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pick the plan item, or request out-of-plan</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Requesting department, type and value</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>An AI button next to every field</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="../user-manual/shots/ch-03-0.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Project creation &amp; booklet</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        
+        <h2>Tender data exactly as Etimad asks for it</h2>
+        <p class="body">A wizard whose steps match Etimad's form: basics, classification, location and submission, addresses and dates, review, BoQ, booklet and qualification.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A step bar with what's missing in each step</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Addresses locked from the entity profile</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Classification and activity with AI help</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Autosave and return to the same step</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="features-shots/promo-tender.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Project creation &amp; booklet</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>Every field with its rule</h2><p class="lead">Classification, bank guarantee and activity in one step; spending-efficiency review and exceptions in another.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-03-2.jpg" alt=""></div><figcaption><b>Execution &amp; classification</b><span>Location, bank guarantee, classification field and activity</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-03-4.jpg" alt=""></div><figcaption><b>Spending efficiency review</b><span>Unified purchasing, subcontracting, similar items and brand names</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Project creation &amp; booklet</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        
+        <h2>Bills of quantities in Etimad's columns</h2>
+        <p class="body">BoQs in all four types with Etimad template columns — imported from Excel or PDF, generated by AI from the scope, or completed where items are missing.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Excel/CSV import row by row, no guessing</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AI transcription of PDF tables, flagged for review</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Items generated from the scope of work</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Items linked to the catalog and its prices</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="../user-manual/shots/ch-03-5.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Project creation &amp; booklet</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><span class="kicker">AI</span><h2>Smart fill, then validate</h2><p class="lead">Write a brief and attach what you have; the platform fills fields from the brief and similar projects — then a checklist gathers every error and warning before completion.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="features-shots/promo-smartfill.jpg" alt=""></div><figcaption><b>Smart fill</b><span>Description, attachments and similar projects as the source of each field</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-03-9.jpg" alt=""></div><figcaption><b>Validation checklist</b><span>Errors and warnings grouped by step</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Project creation &amp; booklet</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>A print-ready booklet, a controlled qualification</h2><p class="lead">The booklet is a document with all its chapters, printable or saved as PDF/HTML; qualification data has its round, criteria and two envelopes.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-03-10.jpg" alt=""></div><figcaption><b>Booklet</b><span>Cover, contents and the eleven chapters</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-03-7.jpg" alt=""></div><figcaption><b>Qualification data</b><span>Round status, attachments and the two envelopes</span></figcaption></figure></div>
+  </section>
+<section class="slide center">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Project creation &amp; booklet</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head"><h2>Controls that can't be skipped</h2><p class="lead">Rules the platform enforces while creating a project — not warnings to ignore.</p></div>
+    <div class="cards cols-2"><article><span class="num">01</span><h3>Sealed estimated value</h3><p>A named person enters it, and nobody else sees it — not even a range — until financial opening.</p></article><article><span class="num">02</span><h3>Technical/financial split</h3><p>Projects of 5M SAR or more are submitted in two envelopes; the threshold is configurable.</p></article><article><span class="num">03</span><h3>Spending-efficiency audit</h3><p>AI review of the documents during creation, with findings that lead to the right section.</p></article><article><span class="num">04</span><h3>No incomplete booklet</h3><p>BoQs are required and mandatory fields block submission for approval until complete.</p></article></div>
+  </section>
+<section class="slide dark divider">
+    <span class="ghost">
+<svg width="560" height="560" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg></span>
+    <span class="secno">04</span>
+    <h2>Approval &amp; publishing</h2>
+    <p class="lead">From an internal approval chain to a competition published on Etimad, with its inquiries, addenda and statutory cancellation.</p>
+    <ul class="chips"><li>Approval chain</li><li>Approve / return / reject</li><li>Etimad fill</li><li>Publishing record</li><li>Inquiries</li><li>Addenda &amp; extension</li><li>Statutory cancellation</li><li>Communications center</li></ul>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Approval &amp; publishing</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        
+        <h2>An approval chain that knows who's next</h2>
+        <p class="body">The project passes its approvers in the order the entity set, and each approver decides: approve, return with a reason, or reject with a reason — nobody approves their own work.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Approver order from entity settings</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A written reason for every return and rejection</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back to the step owner, with the way to finish</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Separation of duties enforced on the server</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="features-shots/promo-approvals.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Approval &amp; publishing</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><span class="kicker">Etimad</span><h2>From Tanfeeth to Etimad without retyping</h2><p class="lead">The browser extension fills Etimad's tender form from the project itself; publishing is then recorded with its reference number and actual dates.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="features-shots/promo-etimad.jpg" alt=""></div><figcaption><b>Etimad fill</b><span>Tender data moves into Etimad's form from the project file</span></figcaption></figure><figure><div class="frame "><img src="features-shots/promo-publishing.jpg" alt=""></div><figcaption><b>Publishing record</b><span>Reference number and the inquiry and offer dates as published</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Approval &amp; publishing</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>Inquiries on their statutory clock</h2><p class="lead">The inquiries board with its basis, dates and counters; replies and addenda are written and approved in the platform, and the communications center gathers inquiries and clarification requests across projects.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-04-6.jpg" alt=""></div><figcaption><b>Inquiries board</b><span>Dates, counters, and each inquiry's status and reply</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-04-10.jpg" alt=""></div><figcaption><b>Communications center</b><span>The inquiry round-trip with Etimad, and the entity's requests with their letters</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Approval &amp; publishing</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        
+        <h2>Clarification requests with official letters</h2>
+        <p class="body">The entity's request on one or more offers — type, points and deadline — is approved by the examination committee, sent as a numbered letter to each bidder, and replies are picked up from the entity's mailbox and matched automatically.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>An official numbered letter per bidder</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Committee approval before sending</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Replies matched from the mailbox</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The estimate never appears in any letter</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="../user-manual/shots/ch-04-11.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Approval &amp; publishing</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>Every project, its stages, its statutory cancellation</h2><p class="lead">The projects list with search and stage filters, and each project with its stage bar — a cancellation request picks its ground from the statutory list with articles and goes to the authority.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-04-0.jpg" alt=""></div><figcaption><b>Projects list</b><span>Search and filter by stage</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-04-1.jpg" alt=""></div><figcaption><b>Project page</b><span>Title, stage bar and the “Now required” card</span></figcaption></figure></div>
+  </section>
+<section class="slide dark divider">
+    <span class="ghost">
+<svg width="560" height="560" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg></span>
+    <span class="secno">05</span>
+    <h2>Offers &amp; evaluation</h2>
+    <p class="lead">From receiving offers to a signed minute — the files next to the score sheet, AI proposes, the committee decides.</p>
+    <ul class="chips"><li>Offer intake</li><li>Pull offers from Etimad</li><li>File splitting &amp; naming</li><li>Data health</li><li>Deficiencies</li><li>Opening minute</li><li>Score sheet</li><li>Suggested score</li><li>Price comparison</li><li>Signatures</li></ul>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Offers &amp; evaluation</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>Offers land where they belong</h2><p class="lead">The intake stage with time left and its tasks, and the offers register — the browser extension pulls offers and their files from Etimad into Tanfeeth in one click.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-05-0.jpg" alt=""></div><figcaption><b>Offer intake</b><span>Time left until submission closes, and the stage's tasks</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-05-1.jpg" alt=""></div><figcaption><b>Offers register</b><span>Each bidder, files and envelope — a second pull completes, never duplicates</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Offers &amp; evaluation</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        <span class="kicker">AI</span>
+        <h2>Offer files read and named</h2>
+        <p class="body">An offer attachment is split into its documents by rules, AI proposes each document's name, and pages show as images next to the score sheet instead of downloads.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One attachment split into its documents</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A “suggested name” per document, confirmed by a user</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Offer pages beside the score sheet</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Offer validity read under human review</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="features-shots/promo-offer.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Offers &amp; evaluation</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>Deficiencies and minutes by the book</h2><p class="lead">A data-health card flags mismatches, a deficiency notice sends the bidder a letter with its deadline, and the technical opening minute records attendance and document checks.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-05-5.jpg" alt=""></div><figcaption><b>Data health &amp; deficiencies</b><span>What doesn't match, and completing deficiencies on deadline</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-05-6.jpg" alt=""></div><figcaption><b>Technical opening minute</b><span>Attendance, document checks and signing</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Offers &amp; evaluation</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        <span class="kicker">AI</span>
+        <h2>A score sheet with a suggested score and its basis</h2>
+        <p class="body">Each member scores each criterion with a suggested score beside it, grounded in the offer's pages and similar past evaluations — prepared in the background from upload, ready when the member opens it.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Each criterion's score within its limits</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A suggestion that opens on its source page</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Committee progress member by member</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Only what the member confirms counts</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="features-shots/promo-evaluation.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Offers &amp; evaluation</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        
+        <h2>Confidential price comparison</h2>
+        <p class="body">After financial opening: prices against the estimate and what the entity paid before for the same item, with an abnormally-low warning — for the committee only.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Every offer against the estimate</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The item's previous price from contracts and BoQs</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A warning at 25% or more below</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Post-minute price corrections with reason and author</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="features-shots/promo-prices.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Offers &amp; evaluation</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>Signed minutes, a clear path</h2><p class="lead">Minutes in their official format, signed by each member with attendance and delegated signing when absent — and the evaluation path in the project step by step.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-05-11.jpg" alt=""></div><figcaption><b>Technical evaluation minute</b><span>Signatures, attendance and dissenting opinions</span></figcaption></figure><figure><div class="frame "><img src="features-shots/promo-project-eval.jpg" alt=""></div><figcaption><b>Evaluation path</b><span>Now required, the work list and the selected offer</span></figcaption></figure></div>
+  </section>
+<section class="slide dark divider">
+    <span class="ghost">
+<svg width="560" height="560" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg></span>
+    <span class="secno">06</span>
+    <h2>Award &amp; contract preparation</h2>
+    <p class="lead">From the award decision to a signed contract registered in Etimad — with its statutory deadlines, grievances and guarantees.</p>
+    <ul class="chips"><li>Post-qualification</li><li>Award decision</li><li>Award notices</li><li>Standstill</li><li>Grievances</li><li>Final guarantee</li><li>Signing warning</li><li>Draft from template</li><li>Contract registration</li><li>Signing order</li></ul>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Award &amp; contract preparation</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>Award, step by step</h2><p class="lead">The award decision board and what follows, and post-qualification of the top offer: the secretary checks the bidder's figures, points follow by threshold, 80/20 with a reasoned decision.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-06-0.jpg" alt=""></div><figcaption><b>Award board</b><span>Initial decision, standstill and next steps</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-06-1.jpg" alt=""></div><figcaption><b>Post-qualification</b><span>The bidder's figures, points and decision, with the Etimad Excel</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Award &amp; contract preparation</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>Standstill and grievances</h2><p class="lead">The standstill is counted in working days from the entity's calendar, grievances are recorded and decided on deadline, and contracting can't proceed before the cycle ends.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-06-4.jpg" alt=""></div><figcaption><b>Standstill</b><span>Countdown, open grievances and what blocks completion</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-06-5.jpg" alt=""></div><figcaption><b>Record a grievance</b><span>The complainant, the decision contested and the amount paid</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Award &amp; contract preparation</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>Guarantee, signing, contract</h2><p class="lead">The final guarantee with its required amount, the signing date and its warning on statutory deadlines, then contract preparation with its reviews.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-06-7.jpg" alt=""></div><figcaption><b>Signing date &amp; warning</b><span>Guarantee submitted, signing date and default warning</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-06-8.jpg" alt=""></div><figcaption><b>Contract stage</b><span>Legal and financial review, and Etimad registration</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Award &amp; contract preparation</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        
+        <h2>From draft to signature</h2>
+        <p class="body">The draft is generated from the entity's approved Word template, merged with project, contractor and value data; Etimad registration is then recorded and the parties' signing order arranged.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Approved contract templates with merge fields</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A draft readable in the platform and downloadable</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Etimad registration recorded</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Signing order and each signature logged</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="../user-manual/shots/ch-06-11.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide dark divider">
+    <span class="ghost">
+<svg width="560" height="560" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg></span>
+    <span class="secno">07</span>
+    <h2>Contract execution</h2>
+    <p class="lead">The contract after signing: commencement, payment certificates, change orders, local content, guarantees and evaluation — through receipt and closeout.</p>
+    <ul class="chips"><li>Commencement</li><li>Payment certificates</li><li>Completion certificates</li><li>Contractor evaluation</li><li>Change orders</li><li>Suspend &amp; resume</li><li>Subcontracting</li><li>Local content</li><li>Bank guarantees</li><li>Receipt &amp; closeout</li><li>Framework agreements</li></ul>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Contract execution</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        
+        <h2>The contract on its path</h2>
+        <p class="body">The contracts list with its status strip, and each contract by stage: commencement, execution, payment certificates, change orders and receipt — commencement branches by contract type (supply or maintenance).</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Contract status strip and table</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Supply path and maintenance &amp; operation path</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Commencement letter and site handover</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Deadlines computed on the work calendar</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="features-shots/promo-contract.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Contract execution</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>Payment certificates from the BoQ</h2><p class="lead">A certificate is built from BoQ items with quantities, deductions, penalties and totals; completion certificates are requested from the contractor through a link they fill themselves.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-07-2.jpg" alt=""></div><figcaption><b>New payment certificate</b><span>Items, quantities, deductions and totals</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-07-3.jpg" alt=""></div><figcaption><b>Completion certificate request</b><span>Template, preview and contractor link, then staff review</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Contract execution</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>Change orders and performance evaluation</h2><p class="lead">Change orders by type with statutory caps per the contract's law, suspension and resumption, and contractor evaluation with weighted scores that becomes final after the grievance period.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="features-shots/promo-contract-orders.jpg" alt=""></div><figcaption><b>Change orders</b><span>Type, value, duration and remaining cap</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-07-5.jpg" alt=""></div><figcaption><b>Contractor evaluation</b><span>Overall score and weighted criteria</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Contract execution</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>Local content and guarantees</h2><p class="lead">Local content reports in the official form via a contractor link, verified by the manager and exported as the official Excel — and a register of bank guarantees with dates and actions.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-07-7.jpg" alt=""></div><figcaption><b>Local content</b><span>Target, achieved, gap and reports</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-07-9.jpg" alt=""></div><figcaption><b>Contract guarantee</b><span>Card, extension, forfeiture, release and history</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Contract execution</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>To the contract's last day</h2><p class="lead">All bank guarantees in one table with what's expiring soon, and project receipt with its closeout steps and minute.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-07-10.jpg" alt=""></div><figcaption><b>Bank guarantees</b><span>Totals, counts and the guarantees list</span></figcaption></figure><figure><div class="frame "><img src="features-shots/promo-contract-receipt.jpg" alt=""></div><figcaption><b>Project receipt</b><span>Closeout steps and the receipt minute</span></figcaption></figure></div>
+  </section>
+<section class="slide center">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Contract execution</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head"><h2>What else the platform runs in execution</h2><p class="lead">Exceptional paths with their caps and approvals — never handled outside the system.</p></div>
+    <div class="cards cols-2"><article><span class="num">01</span><h3>Subcontracting</h3><p>An entity under the contract with its two statutory caps, the supervising manager's approval, and its report.</p></article><article><span class="num">02</span><h3>Suspend &amp; resume</h3><p>A change order with duration and reason, its effect computed on the contract term.</p></article><article><span class="num">03</span><h3>Framework agreements</h3><p>The agreement and its purchase orders per the Ministry of Finance template.</p></article><article><span class="num">04</span><h3>Completion certificates</h3><p>A contractor link, staff review and a register of certificates.</p></article></div>
+  </section>
+<section class="slide dark divider">
+    <span class="ghost">
+<svg width="560" height="560" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg></span>
+    <span class="secno">08</span>
+    <h2>Contractors, suppliers &amp; prices</h2>
+    <p class="lead">The entity's memory: who it worked with, how they performed, and what it paid — learning from every contract.</p>
+    <ul class="chips"><li>Contractor register</li><li>Contractor profile</li><li>Supplier register by unified number</li><li>Supplier lists</li><li>Products &amp; prices</li><li>Price memory</li><li>File import</li><li>Unified classification</li></ul>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Contractors, suppliers &amp; prices</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>Who the entity worked with, and how they did</h2><p class="lead">A ranking of the most-engaged contractors, and each contractor's profile: contracts, growth after signing, and evaluations.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-08-0.jpg" alt=""></div><figcaption><b>Contractors</b><span>Ranking, register and search</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-08-1.jpg" alt=""></div><figcaption><b>Contractor profile</b><span>Indicators, post-signing growth and evaluation</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Contractors, suppliers &amp; prices</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>Suppliers by unified number, reusable lists</h2><p class="lead">The supplier register links by unified number, never by name, and supplier lists chosen by the qualification committee are reused across competitions.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-08-2.jpg" alt=""></div><figcaption><b>Supplier register</b><span>Segments, search, linked competitions and contractor</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-08-5.jpg" alt=""></div><figcaption><b>Supplier lists</b><span>Each list's members and who uses it</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Contractors, suppliers &amp; prices</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>A catalog that remembers prices</h2><p class="lead">Every BoQ and contract item feeds the catalog with its price, source and age, so every new estimate has a reference in what the entity actually paid.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-08-7.jpg" alt=""></div><figcaption><b>Products &amp; prices</b><span>Search, filters and item rows</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-08-8.jpg" alt=""></div><figcaption><b>Item file</b><span>Last price and its age, and earlier prices with sources</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Contractors, suppliers &amp; prices</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>The full unified classification</h2><p class="lead">24,148 codes from the unified products &amp; services classification, added to the catalog in one click, and file import with a preview before saving.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-08-10.jpg" alt=""></div><figcaption><b>Unified classification</b><span>Sections, search and each class card</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-08-9.jpg" alt=""></div><figcaption><b>Import from file</b><span>File columns, their meaning, and the preview</span></figcaption></figure></div>
+  </section>
+<section class="slide dark divider">
+    <span class="ghost">
+<svg width="560" height="560" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg></span>
+    <span class="secno">09</span>
+    <h2>Everyday tools</h2>
+    <p class="lead">Tasks, committees, reports and the guide — everything an employee needs around the project.</p>
+    <ul class="chips"><li>Tasks &amp; follow-up</li><li>Automatic workflow tasks</li><li>Reminders</li><li>Committees &amp; seats</li><li>Conflict declarations</li><li>Signature delegation</li><li>Reports center</li><li>Regulation map</li><li>Glossary</li><li>Training center</li></ul>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Everyday tools</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>Tasks created by the workflow</h2><p class="lead">Every step waiting on someone becomes their task with its legal basis and deadline, with a reminder before it's due — and staff can add their own.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-09-0.jpg" alt=""></div><figcaption><b>Tasks &amp; follow-up</b><span>Counters, the task list and overdue items</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-09-2.jpg" alt=""></div><figcaption><b>New task</b><span>Assignee, deadline and linked project</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Everyday tools</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>Committees with seats and decisions</h2><p class="lead">Each committee with its formation decision, members, named seats and quorum; conflicting offices blocked, conflict-of-interest declarations, and delegated signing when absent.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-09-3.jpg" alt=""></div><figcaption><b>Project committees</b><span>Formation decision, members, seats and quorum</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-09-4.jpg" alt=""></div><figcaption><b>Seat a member</b><span>Candidates, their seats, conflicts and missing permissions</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Everyday tools</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>Ready-made reports in their format</h2><p class="lead">The reports center with its groups and latest outputs, and each report with filters, format (PDF or Excel) and a preview before download.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-09-5.jpg" alt=""></div><figcaption><b>Reports center</b><span>Report groups and latest outputs</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-09-6.jpg" alt=""></div><figcaption><b>A report</b><span>Filters, format, preview and download</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Everyday tools</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>The law and regulation at hand</h2><p class="lead">A regulation map of the procurement cycle by stage and article, a glossary with its index — and a training center with lessons explained by a voice coach on the platform itself.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-09-10.jpg" alt=""></div><figcaption><b>Regulation map</b><span>Procurement stages, chapters and articles</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-09-11.jpg" alt=""></div><figcaption><b>Glossary</b><span>Search, categories and an A–Z index</span></figcaption></figure></div>
+  </section>
+<section class="slide dark divider">
+    <span class="ghost">
+<svg width="560" height="560" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg></span>
+    <span class="secno">10</span>
+    <h2>Tanfeeth assistant &amp; AI</h2>
+    <p class="lead">AI in every field and every stage — it proposes with its basis, explains, and never decides for anyone.</p>
+    <ul class="chips"><li>Tanfeeth assistant</li><li>Voice conversation</li><li>WhatsApp</li><li>AI on every field</li><li>Smart fill</li><li>AI bills of quantities</li><li>Offer reading</li><li>Suggested scores</li><li>Plan analysis</li><li>Controls audit</li></ul>
+  </section>
+<section class="slide center">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Tanfeeth assistant &amp; AI</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head"><h2>Tanfeeth assistant: knows the platform, the law and you</h2><p class="lead">In the platform, on WhatsApp and by voice — it answers from the verified texts of the law and regulation, not from memory.</p></div>
+    <div class="cards cols-2"><article><span class="num">01</span><h3>Knows who's asking</h3><p>Their role, department and projects, so answers are specific.</p></article><article><span class="num">02</span><h3>Answers with article and page</h3><p>Law and regulation questions from verified texts.</p></article><article><span class="num">03</span><h3>Acts on your confirmation</h3><p>Adds a plan item or issues a report through a server-written confirmation card.</p></article><article><span class="num">04</span><h3>By voice and on WhatsApp</h3><p>Voice conversation in the platform, and a WhatsApp assistant in a professional Saudi register.</p></article></div>
+  </section>
+<section class="slide center">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Tanfeeth assistant &amp; AI</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head"><h2>AI at every stage — under mandatory human oversight</h2><p class="lead">No output with a financial or contractual effect is adopted without explicit human review, and every suggestion carries its explanation and basis.</p></div>
+    <div class="cards cols-3"><article><span class="num">01</span><h3>Planning</h3><p>Annual plan analysis with notes and suggestions before approval.</p></article><article><span class="num">02</span><h3>Creation</h3><p>Smart fill, an AI button on every field, and BoQs from a scope or a PDF.</p></article><article><span class="num">03</span><h3>Controls</h3><p>Spending-efficiency controls audit on the competition documents during creation.</p></article><article><span class="num">04</span><h3>Offers</h3><p>Splitting and naming offer files, reading validity, and a suggested score per criterion with its basis.</p></article><article><span class="num">05</span><h3>Contracts</h3><p>Extracting a PDF contract's data and BoQ on upload.</p></article><article><span class="num">06</span><h3>Training</h3><p>A coach that explains the platform on the platform, by voice, and answers “Ask the coach”.</p></article></div>
+  </section>
+<section class="slide dark divider">
+    <span class="ghost">
+<svg width="560" height="560" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg></span>
+    <span class="secno">11</span>
+    <h2>Entity settings &amp; governance</h2>
+    <p class="lead">The entity runs its own platform: identity, staff, departments, roles and business rules — every change logged.</p>
+    <ul class="chips"><li>Entity profile &amp; logo</li><li>Users</li><li>Departments</li><li>Roles &amp; permissions</li><li>Approval chain</li><li>Contract templates</li><li>Work calendar</li><li>Entity log</li></ul>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Entity settings &amp; governance</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>One hub for entity settings</h2><p class="lead">Four sections — identity, people &amp; structure, business rules, oversight — and departments as a tree with managers, deputies and members.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-10-0.jpg" alt=""></div><figcaption><b>Entity settings</b><span>The four sections and a card per page</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-10-4.jpg" alt=""></div><figcaption><b>Departments</b><span>The department tree, each manager, deputy and members</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Entity settings &amp; governance</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>Precise permissions with separation of duties</h2><p class="lead">Roles the entity builds from granular permissions, a seeded Etimad matrix of 115 permissions, and conflicting permissions blocked on the server.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-10-6.jpg" alt=""></div><figcaption><b>Roles &amp; permissions</b><span>Roles and how many hold them</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-10-7.jpg" alt=""></div><figcaption><b>Role page</b><span>Granted permissions, grouped, and who holds the role</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Entity settings &amp; governance</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>The entity's business rules in its hands</h2><p class="lead">The project approval chain with its steps and a path preview, and approved Word contract templates with a merge-field reference.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../user-manual/shots/ch-10-8.jpg" alt=""></div><figcaption><b>Approval chain</b><span>Approval steps and path preview</span></figcaption></figure><figure><div class="frame "><img src="../user-manual/shots/ch-10-9.jpg" alt=""></div><figcaption><b>Contract templates</b><span>Active templates and the merge-field reference</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Entity settings &amp; governance</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        
+        <h2>A log that can't be erased</h2>
+        <p class="body">An audit trail of every change in the entity: who did what, when and on which record — in a sentence a person can read, not a technical path — plus each employee's activity and presence.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Actor, time and action for every change</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Readable actions: “signed the evaluation minute”</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Filter by employee, type and period</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Employee activity and presence periods</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="features-shots/promo-logs.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide dark divider">
+    <span class="ghost">
+<svg width="560" height="560" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg></span>
+    <span class="secno">12</span>
+    <h2>The 1448 procurement law</h2>
+    <p class="lead">The new law in the platform before it takes effect: every record on its version, nothing guessed where the regulation is pending, and the entity prepared with proposals.</p>
+    <ul class="chips"><li>Law version per record</li><li>Effective from publication</li><li>Rule registry</li><li>Regulation values, second-person verified</li><li>Entity head &amp; delegation</li><li>Change orders under Art. 67</li><li>Alignment with 1448</li></ul>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">The 1448 procurement law</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>Two laws at once, each record on its version</h2><p class="lead">A competition follows the law it was tendered under, and its contract inherits it — never its creation date. 1448's effective date is recorded from gazette publication and verified by a second user.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../law-1448-report/shots/ch-01-0.jpg" alt=""></div><figcaption><b>Version badge</b><span>“Law 1440” or “Law 1448” beside the project number</span></figcaption></figure><figure><div class="frame "><img src="../law-1448-report/shots/ch-02-1.jpg" alt=""></div><figcaption><b>Governing law</b><span>Activation status, pending rules, classifications, delegations</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">The 1448 procurement law</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>Regulation values are never guessed</h2><p class="lead">A rule pending the new regulation blocks the action that needs it and 1440's value is never used — and change orders on 1448 contracts follow Art. 67's types and caps.</p></div>
+    <div class="duo"><figure><div class="frame "><img src="../law-1448-report/shots/ch-02-4.jpg" alt=""></div><figcaption><b>Rule registry</b><span>Rules awaiting the regulation, with their delegation text and basis</span></figcaption></figure><figure><div class="frame "><img src="../law-1448-report/shots/ch-05-1.jpg" alt=""></div><figcaption><b>Change orders under 1448</b><span>Five types and Art. 67 caps (illustrative)</span></figcaption></figure></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">The 1448 procurement law</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="hero">
+      <div class="copy">
+        <span class="kicker">New</span>
+        <h2>Alignment with the 1448 law</h2>
+        <p class="body">Proposals built from the entity's current setup to align it with the new law, each with its basis and strength: where the qualification and separate opening committees' members go, who combines a committee seat with award authority, and what's missing before activation.</p>
+        <ul class="points"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Each member's destination, role and why it changed</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The move is one transaction with the formation decision</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>No merge of a committee working on a running tender</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E6F2EE"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00665E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Apply or dismiss with a reason, and a decision log</span></li></ul>
+      </div>
+      <div class="visual"><div class="frame "><img src="features-shots/law-alignment.jpg" alt=""></div></div>
+    </div>
+  </section>
+<section class="slide center">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Integration</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head"><h2>Integration</h2><p class="lead">What works today, and what's on each entity's integration roadmap per its agreement.</p></div>
+    <div class="integr">
+      <div><h3 class="grp live">Live today</h3><div class="cards cols-2 tight"><article><h3>Etimad via browser extension</h3><p>Tender data fill, the inquiry round-trip, and pulling offers with their files.</p></article><article><h3>WhatsApp</h3><p>The Tanfeeth assistant on WhatsApp, acting on user confirmation.</p></article><article><h3>Email</h3><p>Platform notifications, official letters, and replies picked up from the entity's mailbox.</p></article><article><h3>Official exports</h3><p>PDF and Excel in Etimad and local-content formats.</p></article></div></div>
+      <div class="roadmap"><h3 class="grp">On the integration roadmap</h3><ul class="chips outline"><li>Nafath sign-in</li><li>Ministry of Finance</li><li>GOSI</li><li>E-signature</li><li>ERP &amp; SSO</li></ul></div>
+    </div>
+  </section>
+<section class="slide center">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Security &amp; hosting</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head"><h2>Security &amp; hosting</h2><p class="lead">A platform per entity, not a shared one.</p></div>
+    <div class="cards cols-3"><article><span class="num">01</span><h3>An isolated deployment per entity</h3><p>Each government entity gets its own isolated stack and data — no multi-tenancy.</p></article><article><span class="num">02</span><h3>Designed for in-Kingdom hosting</h3><p>Data residency aligned with government requirements.</p></article><article><span class="num">03</span><h3>Protected sign-in</h3><p>Argon2id passwords, and refresh tokens rotated on every use and stored only hashed.</p></article><article><span class="num">04</span><h3>Permissions and separation of duties</h3><p>Granular permissions, conflicts blocked on the server, nobody approves their own work.</p></article><article><span class="num">05</span><h3>Full audit trail</h3><p>Every action with its actor, time and what changed.</p></article><article><span class="num">06</span><h3>Separate staging environment</h3><p>Every change passes a staging environment before production.</p></article></div>
+  </section>
+<section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Every feature on one page</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>Every feature on one page <small>1/2</small></h2></div>
+    <div class="index"><article><h3>Workspace</h3><ul><li>Dashboard of decisions, stages and contract health</li><li>Project stage bar and “Now required” card</li><li>Go to… one search for every page</li><li>In-app and email notifications</li><li>Decision notice on returned projects</li><li>Appearance: fonts, colors, corners, text size</li><li>Hijri and Gregorian dates</li><li>Mobile interface and Tanfeeth app</li></ul></article><article><h3>Annual plan</h3><ul><li>Announcement with a computed window</li><li>Department submissions and manager approval</li><li>Review and final approval</li><li>Plans of one to five years</li><li>Plan amendment requests</li><li>Out-of-plan requests with their own approval</li><li>Behind-plan tracking and linkage rate</li><li>AI plan analysis</li></ul></article><article><h3>Creation &amp; booklet</h3><ul><li>Project linked to a plan item</li><li>Tender data wizard in Etimad's steps</li><li>Addresses locked from the entity profile</li><li>Spending efficiency review and exceptions</li><li>BoQs: import, generate, complete</li><li>Booklet to print, PDF and HTML</li><li>Qualification data with its round</li><li>Smart fill and validation checklist</li><li>Sealed estimated value</li><li>Technical/financial split at 5M SAR</li><li>Spending-efficiency controls audit</li></ul></article><article><h3>Approval &amp; publishing</h3><ul><li>Approval chain with decision and reason</li><li>Separation of duties on the server</li><li>Etimad fill via the extension</li><li>Publishing record and dates</li><li>Inquiries and replies on deadline</li><li>Addenda and deadline extensions</li><li>Cancellation on statutory grounds</li><li>Communications center &amp; clarifications</li><li>Official letters with outgoing numbers</li></ul></article><article><h3>Offers &amp; evaluation</h3><ul><li>Offer intake and countdown</li><li>Pull offers and files from Etimad</li><li>AI file splitting and naming</li><li>Data health and deficiency notices</li><li>Technical and financial opening minutes</li><li>Score sheet and suggested score</li><li>Committee progress member by member</li><li>Confidential price comparison</li><li>Abnormally-low offer warning</li><li>Signed minutes and delegation</li></ul></article><article><h3>Award &amp; contract</h3><ul><li>Post-qualification and Etimad form</li><li>Award decision and notices</li><li>Standstill in working days</li><li>Grievances on deadline</li><li>Final guarantee and signing warning</li><li>Contract draft from a Word template</li><li>Contract registration in Etimad</li><li>Signing order</li></ul></article></div>
+  </section><section class="slide">
+  <header class="top"><span class="brand">
+<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><b>Tanfeeth</b></span><span class="label">Every feature on one page</span></header>
+  <footer class="foot"><span class="pageno"></span></footer>
+    <div class="head compact"><h2>Every feature on one page <small>2/2</small></h2></div>
+    <div class="index"><article><h3>Contract execution</h3><ul><li>Supply and maintenance paths</li><li>Payment certificates from the BoQ</li><li>Completion certificates via contractor link</li><li>Weighted contractor evaluation</li><li>Change orders with caps</li><li>Suspend and resume</li><li>Subcontracting</li><li>Local content form N.3.2</li><li>Bank guarantees</li><li>Receipt and closeout</li><li>Framework agreements and POs</li></ul></article><article><h3>Parties &amp; prices</h3><ul><li>Contractor register and profiles</li><li>Suppliers by unified number</li><li>Supplier lists</li><li>Catalog and price memory</li><li>Import from file</li><li>Unified classification (24,148 codes)</li></ul></article><article><h3>Work tools</h3><ul><li>Tasks and reminders</li><li>Automatic workflow tasks</li><li>Committees, seats and quorum</li><li>Conflict-of-interest declarations</li><li>Reports center, PDF and Excel</li><li>Regulation map and glossary</li><li>Training center with a voice coach</li></ul></article><article><h3>AI</h3><ul><li>Tanfeeth assistant with legal basis</li><li>Voice conversation</li><li>Assistant on WhatsApp</li><li>AI button on every field</li><li>PDF contract data extraction</li><li>Mandatory human oversight on every output</li></ul></article><article><h3>Governance</h3><ul><li>Entity profile and logo</li><li>Users and departments</li><li>Roles from granular permissions</li><li>Etimad permission matrix (115)</li><li>Approval chain and contract templates</li><li>Work calendar and holidays</li><li>Readable audit trail</li></ul></article><article><h3>1448 law</h3><ul><li>Law version per record</li><li>Activation from publication, second-person verified</li><li>Rule registry and regulation values</li><li>Entity head and delegation</li><li>Change orders under Art. 67</li><li>Alignment with the 1448 law</li></ul></article></div>
+  </section>
+<section class="slide dark closing">
+    <span class="ghost">
+<svg width="560" height="560" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg></span>
+    
+<svg width="88" height="88" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#9BD39C" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square"/>
+</svg>
+    <h2>Tanfeeth</h2>
+    <p class="line">Clarity in procedure. Confidence in decisions.</p>
+    <p class="lead">From the annual plan to contract closeout, in one platform with your entity's identity and on its law.</p>
+    <p class="cta">Let us show you Tanfeeth on one of your own projects.</p>
+  </section></body></html>

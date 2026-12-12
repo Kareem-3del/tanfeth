@@ -1,0 +1,15 @@
+# Local dev database for the price platform (pg_trgm for Arabic fuzzy matching).
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: price-platform-pg
+    environment:
+      POSTGRES_USER: prices
+      POSTGRES_PASSWORD: prices
+      POSTGRES_DB: prices
+    ports:
+      - "127.0.0.1:5470:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:

@@ -1,0 +1,128 @@
+<!doctype html>
+<html dir="ltr" lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tanfeeth Plans</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 14mm 12mm 16mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #111A1B; font-size: 10.5pt; line-height: 1.75; }
+  h1, h2, h3 { font-family: 'Alexandria', 'IBM Plex Sans', sans-serif; margin: 0; }
+
+  /* ── الغلاف ── */
+  .cover { min-height: 250mm; display: flex; flex-direction: column; justify-content: space-between; break-after: page; }
+  .brand { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 2px solid #111A1B; }
+  .brand b { font-family: 'Alexandria'; font-weight: 800; font-size: 13pt; }
+  .brand span { color: #55605E; font-size: 9pt; }
+  .cover h1 { font-size: 30pt; font-weight: 800; line-height: 1.25; color: #00665E; }
+  .cover .sub { font-size: 12pt; color: #3B4745; max-width: 150mm; margin-top: 6px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .plan { border: 1px solid #E1E5E3; border-top: 4px solid #E1E5E3; padding: 12px; break-inside: avoid; }
+  .plan.featured { border-top-color: #00665E; background: #F7FAF9; }
+  .plan .tag { font-size: 8pt; color: #00665E; font-weight: 700; letter-spacing: .2px; }
+  .plan h3 { font-size: 13pt; font-weight: 800; margin-top: 2px; }
+  .price { margin: 8px 0 6px; display: flex; align-items: baseline; gap: 6px; }
+  .price strong { font-family: 'Alexandria'; font-size: 17pt; font-weight: 800; color: #111A1B; }
+  .price span { font-size: 8.5pt; color: #55605E; }
+  .who { font-size: 9pt; color: #3B4745; margin: 0; }
+  .cover-foot { font-size: 9pt; color: #55605E; display: flex; justify-content: space-between; border-top: 1px solid #E1E5E3; padding-top: 8px; }
+
+  /* ── صفحة الشريحة ── */
+  .plan-page { break-before: page; }
+  .plan-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 10px; border-bottom: 2px solid #00665E; }
+  .plan-header h2 { font-size: 22pt; font-weight: 800; color: #00665E; line-height: 1.2; }
+  .plan-header .tag { font-size: 9pt; color: #337349; font-weight: 700; }
+  .plan-header .who { font-size: 9.5pt; color: #3B4745; margin: 6px 0 0; max-width: 120mm; }
+  .price.big strong { font-size: 20pt; }
+  .features-title { font-size: 11pt; font-weight: 700; margin: 12px 0 8px; }
+  .groups { column-count: 2; column-gap: 10mm; }
+  .group { break-inside: avoid; margin-bottom: 10px; }
+  .group h3 { font-size: 10pt; font-weight: 700; color: #00665E; margin-bottom: 3px; }
+  ul.features { margin: 0; padding-${locale === 'ar' ? 'right' : 'left'}: 0; list-style: none; }
+  ul.features li { font-size: 9pt; color: #25302E; line-height: 1.6; margin-bottom: 3px; padding-${locale === 'ar' ? 'right' : 'left'}: 14px; position: relative; break-inside: avoid; }
+  ul.features li::before { content: "✓"; position: absolute; ${locale === 'ar' ? 'right' : 'left'}: 0; color: #00665E; font-weight: 700; }
+  ul.features em { color: #8A6D1F; font-style: normal; font-size: 8pt; }
+</style>
+</head>
+<body>
+  <section class="cover">
+    <div>
+      <div class="brand">
+<svg width="38" height="38" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M8 16 L24 32 L8 48" stroke="#6CB56E" stroke-width="9" stroke-linecap="square"/>
+  <path d="M24 16 L40 32 L24 48" stroke="#337349" stroke-width="9" stroke-linecap="square"/>
+  <path d="M40 16 L56 32 L40 48" stroke="#00665E" stroke-width="9" stroke-linecap="square"/>
+</svg><div><b>Tanfeeth</b><br><span>Competitions & Contracts Platform</span></div></div>
+      <h1 style="margin-top:34mm">Tanfeeth Plans</h1>
+      <p class="sub">Three tiers for the government competition-and-contract cycle — from request to contract closeout</p>
+    </div>
+    <div class="cards">
+  <article class="plan ">
+    <div class="plan-head">
+      <span class="tag">Operational foundation</span>
+      <h3>Tanfeeth Minimum</h3>
+    </div>
+    <div class="price"><strong>2,950,000</strong><span>SAR</span></div>
+    <p class="who">For an entity moving its whole competition-to-contract cycle onto one governed system: workflow, permissions, booklet, BoQ, contracts and official minutes.</p>
+  </article>
+  <article class="plan featured">
+    <div class="plan-head">
+      <span class="tag">AI and integrations</span>
+      <h3>Tanfeeth Pro</h3>
+    </div>
+    <div class="price"><strong>4,575,000</strong><span>SAR</span></div>
+    <p class="who">For an entity that wants a governed cycle with an AI layer under mandatory human oversight, Etimad/Nafath/MoF integration, and full handling of exceptional execution paths.</p>
+  </article>
+  <article class="plan ">
+    <div class="plan-head">
+      <span class="tag">Full automation</span>
+      <h3>Tanfeeth Auto</h3>
+    </div>
+    <div class="price"><strong>4,950,000</strong><span>SAR</span></div>
+    <p class="who">For an entity that wants the system to act first: generate from one brief, recommend the next step, compute deadlines, predict risk, and integrate with your own systems.</p>
+  </article></div>
+    <div class="cover-foot"><span>21 September 2026</span><span>Tanfeeth · Competitions & Contracts Platform</span></div>
+  </section>
+
+  
+  <section class="plan-page">
+    <header class="plan-header">
+      <div>
+        <span class="tag">Operational foundation</span>
+        <h2>Tanfeeth Minimum</h2>
+        <p class="who">For an entity moving its whole competition-to-contract cycle onto one governed system: workflow, permissions, booklet, BoQ, contracts and official minutes.</p>
+      </div>
+      <div class="price big"><strong>2,950,000</strong><span>SAR</span></div>
+    </header>
+    <h3 class="features-title">Capabilities</h3>
+    <div class="groups"><section class="group"><h3>Competition & contracting lifecycle</h3><ul class="features"><li>Full cycle: creation → approvals → publishing → offers → evaluation → award → contract</li><li>Configurable workflow & business-rules engine (every transition gated and audited)</li><li>Dynamic approval chains by project type and value, with separation of duties</li><li>Etimad-aligned permission matrix (115 permissions, 115 seeded roles)</li><li>Technical/financial split rule at SAR 5M (configurable)</li><li>Return-for-edit and rejection with mandatory reasons, returning to the failed step</li></ul></section><section class="group"><h3>Annual plan</h3><ul class="features"><li>Announcement window, department submissions, manager approval, review, final approval</li><li>Multi-year plans (1–5 years) with value spread per year</li><li>Out-of-plan requests with their own approval, linked to the project</li><li>Behind-plan tracking and contracted ratios <em>(limited scope)</em></li></ul></section><section class="group"><h3>Booklet & bill of quantities</h3><ul class="features"><li>Booklet with the full Etimad field set (45 required fields), seven-step wizard</li><li>BoQ in the four Etimad types with their template columns</li><li>Deterministic BoQ import from Excel/CSV, row by row</li><li>Booklet rendered as one printable, downloadable document</li></ul></section><section class="group"><h3>Contracts & execution</h3><ul class="features"><li>Contract created from the awarded project, signatures, commencement and site handover</li><li>Payment claims built from the BoQ: items, deductions, penalties and documents</li><li>Guarantees, penalties and deadlines computed on the official work calendar</li></ul></section><section class="group"><h3>Suppliers & contractors</h3><ul class="features"><li>Supplier register keyed by the unified number, with reusable supplier lists</li><li>Supplier import from Excel/CSV, export to Excel and PDF</li><li>Contractor registry with historical performance linked to contracts</li><li>Pre-qualification: the committee selects the supplier list</li></ul></section><section class="group"><h3>Minutes & reports</h3><ul class="features"><li>Technical/financial opening, examination and award minutes in their official form</li><li>Official letters with reference numbers, member signatures and attendance</li><li>PDF and Excel reports, plus the sealed procedure archive</li><li>Executive dashboards and KPIs <em>(limited scope)</em></li></ul></section><section class="group"><h3>Governance & security</h3><ul class="features"><li>Full audit trail: actor, time, before and after</li><li>In-Kingdom hosting with tenant data isolation</li><li>Encryption at rest and in transit, strict permissions</li><li>Sealed estimated value: only its assigned entrant sees it until financial opening</li><li>Arabic/English, Hijri and Gregorian, and entity branding (logo and colours)</li></ul></section><section class="group"><h3>Operations & support</h3><ul class="features"><li>Production environment, backups and disaster recovery</li><li>Team training and enablement <em>(limited scope)</em></li><li>Technical support under an SLA <em>(limited scope)</em></li></ul></section></div>
+  </section>
+  <section class="plan-page">
+    <header class="plan-header">
+      <div>
+        <span class="tag">AI and integrations</span>
+        <h2>Tanfeeth Pro</h2>
+        <p class="who">For an entity that wants a governed cycle with an AI layer under mandatory human oversight, Etimad/Nafath/MoF integration, and full handling of exceptional execution paths.</p>
+      </div>
+      <div class="price big"><strong>4,575,000</strong><span>SAR</span></div>
+    </header>
+    <h3 class="features-title">Capabilities</h3>
+    <div class="groups"><section class="group"><h3>Competition & contracting lifecycle</h3><ul class="features"><li>Full cycle: creation → approvals → publishing → offers → evaluation → award → contract</li><li>Configurable workflow & business-rules engine (every transition gated and audited)</li><li>Dynamic approval chains by project type and value, with separation of duties</li><li>Etimad-aligned permission matrix (115 permissions, 115 seeded roles)</li><li>Technical/financial split rule at SAR 5M (configurable)</li><li>Return-for-edit and rejection with mandatory reasons, returning to the failed step</li></ul></section><section class="group"><h3>Annual plan</h3><ul class="features"><li>Announcement window, department submissions, manager approval, review, final approval</li><li>Multi-year plans (1–5 years) with value spread per year</li><li>Out-of-plan requests with their own approval, linked to the project</li><li>Behind-plan tracking and contracted ratios</li><li>AI plan analysis and corrective recommendations before approval</li></ul></section><section class="group"><h3>Booklet & bill of quantities</h3><ul class="features"><li>Booklet with the full Etimad field set (45 required fields), seven-step wizard</li><li>BoQ in the four Etimad types with their template columns</li><li>Deterministic BoQ import from Excel/CSV, row by row</li><li>BoQ from PDF transcribed by AI and flagged for human verification</li><li>AI generation of BoQ tables from a description of the works</li><li>Proposed missing items with rationale; empty-cell completion that never overwrites entered values</li><li>Booklet rendered as one printable, downloadable document</li><li>Smart fill of the booklet from a brief and from similar past competitions</li></ul></section><section class="group"><h3>Contracts & execution</h3><ul class="features"><li>Contract created from the awarded project, signatures, commencement and site handover</li><li>Payment claims built from the BoQ: items, deductions, penalties and documents</li><li>Guarantees, penalties and deadlines computed on the official work calendar</li><li>Change orders, suspension/resumption, subcontracting within its statutory caps</li><li>Completion certificates via a contractor link, and weighted contractor evaluations</li><li>Local content: form N.3.2, contractor link, verification and official export</li><li>Framework agreements and purchase orders</li></ul></section><section class="group"><h3>Suppliers & contractors</h3><ul class="features"><li>Supplier register keyed by the unified number, with reusable supplier lists</li><li>Supplier import from Excel/CSV, export to Excel and PDF</li><li>Contractor registry with historical performance linked to contracts</li><li>Pre-qualification: the committee selects the supplier list</li><li>AI supplier matching for new competitions and performance monitoring <em>(limited scope)</em></li></ul></section><section class="group"><h3>Minutes & reports</h3><ul class="features"><li>Technical/financial opening, examination and award minutes in their official form</li><li>Official letters with reference numbers, member signatures and attendance</li><li>PDF and Excel reports, plus the sealed procedure archive</li><li>Executive dashboards and KPIs</li><li>AI-generated and summarised executive reporting <em>(limited scope)</em></li></ul></section><section class="group"><h3>AI layer — under mandatory human oversight (HITL)</h3><ul class="features"><li>No financially or contractually consequential output is applied without explicit human review, with explainability</li><li>Tanfeeth assistant: platform, law and bylaw questions with statutory citations</li><li>Reading offer files, extracting their data and suggesting technical scores</li><li>Spending-efficiency controls audit during competition creation</li><li>Training centre: an autopilot that teaches the platform inside the platform, narrated</li><li>Generating a whole competition from a single brief <em>(limited scope)</em></li><li>Next-best-action per file, with delay and risk detection <em>(limited scope)</em></li></ul></section><section class="group"><h3>Integrations</h3><ul class="features"><li>Etimad: automatic tender-data fill through the browser extension</li><li>Nafath: national digital identity sign-in</li><li>Ministry of Finance: budget and payment plans</li><li>GOSI: supplier compliance verification</li><li>Electronic contract signing <em>(limited scope)</em></li></ul></section><section class="group"><h3>Governance & security</h3><ul class="features"><li>Full audit trail: actor, time, before and after</li><li>In-Kingdom hosting with tenant data isolation</li><li>Encryption at rest and in transit, strict permissions</li><li>Sealed estimated value: only its assigned entrant sees it until financial opening</li><li>Arabic/English, Hijri and Gregorian, and entity branding (logo and colours)</li></ul></section><section class="group"><h3>Operations & support</h3><ul class="features"><li>Production environment, backups and disaster recovery</li><li>Separate staging environment</li><li>Mobile app with in-app and email notifications</li><li>Team training and enablement</li><li>Technical support under an SLA</li></ul></section></div>
+  </section>
+  <section class="plan-page">
+    <header class="plan-header">
+      <div>
+        <span class="tag">Full automation</span>
+        <h2>Tanfeeth Auto</h2>
+        <p class="who">For an entity that wants the system to act first: generate from one brief, recommend the next step, compute deadlines, predict risk, and integrate with your own systems.</p>
+      </div>
+      <div class="price big"><strong>4,950,000</strong><span>SAR</span></div>
+    </header>
+    <h3 class="features-title">Capabilities</h3>
+    <div class="groups"><section class="group"><h3>Competition & contracting lifecycle</h3><ul class="features"><li>Full cycle: creation → approvals → publishing → offers → evaluation → award → contract</li><li>Configurable workflow & business-rules engine (every transition gated and audited)</li><li>Dynamic approval chains by project type and value, with separation of duties</li><li>Etimad-aligned permission matrix (115 permissions, 115 seeded roles)</li><li>Technical/financial split rule at SAR 5M (configurable)</li><li>Return-for-edit and rejection with mandatory reasons, returning to the failed step</li></ul></section><section class="group"><h3>Annual plan</h3><ul class="features"><li>Announcement window, department submissions, manager approval, review, final approval</li><li>Multi-year plans (1–5 years) with value spread per year</li><li>Out-of-plan requests with their own approval, linked to the project</li><li>Behind-plan tracking and contracted ratios</li><li>AI plan analysis and corrective recommendations before approval</li></ul></section><section class="group"><h3>Booklet & bill of quantities</h3><ul class="features"><li>Booklet with the full Etimad field set (45 required fields), seven-step wizard</li><li>BoQ in the four Etimad types with their template columns</li><li>Deterministic BoQ import from Excel/CSV, row by row</li><li>BoQ from PDF transcribed by AI and flagged for human verification</li><li>AI generation of BoQ tables from a description of the works</li><li>Proposed missing items with rationale; empty-cell completion that never overwrites entered values</li><li>Booklet rendered as one printable, downloadable document</li><li>Smart fill of the booklet from a brief and from similar past competitions</li></ul></section><section class="group"><h3>Contracts & execution</h3><ul class="features"><li>Contract created from the awarded project, signatures, commencement and site handover</li><li>Payment claims built from the BoQ: items, deductions, penalties and documents</li><li>Guarantees, penalties and deadlines computed on the official work calendar</li><li>Change orders, suspension/resumption, subcontracting within its statutory caps</li><li>Completion certificates via a contractor link, and weighted contractor evaluations</li><li>Local content: form N.3.2, contractor link, verification and official export</li><li>Framework agreements and purchase orders</li></ul></section><section class="group"><h3>Suppliers & contractors</h3><ul class="features"><li>Supplier register keyed by the unified number, with reusable supplier lists</li><li>Supplier import from Excel/CSV, export to Excel and PDF</li><li>Contractor registry with historical performance linked to contracts</li><li>Pre-qualification: the committee selects the supplier list</li><li>AI supplier matching for new competitions and performance monitoring</li></ul></section><section class="group"><h3>Minutes & reports</h3><ul class="features"><li>Technical/financial opening, examination and award minutes in their official form</li><li>Official letters with reference numbers, member signatures and attendance</li><li>PDF and Excel reports, plus the sealed procedure archive</li><li>Executive dashboards and KPIs</li><li>AI-generated and summarised executive reporting</li></ul></section><section class="group"><h3>AI layer — under mandatory human oversight (HITL)</h3><ul class="features"><li>No financially or contractually consequential output is applied without explicit human review, with explainability</li><li>Tanfeeth assistant: platform, law and bylaw questions with statutory citations</li><li>Reading offer files, extracting their data and suggesting technical scores</li><li>Spending-efficiency controls audit during competition creation</li><li>Training centre: an autopilot that teaches the platform inside the platform, narrated</li><li>Generating a whole competition from a single brief</li><li>Next-best-action per file, with delay and risk detection</li><li>Market price comparison for BoQ items</li><li>Financial anomaly, bid-collusion and conflict-of-interest detection</li><li>In-Kingdom AI model (option) with full data governance</li></ul></section><section class="group"><h3>Integrations</h3><ul class="features"><li>Etimad: automatic tender-data fill through the browser extension</li><li>Nafath: national digital identity sign-in</li><li>Ministry of Finance: budget and payment plans</li><li>GOSI: supplier compliance verification</li><li>Electronic contract signing</li><li>ERP/finance integration, public APIs and single sign-on (SSO)</li><li>WhatsApp Business notifications with approved templates</li></ul></section><section class="group"><h3>Governance & security</h3><ul class="features"><li>Full audit trail: actor, time, before and after</li><li>In-Kingdom hosting with tenant data isolation</li><li>Encryption at rest and in transit, strict permissions</li><li>Sealed estimated value: only its assigned entrant sees it until financial opening</li><li>Arabic/English, Hijri and Gregorian, and entity branding (logo and colours)</li></ul></section><section class="group"><h3>Operations & support</h3><ul class="features"><li>Production environment, backups and disaster recovery</li><li>Separate staging environment</li><li>Mobile app with in-app and email notifications</li><li>Team training and enablement</li><li>Technical support under an SLA</li><li>Dedicated success manager and bespoke development</li></ul></section></div>
+  </section>
+</body>
+</html>

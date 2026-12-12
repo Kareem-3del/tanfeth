@@ -1,0 +1,99 @@
+:root {
+  --paper: #eef2ef;
+  --card: #ffffff;
+  --ink: #10201d;
+  --muted: #4d5f5b;
+  --line: #d3dcd8;
+  --green: #00665e;
+  --deep: #02594d;
+  --night: #062b26;
+  --leaf: #9ed9a6;
+  --warn: #a8321f;
+  --radius: 10px;
+  --display: "Alexandria", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --body: "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.85;
+}
+a { color: var(--green); text-underline-offset: 3px; }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; }
+
+.wrap { width: min(100% - 32px, 1040px); margin-inline: auto; }
+
+.top {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding-block: 18px;
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--display); font-weight: 600; }
+.brand img { width: 36px; height: 36px; }
+.top nav { display: flex; gap: 20px; font-size: .95rem; }
+.top nav a { color: var(--muted); text-decoration: none; }
+.top nav a:hover { color: var(--green); }
+
+h1, h2, h3 { font-family: var(--display); line-height: 1.35; margin: 0; }
+h1 { font-size: clamp(1.9rem, 4.4vw, 3rem); font-weight: 800; letter-spacing: -.01em; }
+h2 { font-size: clamp(1.35rem, 2.6vw, 1.8rem); font-weight: 600; }
+h3 { font-size: 1.1rem; font-weight: 600; }
+p { margin: 0; }
+
+.hero { padding-block: clamp(32px, 7vw, 80px) clamp(40px, 7vw, 72px); }
+.hero p.lead { margin-top: 18px; max-width: 58ch; color: var(--muted); font-size: 1.15rem; }
+.actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 48px; padding: 10px 22px; border-radius: var(--radius);
+  background: var(--green); color: #fff; text-decoration: none; font-weight: 600;
+}
+.btn:hover { background: var(--deep); }
+.btn.quiet { background: transparent; color: var(--green); border: 1px solid var(--line); }
+.btn.quiet:hover { border-color: var(--green); background: transparent; }
+.note { margin-top: 14px; font-size: .92rem; color: var(--muted); }
+
+section { padding-block: clamp(36px, 6vw, 64px); border-top: 1px solid var(--line); }
+section > h2 + p { margin-top: 10px; color: var(--muted); max-width: 62ch; }
+
+.does { margin-top: 28px; display: grid; gap: 0; }
+.does div {
+  display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 8px 32px;
+  padding-block: 18px; border-top: 1px solid var(--line);
+}
+.does div:first-child { border-top: 0; }
+.does p { color: var(--muted); }
+
+.never { background: var(--night); color: #e8f1ee; border-top: 0; }
+.never h2 { color: #fff; }
+.never ul { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; max-width: 62ch; }
+.never li { padding-inline-start: 18px; border-inline-start: 3px solid var(--leaf); }
+
+.steps { margin: 24px 0 0; padding-inline-start: 1.4em; display: grid; gap: 10px; max-width: 62ch; }
+.steps li::marker { font-family: var(--display); font-weight: 600; color: var(--green); }
+
+footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var(--muted); font-size: .92rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+/* privacy page */
+.doc { padding-block: clamp(24px, 5vw, 56px) 64px; }
+.doc .wrap { max-width: 760px; }
+.doc .updated { margin-top: 10px; color: var(--muted); font-size: .95rem; }
+.doc h2 { margin-top: 40px; }
+.doc p, .doc ul { margin-top: 12px; }
+.doc ul { padding-inline-start: 1.3em; display: grid; gap: 6px; }
+.doc table { width: 100%; margin-top: 16px; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: .97rem; }
+.doc th, .doc td { text-align: start; vertical-align: top; padding: 12px 14px; border-top: 1px solid var(--line); }
+.doc thead th { border-top: 0; font-family: var(--display); font-weight: 600; background: #e3ebe7; }
+.doc .table-scroll { overflow-x: auto; }
+.doc [lang="en"] { direction: ltr; text-align: left; font-family: system-ui, sans-serif; line-height: 1.7; border-top: 1px solid var(--line); margin-top: 56px; padding-top: 8px; }
+
+@media (max-width: 640px) {
+  .does div { grid-template-columns: 1fr; }
+  .top nav { gap: 14px; }
+}
